@@ -2304,3 +2304,54 @@ details.more[open] > summary { margin-bottom: 8px; }
   .hero .hero-cta .appstore-badge { height: var(--badge-h); }
   .hero .hero-cta .gp-badge img { width: calc(var(--badge-h) * 646 / 192); }
 }
+
+/* 3.1：新機能の帯（船団マップ。見出しのすぐ下） */
+.band-31 {
+  margin-top: 56px;
+  background: var(--color-ocean-deep);
+  color: var(--color-paper);
+  padding: 48px 20px 0;
+  overflow: hidden;
+}
+.band-31__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px;
+  align-items: center;
+}
+.band-31__text { display: flex; flex-direction: column; gap: 12px; padding-bottom: 48px; }
+.band-31__kicker { margin: 0; font-size: var(--text-caption); font-weight: 700; letter-spacing: .08em; color: var(--color-fish-orange); }
+.band-31__heading { margin: 0; font-size: var(--text-heading); font-weight: 700; line-height: 1.35; }
+.band-31__body { margin: 0; font-size: var(--text-body); line-height: 1.8; color: rgba(255, 255, 255, .86); }
+.band-31__cta { margin: 8px 0 0; }
+.band-31__btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px;
+  border-radius: 999px; background: var(--color-fish-orange); color: var(--color-ocean-deep);
+  font-weight: 700; text-decoration: none;
+}
+.band-31__btn:hover, .band-31__btn:focus-visible { background: var(--color-paper); }
+.band-31__shot { margin: 0; align-self: end; line-height: 0; }
+/* 端末の画面の上の半分だけを見せる */
+.band-31__shot img { display: block; width: 300px; height: 420px; object-fit: cover; object-position: top; border-radius: 28px 28px 0 0; }
+.band-31 + .band-30 { margin-top: 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+@media (max-width: 767px) {
+  .band-31 { padding-top: 36px; }
+  .band-31__inner { grid-template-columns: 1fr; gap: 0; }
+  .band-31__text { padding-bottom: 28px; }
+  .band-31__heading { font-size: var(--text-heading-sm); }
+  .band-31__body { font-size: var(--text-body-sm); }
+  .band-31__shot { justify-self: center; }
+  .band-31__shot img { width: 66vw; height: 52vw; }
+}
+
+/* 3.1：船団マップの節 */
+.fleet-points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.fleet-points li { padding-left: 14px; border-left: 3px solid var(--color-fish-orange); line-height: 1.8; }
+.fleet-more { margin-top: var(--section-gap); }
+.fleet-table { margin-top: 0; }
+.fleet-table td { font-size: var(--text-caption); }
+.fleet-text { margin: 0; line-height: 1.8; }
+.fleet-areas { font-weight: 700; }
+.fleet-areas[hidden] { display: none; }

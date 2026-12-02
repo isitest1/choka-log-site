@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.0.6" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.1" />
 
   <!-- Android の端末で開いた場合だけ、最初の画面の Android 版のボタンを先に表示する。判定できない場合は今の並びのまま -->
   <script>if (/Android/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-android');</script>
@@ -559,6 +559,22 @@
     </div>
   </section>
 
+  <!-- ============ B.4: 3.1 の新機能の帯（船団マップ） ============ -->
+  <!-- 画面：iPhone のリポジトリの docs/3.1/screens/states/standard/4_plus_map_mid.png（プラスの状態。船団の範囲の形と網・いかだ） -->
+  <div id="new-31" class="band-31">
+    <div class="band-31__inner">
+      <div class="band-31__text">
+        <p class="band-31__kicker">新機能　釣果ログ 3.1</p>
+        <h2 class="band-31__heading"><span class="nw">衛星が見た、</span><span class="nw">船が集まる場所。</span></h2>
+        <p class="band-31__body">2 年分の衛星画像から、全国の船釣りのポイントを地図に表示します。</p>
+        <p class="band-31__cta"><a class="band-31__btn" href="#fleet">船団マップについて</a></p>
+      </div>
+      <figure class="band-31__shot">
+        <img src="/assets/img/3.1/fleet-map.webp" alt="船団マップの地図。相模湾の沖に、船が繰り返し集まった場所が紫の範囲と点で出て、岸寄りに網・いかだの区域が出ている" width="644" height="1400" decoding="async" />
+      </figure>
+    </div>
+  </div>
+
   <!-- ============ B.5: 3.0 の帯 ============ -->
   <div id="whats-new" class="band-30">
     <p>3.0 で、いまの海と、AI の振り返り・作戦が加わりました。</p>
@@ -672,6 +688,57 @@
     </div>
   </section>
 
+  <!-- ============ 2.8: 船団マップ（FLEET）3.1 ============ -->
+  <section id="fleet" class="section section--sand" aria-labelledby="fleet-heading">
+    <div class="split">
+      <div class="split__text">
+        <h2 id="fleet-heading" class="section-heading"><span class="tt-orange"><span class="nw">衛星が見た、</span></span><span class="nw">船が集まる場所。</span></h2>
+        <p class="section-lead">釣果ログ 3.1 の「船団マップ」は、ヨーロッパの地球観測衛星 Sentinel-2 が撮影した直近 2 年分の画像から、船が繰り返し集まった場所を全国の海で探し出し、地図に表示します。初めての海でも、船が集まる場所の見当がつきます。</p>
+        <ul class="fleet-points">
+          <li><strong>船団ポイント</strong>：船が繰り返し写った場所を、多さの 3 段階で表示します。</li>
+          <li><strong>月ごとの船の多さ</strong>：どの季節に船が集まる場所かを、月ごとのグラフで確認できます（釣果ログ プラス）。</li>
+          <li><strong>網・いかだ</strong>：定置網や養殖のいかだと思われる区域と、定置漁業権・区画漁業権の区域を表示します。航行の安全のため、どなたでも無料で表示できます。</li>
+        </ul>
+      </div>
+      <!-- 画面：iPhone のリポジトリの docs/3.1/screens/states/standard/4_plus_sheet.png（プラスの状態。範囲の形と月ごとの棒） -->
+      <figure class="share-shot">
+        <div class="share-shot__frame">
+          <img src="/assets/img/3.1/fleet-sheet.webp" alt="船団ポイントの画面。相模湾の沖の範囲の形と、「船がよく集まる場所です。」、多さは特に多い、月ごとの船の多さのグラフ（10月から3月が多い）、マイポイントに追加と緯度経度をコピーのボタン" width="644" height="1400" loading="lazy" decoding="async" />
+        </div>
+      </figure>
+    </div>
+
+    <div class="split split--flip fleet-more">
+      <div class="split__text">
+        <table class="plan-table fleet-table">
+          <caption class="sr-only">船団マップの、無料と釣果ログ プラスで使えるもの</caption>
+          <thead>
+            <tr><th scope="col"><span class="sr-only">機能</span></th><th scope="col">無料</th><th scope="col" class="plan-table__plus">釣果ログ プラス</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">船団ポイントの位置</th><td>500m 四方の範囲で表示</td><td>正確な位置と範囲の形</td></tr>
+            <tr><th scope="row">多さ（3 段階）</th><td>○</td><td>○</td></tr>
+            <tr><th scope="row">月ごとの船の多さ</th><td class="is-no">－</td><td>○</td></tr>
+            <tr><th scope="row">この近くのご自身の釣果</th><td class="is-no">－</td><td>○</td></tr>
+            <tr><th scope="row">マイポイントに追加・緯度経度のコピー</th><td class="is-no">－</td><td>○</td></tr>
+            <tr><th scope="row">網・いかだ</th><td>○</td><td>○</td></tr>
+          </tbody>
+        </table>
+        <p class="fleet-text">無料でお使いの方も、船団ポイントの画面から「7 日間、無料で詳しく表示する」を選ぶと、7 日間は正確な位置と月ごとの船の多さを表示できます。期間の終了後に、自動で課金されることはありません。</p>
+        <!-- 対応している海域の数は、ページを開いたときに船団マップの一覧（index.json）から数えて出す。取れなかったときは何も出さない（/assets/js/fleet-areas.js） -->
+        <p class="fleet-text fleet-areas" id="fleet-areas" hidden></p>
+        <p class="fleet-text">船団マップは iPhone 版から提供します。Android 版は、準備が整いしだい対応します。</p>
+        <p class="price-fine">衛星の画像から、船が繰り返し集まった場所を推定したものです。釣果を保証するものではありません。航海には正規の海図と航海計器を使用してください。</p>
+      </div>
+      <!-- 画面：iPhone のリポジトリの docs/3.1/screens/real/real_07_net_map.png（網〈緑の区域〉といかだ〈灰色の点線の区域〉） -->
+      <figure class="share-shot">
+        <div class="share-shot__frame">
+          <img src="/assets/img/3.1/fleet-net.webp" alt="網・いかだの地図。鎌倉の沖に、緑の網の区域と、灰色の点線のいかだの区域が出ている" width="644" height="1400" loading="lazy" decoding="async" />
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <!-- ============ 3: 地図（MAP） ============ -->
   <!-- 2.0 の TRACK の節への古い飛び先 #track も、#map と同じ所に飛ぶ -->
   <div id="track" aria-hidden="true"></div>
@@ -781,6 +848,7 @@
           <tr><th scope="col"><span class="sr-only">機能</span></th><th scope="col">無料</th><th scope="col" class="plan-table__plus">プラス</th></tr>
         </thead>
         <tbody>
+          <tr><th scope="row">船団マップ：月ごとの船の多さと正確な位置</th><td class="is-no">−</td><td>○</td></tr>
           <tr><th scope="row">1枚撮るだけの記録</th><td>○</td><td>○</td></tr>
           <tr><th scope="row">地図・航跡</th><td>○</td><td>○</td></tr>
           <tr><th scope="row">いまの海<sup>※1</sup></th><td>○</td><td>○</td></tr>
@@ -1597,6 +1665,9 @@
       <h2 id="data-sources-heading" style="margin:0 0 24px; font-size:var(--text-heading); font-weight:700; line-height:1.35;"><span class="nw">データの</span><span class="nw">出典</span></h2>
       <div class="notice-block">
         <span class="label label--blue">DATA SOURCE</span>
+        <!-- 3.1 の船団マップ（衛星の画像と、漁業権の区域） -->
+        <p class="notice-text">船団・網・いかだ：Contains modified Copernicus Sentinel data (2024–2026)</p>
+        <p class="notice-text">漁業権の区域：出典：海洋状況表示システム（海しる） <a href="https://www.msil.go.jp/">https://www.msil.go.jp/</a></p>
         <!-- 海しるAPI利用規約第5条の文言（一字一句変更禁止） -->
         <p class="notice-text">このサービスは、海しるAPIを利用して取得した情報をもとに作成しているが、サービスの内容は海上保安庁によって保証されたものではない</p>
         <p class="notice-text">出典：海洋状況表示システム（<a href="https://www.msil.go.jp/">https://www.msil.go.jp/</a>）</p>
@@ -1904,6 +1975,7 @@
 
 <script defer src="/assets/js/map-anim.js"></script>
 <script defer src="/assets/js/store-src.js?v=2"></script>
+<script defer src="/assets/js/fleet-areas.js?v=1"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ede13281e7b5473dad0fcfdd10a4c235"}'></script>
 </body>
 </html>
