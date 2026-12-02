@@ -2009,6 +2009,7 @@ details:not([open]) .faq-icon-minus { display: none; }
 /* 地図の節（3.0 では短く、1 画面に収める） */
 .section--compact { padding-top: 56px; padding-bottom: 56px; }
 @media (max-width: 767px) {
+  #map .loop-video video { width: 50vw; }
   #map .split { gap: 24px; }
 }
 
@@ -2304,93 +2305,27 @@ details.more[open] > summary { margin-bottom: 8px; }
   .hero .hero-cta .gp-badge img { width: calc(var(--badge-h) * 646 / 192); }
 }
 
-
-
-/* ─── MARK: 3.1 の作り直し（見出し＋ 1 文＋大きな画面。2026-12-02） ─── */
-/* ヘッダー：狭い幅ではロゴとダウンロードだけ見せ、ほかはメニューに畳む */
-.header-dl { display: none; }
-@media (max-width: 1199px) {
-  .site-header__inner { gap: 10px; }
-  .header-dl { display: inline-flex; margin-left: auto; padding: 9px 14px; font-size: 14px; white-space: nowrap; }
-  .nav-toggle { margin-left: 0; }
-}
-@media (max-width: 400px) {
-  .header-dl { padding: 8px 12px; font-size: 13px; }
-  .nav-toggle summary { padding-left: 8px; padding-right: 8px; }
-}
-
-/* 一番上：画面 1 枚まるごと（切り抜かない・傾けない・重ねない） */
-.hero-one { margin: 8px 0 0; }
-.hero-one__frame { position: relative; line-height: 0; }
-.hero-one img { display: block; height: 62vh; min-height: 420px; max-height: 640px; width: auto; border-radius: 28px; box-shadow: 0 10px 30px rgba(11, 26, 33, .18); }
+/* ─── MARK: 3.1（2026-12-03 の直し：本番を土台に、地図の節と小さい節だけ） ─── */
+/* 地図の節：寄った等深線と、船団マップの無料・プラスの 3 枚（どれも端末の画面 1 枚まるごと） */
+.map-fine { margin: 8px 0 0; }
+.map-shots { display: flex; gap: 14px; justify-content: center; align-items: flex-start; width: min(628px, 52vw); }
+.map-shots__one { margin: 0; flex: 0 1 200px; min-width: 0; }
+.map-shots__one img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 10px 30px rgba(11, 26, 33, .18); }
 @media (max-width: 767px) {
-  .hero-one img { width: 300px; height: auto; min-height: 0; max-height: none; }
+  .map-shots { flex-wrap: wrap; gap: 12px; width: auto; }
+  .map-shots__one { flex: 0 0 165px; }
+  .map-shots__one--depth { flex-basis: 100%; display: flex; justify-content: center; }
+  .map-shots__one--depth img { width: 220px; }
+  .map-shots__one img { border-radius: 16px; }
 }
-
-/* 01〜05：番号→見出し→文→写真 */
-.feature .split__text { gap: 14px; max-width: 520px; }
-.feature-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.feature-meta .tag { margin-left: 0; }
-.feature-no { font-family: var(--font-num); font-size: 14px; font-weight: 700; letter-spacing: .12em; color: var(--color-deep-orange); margin-right: 4px; }
-.feature-heading { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.4; }
-.feature-heading--sm { font-size: 20px; }
-.feature-lead { margin: 0; font-size: 15px; line-height: 1.8; }
-.feature-sub { margin: 0; font-size: 14px; line-height: 1.75; }
-.feature-fine { margin: 0; font-size: 13px; line-height: 1.7; color: var(--color-ink-muted); }
-.feature-fine[hidden] { display: none; }
-.feature .section-link { margin: 4px 0 0; }
-.feature .loop-video video { height: 72vh; max-height: 760px; }
-.feature .share-shot img { height: 72vh; max-height: 760px; }
+/* 小さい節（取り込み・共有）：見出し＋ 1 行＋小さい画面を 1 列に */
+.section--small { padding-top: 48px; padding-bottom: 48px; }
+.section--small + .section--small { border-top: 1px solid var(--color-hairline); }
+.small-sec .section-heading { margin-top: 8px; }
+.small-shots { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.small-shots img { display: block; width: 120px; height: auto; flex-shrink: 0; border-radius: 12px; box-shadow: 0 4px 14px rgba(11, 26, 33, .14); }
 @media (max-width: 767px) {
-  .feature-heading { font-size: 26px; }
-  .feature-heading--sm { font-size: 19px; }
-  .feature .split { gap: 28px; }
-  .feature .loop-video video,
-  .feature .share-shot img { width: 300px; height: auto; max-height: none; }
+  .small-shots { gap: 8px; }
+  .small-shots img { width: 72px; border-radius: 10px; }
+  .small-shots .share-shot__frame img { width: 120px; }
 }
-
-/* 01：無料とプラスの 2 枚（押すと拡大） */
-.fleet-pair { display: grid; grid-template-columns: repeat(2, 260px); gap: 8px 20px; justify-content: center; }
-.fleet-pair__item { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.fleet-pair__label { order: -1; font-size: 13px; font-weight: 700; text-align: center; }
-.fleet-pair__frame { position: relative; display: block; line-height: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 24px rgba(11, 26, 33, .16); cursor: zoom-in; }
-.fleet-pair__frame img { display: block; width: 100%; height: auto; }
-.fleet-pair__note { position: absolute; padding: 3px 7px; border-radius: 6px; background: rgba(255, 255, 255, .92); color: var(--color-ink); font-size: 11px; font-weight: 700; line-height: 1.35; box-shadow: 0 1px 4px rgba(11, 26, 33, .18); }
-.fleet-pair__note--area { left: 4%; top: 72%; max-width: 70%; }
-.fleet-pair__note--line { right: 24%; top: 84%; }
-@media (max-width: 767px) {
-  .fleet-pair { grid-template-columns: repeat(2, 165px); gap: 6px 12px; }
-  .fleet-pair__label { font-size: 12px; }
-  .fleet-pair__frame { border-radius: 16px; }
-  .fleet-pair__note { font-size: 9px; padding: 2px 5px; }
-}
-.zoom-dialog { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
-.zoom-dialog::backdrop { background: rgba(11, 26, 33, .82); }
-.zoom-dialog img { display: block; max-width: 96vw; max-height: 92vh; width: auto; height: auto; border-radius: 20px; }
-
-/* ダウンロード（2 回目） */
-.feature-dl .feature-dl__cta { justify-content: center; }
-
-/* 06：小さい節（写真なし） */
-.feature--mini .col-narrow { display: flex; flex-direction: column; gap: 8px; }
-.feature-line { margin: 0; font-size: 15px; line-height: 1.8; }
-.feature-line a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-
-/* 砂色の節が続く所は、境に細い線 */
-.section--sand + .section--sand { border-top: 1px solid var(--color-hairline); }
-
-/* プラスの表の下の 1 行 */
-.plan-fleet-note { margin-top: 10px; }
-
-/* 更新履歴：最新の 1 件だけ見せ、ほかは畳む */
-.changelog-more { margin-top: 16px; }
-.changelog-more > summary { cursor: pointer; font-weight: 700; color: var(--color-deep-orange); }
-.changelog-more[open] > summary { margin-bottom: 12px; }
-.nav-toggle summary { white-space: nowrap; }
-@media (max-width: 400px) {
-  .site-header__inner { gap: 8px; }
-  .brand__name { font-size: 17px; }
-  .nav-toggle summary { font-size: 14px; }
-}
-/* 06 は 01 の 3 分の 1 以下の高さに */
-.feature--mini { padding-top: 40px; padding-bottom: 40px; }
