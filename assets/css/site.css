@@ -2355,3 +2355,10 @@ details.more[open] > summary { margin-bottom: 8px; }
 .fleet-text { margin: 0; line-height: 1.8; }
 .fleet-areas { font-weight: 700; }
 .fleet-areas[hidden] { display: none; }
+@media (max-width: 640px) {
+  .fleet-table th[scope="row"] { width: 44%; }
+  .fleet-table th[scope="row"] .nw { white-space: normal; }
+  .fleet-table thead th { white-space: normal; }
+  .fleet-table thead th + th { width: 28%; }
+  .fleet-table td { padding-left: 4px; padding-right: 4px; }
+}
