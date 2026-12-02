@@ -2356,9 +2356,8 @@ details.more[open] > summary { margin-bottom: 8px; }
 .fleet-pair__frame { position: relative; display: block; line-height: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 24px rgba(11, 26, 33, .16); cursor: zoom-in; }
 .fleet-pair__frame img { display: block; width: 100%; height: auto; }
 .fleet-pair__note { position: absolute; padding: 3px 7px; border-radius: 6px; background: rgba(255, 255, 255, .92); color: var(--color-ink); font-size: 11px; font-weight: 700; line-height: 1.35; box-shadow: 0 1px 4px rgba(11, 26, 33, .18); }
-.fleet-pair__note--area { left: 6%; top: 47%; max-width: 64%; }
-.fleet-pair__note--line { right: 6%; top: 70%; }
-.fleet-pair__demo { grid-column: 1 / -1; margin: 0; text-align: right; font-size: 11px; color: var(--color-ink-muted); }
+.fleet-pair__note--area { left: 4%; top: 72%; max-width: 70%; }
+.fleet-pair__note--line { right: 24%; top: 84%; }
 @media (max-width: 767px) {
   .fleet-pair { grid-template-columns: repeat(2, 165px); gap: 6px 12px; }
   .fleet-pair__label { font-size: 12px; }
