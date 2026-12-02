@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.1b" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.1d" />
 
   <!-- Android の端末で開いた場合だけ、最初の画面の Android 版のボタンを先に表示する。判定できない場合は今の並びのまま -->
   <script>if (/Android/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-android');</script>
@@ -534,9 +534,9 @@
     </h1>
     <p class="hero__sub hero__sub--lead">ボート釣りの釣果を記録するアプリです。</p>
 
-    <!-- スマートフォンの幅：PC と同じ 3 枚（左 地図〈3.1 の船団ポイント。iPhone のリポジトリの docs/3.1/screens/site/fleet_free.png〉・中央 いまの海〈3.0〉・右 振り返り〈3.0〉。地図は 1 枚だけ）を扇形に（上の部分だけ見せる） -->
+    <!-- スマートフォンの幅：PC と同じ 3 枚（左 地図〈3.1 の船団ポイント、プラスの見え方。仮に docs/3.1/screens/site/fleet_plus.png。iPhone のセッションの撮り直しが届いたら替える〉・中央 いまの海〈3.0〉・右 振り返り〈3.0〉。地図は 1 枚だけ）を扇形に（上の部分だけ見せる） -->
     <div class="hero__shot" aria-hidden="true">
-      <div class="phone-mockup hero__shot-side hero__shot-left"><img src="/assets/img/3.1/fleet-free.webp" alt="" class="phone-mockup__screen" width="644" height="1400" decoding="async" /></div>
+      <div class="phone-mockup hero__shot-side hero__shot-left"><img src="/assets/img/3.1/fleet-plus.webp" alt="" class="phone-mockup__screen" width="644" height="1400" decoding="async" /></div>
       <div class="phone-mockup hero__shot-center"><img src="/assets/img/3.0/hero-chokyo.webp" alt="" class="phone-mockup__screen" width="750" height="1631" decoding="async" /></div>
       <div class="phone-mockup hero__shot-side hero__shot-right"><img src="/assets/img/3.0/hero-review.webp" alt="" class="phone-mockup__screen" width="750" height="1631" decoding="async" /></div>
     </div>
@@ -572,7 +572,7 @@
     <!-- 端末の画面（扇形 / デスクトップ。静止画だけ。動画は置かない） -->
     <div class="hero__phones hero__phones--fan" aria-hidden="true">
       <div class="phone-mockup phone-left">
-        <img src="/assets/img/3.1/fleet-free.webp" alt="" class="phone-mockup__screen" width="644" height="1400" decoding="async" />
+        <img src="/assets/img/3.1/fleet-plus.webp" alt="" class="phone-mockup__screen" width="644" height="1400" decoding="async" />
       </div>
       <div class="phone-mockup phone-center">
         <img src="/assets/img/3.0/hero-chokyo.webp" alt="" class="phone-mockup__screen" width="750" height="1631" decoding="async" />
@@ -593,21 +593,26 @@
   <div id="track" aria-hidden="true"></div>
   <div id="fleet" aria-hidden="true"></div>
   <section id="map" class="section section--sand" aria-labelledby="map-heading">
-    <div class="split">
-      <div class="split__text">
-        <span class="tag">無料</span>
-        <h2 id="map-heading" class="section-heading"><span class="tt-orange"><span class="nw">この地図、</span></span><span class="nw">無料です。</span></h2>
-        <p class="section-lead">全国の等深線を、寄るほど細かく。衛星画像から見つけた『船が集まる場所』も、同じ地図に出ます。</p>
-        <p class="price-fine map-fine">無料はおおよその場所まで。正確な位置と月ごとの多さは、釣果ログ プラスで。</p>
-        <p class="price-fine map-fine">航海には使えません。</p>
-        <p class="section-link"><a href="https://map.margheritaworks.com/" target="_blank" rel="noopener">全国の海底の地図を開く →</a></p>
+    <div class="container map-sec">
+      <span class="tag">無料</span>
+      <h2 id="map-heading" class="section-heading"><span class="tt-orange"><span class="nw">この地図、</span></span><span class="nw">無料です。</span></h2>
+      <p class="section-lead">全国の等深線を、寄るほど細かく。衛星画像から見つけた『船が集まる場所』も、同じ地図に出ます。</p>
+      <!-- 写真は仮：docs/3.1/screens/site/fleet_free.png・fleet_plus.png。iPhone のセッションが、同じ場所・同じ縮尺で航跡と等深線の入った 2 枚を撮り直したら替える -->
+      <div class="phone-row phone-row--2">
+        <figure class="phone-row__item">
+          <span class="tag phone-row__tag">無料</span>
+          <div class="phone-frame"><img src="/assets/img/3.1/fleet-free.webp" alt="船団マップの無料の画面。船が集まる場所が、点で出ている" width="644" height="1400" loading="lazy" decoding="async" /></div>
+          <figcaption>船が集まる場所が、点で分かる。</figcaption>
+        </figure>
+        <figure class="phone-row__item">
+          <span class="tag tag--plus phone-row__tag">釣果ログ プラス</span>
+          <div class="phone-frame"><img src="/assets/img/3.1/fleet-plus.webp" alt="船団マップの釣果ログ プラスの画面。同じ場所が、集まる範囲の形で出ている" width="644" height="1400" loading="lazy" decoding="async" /></div>
+          <figcaption>集まる範囲の形と、月ごとの多さまで。</figcaption>
+        </figure>
       </div>
-      <!-- 寄った等深線：assets/img/2.0/map-zoom.webp（2.0 の素材）。船団ポイント：iPhone のリポジトリの docs/3.1/screens/site/fleet_free.png・fleet_plus.png（城ヶ島〜剣崎の沖、同じ中心・同じ縮尺） -->
-      <div class="map-shots">
-        <figure class="map-shots__one map-shots__one--depth"><img src="/assets/img/2.0/map-zoom.webp" alt="地図を寄せたところ。沖の等深線が細かく出ている" width="750" height="1631" loading="lazy" decoding="async" /></figure>
-        <figure class="map-shots__one"><img src="/assets/img/3.1/fleet-free.webp" alt="船団マップの無料の画面。船が集まる場所が、紫の升（おおよその範囲）で出ている" width="644" height="1400" loading="lazy" decoding="async" /></figure>
-        <figure class="map-shots__one"><img src="/assets/img/3.1/fleet-plus.webp" alt="船団マップの釣果ログ プラスの画面。同じ場所が、正確な位置と範囲の形で出ている" width="644" height="1400" loading="lazy" decoding="async" /></figure>
-      </div>
+      <p class="price-fine map-fine">無料は、ある程度まで寄ると点が消えます。</p>
+      <p class="price-fine map-fine">航海には使えません。</p>
+      <p class="section-link"><a href="https://map.margheritaworks.com/" target="_blank" rel="noopener">全国の海底の地図を開く →</a></p>
     </div>
   </section>
 
