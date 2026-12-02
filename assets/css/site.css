@@ -2387,3 +2387,11 @@ details.more[open] > summary { margin-bottom: 8px; }
 .changelog-more { margin-top: 16px; }
 .changelog-more > summary { cursor: pointer; font-weight: 700; color: var(--color-deep-orange); }
 .changelog-more[open] > summary { margin-bottom: 12px; }
+.nav-toggle summary { white-space: nowrap; }
+@media (max-width: 400px) {
+  .site-header__inner { gap: 8px; }
+  .brand__name { font-size: 17px; }
+  .nav-toggle summary { font-size: 14px; }
+}
+/* 06 は 01 の 3 分の 1 以下の高さに */
+.feature--mini { padding-top: 40px; padding-bottom: 40px; }
