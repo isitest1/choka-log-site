@@ -2009,7 +2009,6 @@ details:not([open]) .faq-icon-minus { display: none; }
 /* 地図の節（3.0 では短く、1 画面に収める） */
 .section--compact { padding-top: 56px; padding-bottom: 56px; }
 @media (max-width: 767px) {
-  #map .loop-video video { width: 50vw; }
   #map .split { gap: 24px; }
 }
 
@@ -2305,60 +2304,86 @@ details.more[open] > summary { margin-bottom: 8px; }
   .hero .hero-cta .gp-badge img { width: calc(var(--badge-h) * 646 / 192); }
 }
 
-/* 3.1：新機能の帯（船団マップ。見出しのすぐ下） */
-.band-31 {
-  margin-top: 56px;
-  background: var(--color-ocean-deep);
-  color: var(--color-paper);
-  padding: 48px 20px 0;
-  overflow: hidden;
+
+
+/* ─── MARK: 3.1 の作り直し（見出し＋ 1 文＋大きな画面。2026-12-02） ─── */
+/* ヘッダー：狭い幅ではロゴとダウンロードだけ見せ、ほかはメニューに畳む */
+.header-dl { display: none; }
+@media (max-width: 1199px) {
+  .site-header__inner { gap: 10px; }
+  .header-dl { display: inline-flex; margin-left: auto; padding: 9px 14px; font-size: 14px; white-space: nowrap; }
+  .nav-toggle { margin-left: 0; }
 }
-.band-31__inner {
-  max-width: var(--content-max);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 48px;
-  align-items: center;
-}
-.band-31__text { display: flex; flex-direction: column; gap: 12px; padding-bottom: 48px; }
-.band-31__kicker { margin: 0; font-size: var(--text-caption); font-weight: 700; letter-spacing: .08em; color: var(--color-fish-orange); }
-.band-31__heading { margin: 0; font-size: var(--text-heading); font-weight: 700; line-height: 1.35; }
-.band-31__body { margin: 0; font-size: var(--text-body); line-height: 1.8; color: rgba(255, 255, 255, .86); }
-.band-31__cta { margin: 8px 0 0; }
-.band-31__btn {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px;
-  border-radius: 999px; background: var(--color-fish-orange); color: var(--color-ocean-deep);
-  font-weight: 700; text-decoration: none;
-}
-.band-31__btn:hover, .band-31__btn:focus-visible { background: var(--color-paper); }
-.band-31__shot { margin: 0; align-self: end; line-height: 0; }
-/* 端末の画面の上の半分だけを見せる */
-.band-31__shot img { display: block; width: 300px; height: 420px; object-fit: cover; object-position: top; border-radius: 28px 28px 0 0; }
-.band-31 + .band-30 { margin-top: 0; border-top: 1px solid rgba(255, 255, 255, .12); }
-@media (max-width: 767px) {
-  .band-31 { padding-top: 36px; }
-  .band-31__inner { grid-template-columns: 1fr; gap: 0; }
-  .band-31__text { padding-bottom: 28px; }
-  .band-31__heading { font-size: var(--text-heading-sm); }
-  .band-31__body { font-size: var(--text-body-sm); }
-  .band-31__shot { justify-self: center; }
-  .band-31__shot img { width: 66vw; height: 52vw; }
+@media (max-width: 400px) {
+  .header-dl { padding: 8px 12px; font-size: 13px; }
+  .nav-toggle summary { padding-left: 8px; padding-right: 8px; }
 }
 
-/* 3.1：船団マップの節 */
-.fleet-points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.fleet-points li { padding-left: 14px; border-left: 3px solid var(--color-fish-orange); line-height: 1.8; }
-.fleet-more { margin-top: var(--section-gap); }
-.fleet-table { margin-top: 0; }
-.fleet-table td { font-size: var(--text-caption); }
-.fleet-text { margin: 0; line-height: 1.8; }
-.fleet-areas { font-weight: 700; }
-.fleet-areas[hidden] { display: none; }
-@media (max-width: 640px) {
-  .fleet-table th[scope="row"] { width: 44%; }
-  .fleet-table th[scope="row"] .nw { white-space: normal; }
-  .fleet-table thead th { white-space: normal; }
-  .fleet-table thead th + th { width: 28%; }
-  .fleet-table td { padding-left: 4px; padding-right: 4px; }
+/* 一番上：画面 1 枚まるごと（切り抜かない・傾けない・重ねない） */
+.hero-one { margin: 8px 0 0; }
+.hero-one__frame { position: relative; line-height: 0; }
+.hero-one img { display: block; height: 62vh; min-height: 420px; max-height: 640px; width: auto; border-radius: 28px; box-shadow: 0 10px 30px rgba(11, 26, 33, .18); }
+@media (max-width: 767px) {
+  .hero-one img { width: 300px; height: auto; min-height: 0; max-height: none; }
 }
+
+/* 01〜05：番号→見出し→文→写真 */
+.feature .split__text { gap: 14px; max-width: 520px; }
+.feature-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.feature-meta .tag { margin-left: 0; }
+.feature-no { font-family: var(--font-num); font-size: 14px; font-weight: 700; letter-spacing: .12em; color: var(--color-deep-orange); margin-right: 4px; }
+.feature-heading { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.4; }
+.feature-heading--sm { font-size: 20px; }
+.feature-lead { margin: 0; font-size: 15px; line-height: 1.8; }
+.feature-sub { margin: 0; font-size: 14px; line-height: 1.75; }
+.feature-fine { margin: 0; font-size: 13px; line-height: 1.7; color: var(--color-ink-muted); }
+.feature-fine[hidden] { display: none; }
+.feature .section-link { margin: 4px 0 0; }
+.feature .loop-video video { height: 72vh; max-height: 760px; }
+.feature .share-shot img { height: 72vh; max-height: 760px; }
+@media (max-width: 767px) {
+  .feature-heading { font-size: 26px; }
+  .feature-heading--sm { font-size: 19px; }
+  .feature .split { gap: 28px; }
+  .feature .loop-video video,
+  .feature .share-shot img { width: 300px; height: auto; max-height: none; }
+}
+
+/* 01：無料とプラスの 2 枚（押すと拡大） */
+.fleet-pair { display: grid; grid-template-columns: repeat(2, 260px); gap: 8px 20px; justify-content: center; }
+.fleet-pair__item { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.fleet-pair__label { order: -1; font-size: 13px; font-weight: 700; text-align: center; }
+.fleet-pair__frame { position: relative; display: block; line-height: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 24px rgba(11, 26, 33, .16); cursor: zoom-in; }
+.fleet-pair__frame img { display: block; width: 100%; height: auto; }
+.fleet-pair__note { position: absolute; padding: 3px 7px; border-radius: 6px; background: rgba(255, 255, 255, .92); color: var(--color-ink); font-size: 11px; font-weight: 700; line-height: 1.35; box-shadow: 0 1px 4px rgba(11, 26, 33, .18); }
+.fleet-pair__note--area { left: 6%; top: 47%; max-width: 64%; }
+.fleet-pair__note--line { right: 6%; top: 70%; }
+.fleet-pair__demo { grid-column: 1 / -1; margin: 0; text-align: right; font-size: 11px; color: var(--color-ink-muted); }
+@media (max-width: 767px) {
+  .fleet-pair { grid-template-columns: repeat(2, 165px); gap: 6px 12px; }
+  .fleet-pair__label { font-size: 12px; }
+  .fleet-pair__frame { border-radius: 16px; }
+  .fleet-pair__note { font-size: 9px; padding: 2px 5px; }
+}
+.zoom-dialog { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+.zoom-dialog::backdrop { background: rgba(11, 26, 33, .82); }
+.zoom-dialog img { display: block; max-width: 96vw; max-height: 92vh; width: auto; height: auto; border-radius: 20px; }
+
+/* ダウンロード（2 回目） */
+.feature-dl .feature-dl__cta { justify-content: center; }
+
+/* 06：小さい節（写真なし） */
+.feature--mini .col-narrow { display: flex; flex-direction: column; gap: 8px; }
+.feature-line { margin: 0; font-size: 15px; line-height: 1.8; }
+.feature-line a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 砂色の節が続く所は、境に細い線 */
+.section--sand + .section--sand { border-top: 1px solid var(--color-hairline); }
+
+/* プラスの表の下の 1 行 */
+.plan-fleet-note { margin-top: 10px; }
+
+/* 更新履歴：最新の 1 件だけ見せ、ほかは畳む */
+.changelog-more { margin-top: 16px; }
+.changelog-more > summary { cursor: pointer; font-weight: 700; color: var(--color-deep-orange); }
+.changelog-more[open] > summary { margin-bottom: 12px; }

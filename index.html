@@ -494,32 +494,20 @@
 
     <!-- デスクトップナビ -->
     <nav class="site-header__nav" aria-label="メインナビゲーション">
-      <a href="/#now"     class="nav-link">いま</a>
-      <a href="/#map"     class="nav-link">地図</a>
-      <a href="/#review"  class="nav-link">振り返り</a>
+      <a href="/#map"     class="nav-link">機能</a>
       <a href="/#plus"    class="nav-link">プラス</a>
-      <a href="/#share"   class="nav-link">共有</a>
-      <a href="/#import"  class="nav-link">取り込み</a>
       <a href="/#faq"     class="nav-link">よくある質問</a>
-      <a href="/#contact" class="nav-link">お問い合わせ</a>
-      <a href="/android/?src=header" class="nav-link">Android版</a>
       <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary" aria-label="App Store でダウンロード">App Store で見る →</a>
     </nav>
 
-    <!-- モバイルナビ（JS ゼロ） -->
+    <!-- 狭い幅：ロゴとダウンロードだけ見せ、ほかはメニューに畳む（JS ゼロ） -->
+    <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary header-dl" aria-label="App Store でダウンロード">App Store で見る →</a>
     <details class="nav-toggle" aria-label="ナビゲーションを開く">
       <summary>☰ メニュー</summary>
       <nav class="nav-toggle__menu" aria-label="モバイルナビゲーション">
-        <a href="/#now"      class="nav-link">いま</a>
-        <a href="/#map"      class="nav-link">地図</a>
-        <a href="/#review"   class="nav-link">振り返り</a>
+        <a href="/#map"      class="nav-link">機能</a>
         <a href="/#plus"     class="nav-link">プラス</a>
-        <a href="/#share"    class="nav-link">共有</a>
-        <a href="/#import"   class="nav-link">取り込み</a>
         <a href="/#faq"      class="nav-link">よくある質問</a>
-        <a href="/#contact"  class="nav-link">お問い合わせ</a>
-        <a href="/android/?src=header" class="nav-link">Android版</a>
-        <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store で見る →</a>
       </nav>
     </details>
   </div>
@@ -530,18 +518,11 @@
   <!-- ============ B: ヒーロー ============ -->
   <section class="hero" aria-labelledby="hero-headline">
     <h1 class="hero__headline" id="hero-headline">
-      <span class="tt-orange"><span class="nw">釣れた</span><span class="nw">瞬間に、</span></span><span class="nw">1枚撮るだけ。</span>
+      <span class="tt-orange"><span class="nw">船が集まる場所が、</span></span><span class="nw">地図で分かる。</span>
     </h1>
-    <p class="hero__sub hero__sub--lead">ボート釣りの釣果を記録するアプリです。</p>
+    <p class="hero__sub hero__sub--lead"><span class="nw">ボート釣りの地図と記録を、</span><span class="nw">ひとつのアプリで。</span><span class="nw">基本無料・広告なし。</span></p>
 
-    <!-- スマートフォンの幅：PC と同じ 3 枚（左 地図〈2.0・デモの記録〉・中央 いまの海〈3.0〉・右 振り返り〈3.0〉。地図は 1 枚だけ）を扇形に（上の部分だけ見せる） -->
-    <div class="hero__shot" aria-hidden="true">
-      <div class="phone-mockup hero__shot-side hero__shot-left"><img src="/assets/img/2.0/map-day-poster.webp" alt="" class="phone-mockup__screen" width="750" height="1631" decoding="async" /></div>
-      <div class="phone-mockup hero__shot-center"><img src="/assets/img/3.0/hero-chokyo.webp" alt="" class="phone-mockup__screen" width="750" height="1631" decoding="async" /></div>
-      <div class="phone-mockup hero__shot-side hero__shot-right"><img src="/assets/img/3.0/hero-review.webp" alt="" class="phone-mockup__screen" width="750" height="1631" decoding="async" /></div>
-    </div>
-
-    <!-- App Store バッジ + Google Play バッジ（スマートフォンの幅では縦に並ぶ。Android の端末では Android版を先に表示） -->
+    <!-- App Store バッジ + Google Play バッジ（Android の端末では Android版を先に表示） -->
     <div class="hero-cta">
       <div class="hero-cta__item hero-cta__ios">
       <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" aria-label="App Store でダウンロード">
@@ -567,78 +548,60 @@
         </a>
       </div>
     </div>
-    <p class="hero__fine">iPhone・Android　基本無料・広告なし</p>
 
-    <!-- 端末の画面（扇形 / デスクトップ。静止画だけ。動画は置かない） -->
-    <div class="hero__phones hero__phones--fan" aria-hidden="true">
-      <div class="phone-mockup phone-left">
-        <img src="/assets/img/2.0/map-day-poster.webp" alt="" class="phone-mockup__screen" width="750" height="1631" decoding="async" />
+    <!-- 画面：iPhone のリポジトリの docs/3.1/screens/01_free_map.png（船団マップの無料の画面。アプリに入れた見本〈架空のデータ〉で撮った物。画面 1 枚まるごと） -->
+    <figure class="hero-one">
+      <div class="hero-one__frame">
+        <img src="/assets/img/3.1/fleet-free.webp" alt="船団マップの無料の画面。野島崎の沖の海に、船が繰り返し集まった場所が紫の丸で出ている" width="644" height="1400" decoding="async" fetchpriority="high" />
+        <span class="share-shot__note">架空のデータです</span>
       </div>
-      <div class="phone-mockup phone-center">
-        <img src="/assets/img/3.0/hero-chokyo.webp" alt="" class="phone-mockup__screen" width="750" height="1631" decoding="async" />
-      </div>
-      <div class="phone-mockup phone-right">
-        <img src="/assets/img/3.0/hero-review.webp" alt="" class="phone-mockup__screen" width="750" height="1631" decoding="async" />
-      </div>
-    </div>
+    </figure>
   </section>
 
-  <!-- ============ B.4: 3.1 の新機能の帯（船団マップ） ============ -->
-  <!-- 画面：iPhone のリポジトリの docs/3.1/screens/states/standard/4_plus_map_mid.png（プラスの状態。船団の範囲の形と網・いかだ） -->
-  <div id="new-31" class="band-31">
-    <div class="band-31__inner">
-      <div class="band-31__text">
-        <p class="band-31__kicker">新機能　釣果ログ 3.1</p>
-        <h2 class="band-31__heading"><span class="nw">衛星が見た、</span><span class="nw">船が集まる場所。</span></h2>
-        <p class="band-31__body">2 年分の衛星画像から、全国の船釣りのポイントを地図に表示します。</p>
-        <p class="band-31__cta"><a class="band-31__btn" href="#fleet">船団マップについて</a></p>
-      </div>
-      <figure class="band-31__shot">
-        <img src="/assets/img/3.1/fleet-map.webp" alt="船団マップの地図。相模湾の沖に、船が繰り返し集まった場所が紫の範囲と点で出て、岸寄りに網・いかだの区域が出ている" width="644" height="1400" decoding="async" />
-      </figure>
-    </div>
-  </div>
-
-  <!-- ============ B.5: 3.0 の帯 ============ -->
-  <div id="whats-new" class="band-30">
-    <p>3.0 で、いまの海と、AI の振り返り・作戦が加わりました。</p>
-    <p class="band-30__sub"><a href="#changelog-31">3.1：衛星画像から、船が集まる場所を地図に表示する「船団マップ」が加わりました</a></p>
-  </div>
-
-  <!-- ============ 1: いま（NOW） ============ -->
-  <section id="now" class="section" aria-labelledby="now-heading">
+  <!-- ============ 01: 地図と船団マップ（MAP・3.1） ============ -->
+  <!-- 古い飛び先：2.0 の #track、3.1 の下見の #fleet も、ここに飛ぶ -->
+  <div id="track" aria-hidden="true"></div>
+  <div id="fleet" aria-hidden="true"></div>
+  <section id="map" class="section feature" aria-labelledby="map-heading">
     <div class="split">
       <div class="split__text">
-        <span class="tag">無料</span>
-        <h2 id="now-heading" class="section-heading"><span class="tt-orange"><span class="nw">いま、</span></span><span class="nw">何が</span><span class="nw">釣れているか。</span></h2>
-        <p class="section-lead">船宿の釣果を毎晩まとめて、いま好調な魚を海域ごとに出します。対応している海は、相模湾・東京湾をはじめ、全国に広げています。</p>
-        <p class="section-lead">3.0.5 から、魚を開くと「旬と釣り方」も出ます。その海域での旬の月、狙う水深、誘い方、仕掛けを、魚ごとにまとめました。釣り方の情報がまだない魚もあります。</p>
-        <p class="section-lead">出船の目安も出します。平均の風と波に加えて、最大瞬間風速も見ています。設定で、ふだん乗るのが「自分の船」か「遊漁船」かを選ぶと、それぞれに合った目安で判定します。</p>
-        <p class="section-lead">3.0.5 で、海域を細かく分け直し、地方ごとに並べました。前に選んでいた海域が分かれた方は、アプリを開いたときの案内から、よく行く海域を選び直してください。海域は順に増やしています。いまは見られない海域でも、見られるようになったら、アプリを開いたときにお知らせします。</p>
-        <p class="section-link"><a href="#survey-area">見たい海を教える →</a></p>
+        <p class="feature-meta"><span class="feature-no">01</span><span class="tag">無料</span><span class="tag">新機能 3.1</span></p>
+        <h2 id="map-heading" class="feature-heading"><span class="tt-orange"><span class="nw">この地図、</span></span><span class="nw">無料です。</span></h2>
+        <p class="feature-lead">全国の等深線と、衛星画像から見つけた『船が集まる場所』を表示できます。</p>
+        <p class="feature-sub">無料はおおよその場所まで。正確な位置と月ごとの多さは釣果ログ プラス（7 日間の無料体験、自動課金なし）。</p>
+        <!-- 対応している海域の数は、ページを開いたときに船団マップの一覧（index.json）から数えて出す。取れなかったときは何も出さない（/assets/js/fleet-areas.js） -->
+        <p class="feature-fine" id="fleet-areas" hidden></p>
+        <p class="feature-fine">iPhone 版から提供（Android は準備中）。航海には使用できません。</p>
+        <p class="section-link"><a href="https://map.margheritaworks.com/" target="_blank" rel="noopener">全国の海底の地図を開く →</a></p>
       </div>
-      <figure class="loop-video">
-        <div class="loop-video__frame">
-          <video class="js-section-video" muted loop playsinline preload="none" width="720" height="1280"
-            poster="/assets/img/3.0/r2-now-poster.webp"
-            aria-label="釣況の「いま」で、東京湾のカードがマダイ、カワハギ、サワラと切り替わり、サワラの画面を開いて、推移からいまの釣れ方まで下へ送る動画">
-            <source src="/assets/img/3.0/r2-now.webm?v=2" type="video/webm" />
-            <source src="/assets/img/3.0/r2-now.mp4?v=2" type="video/mp4" />
-          </video>
-          <button type="button" class="loop-video__play" aria-label="動画を再生する">▶ 再生</button>
-        </div>
-        <figcaption>出船の判断は、船宿とご自身でお願いします。</figcaption>
-      </figure>
+      <!-- 画面：iPhone のリポジトリの docs/3.1/screens/01_free_map.png と 05_trial_map.png（同じ海域・同じ縮尺。アプリに入れた見本〈架空のデータ〉で撮った物） -->
+      <div class="fleet-pair">
+        <figure class="fleet-pair__item">
+          <figcaption class="fleet-pair__label">無料：おおよその場所</figcaption>
+          <a class="fleet-pair__frame" href="/assets/img/3.1/fleet-free.webp" data-zoom aria-label="無料の画面を拡大する">
+            <img src="/assets/img/3.1/fleet-free.webp" alt="無料の画面。船が繰り返し集まった場所が、紫の丸でおおよそ出ている。等深線と岸の形も見える" width="644" height="1400" loading="lazy" decoding="async" />
+            <span class="fleet-pair__note fleet-pair__note--area">紫の範囲＝船が繰り返し集まった場所</span>
+            <span class="fleet-pair__note fleet-pair__note--line">線＝等深線</span>
+          </a>
+        </figure>
+        <figure class="fleet-pair__item">
+          <figcaption class="fleet-pair__label">プラス：正確な位置と形</figcaption>
+          <a class="fleet-pair__frame" href="/assets/img/3.1/fleet-plus.webp" data-zoom aria-label="プラスの画面を拡大する">
+            <img src="/assets/img/3.1/fleet-plus.webp" alt="プラスの画面。同じ海で、船が集まった場所が正確な位置と範囲の形で出ている" width="644" height="1400" loading="lazy" decoding="async" />
+          </a>
+        </figure>
+        <p class="fleet-pair__demo">架空のデータです</p>
+      </div>
     </div>
   </section>
 
-  <!-- ============ 2: 撮るだけ（HOWTO） ============ -->
-  <section id="howto" class="section section--sand" aria-labelledby="howto-heading">
+  <!-- ============ 02: 写真 1 枚で記録（HOWTO） ============ -->
+  <section id="howto" class="section section--sand feature" aria-labelledby="howto-heading">
     <div class="split split--flip">
       <div class="split__text">
-        <span class="tag">無料</span>
-        <h2 id="howto-heading" class="section-heading"><span class="tt-orange"><span class="nw">船の上で、</span></span><span class="nw">入力なんて</span><span class="nw">してられない。</span></h2>
-        <p class="section-lead">釣れたら、1枚撮るだけ。魚の名前、水深、潮、海面水温まで自動で入ります。</p>
+        <p class="feature-meta"><span class="feature-no">02</span></p>
+        <h2 id="howto-heading" class="feature-heading"><span class="tt-orange"><span class="nw">船の上で、</span></span><span class="nw">入力なんて</span><span class="nw">してられない。</span></h2>
+        <p class="feature-lead">釣れた瞬間に 1 枚撮るだけで、魚種・水深・潮・水温まで自動で入ります。</p>
       </div>
       <figure class="loop-video">
         <div class="loop-video__frame">
@@ -652,158 +615,59 @@
         </div>
       </figure>
     </div>
-    <div class="container">
-      <!-- 押すと説明が開く。1 つ開くと、ほかは閉じる -->
-      <ol class="flow flow--open">
-        <li><details name="howto-flow" class="flow__item">
-          <summary><span class="flow__n" aria-hidden="true">1</span><span>出港したら、釣行を開始</span></summary>
-          <p class="flow__body">地図の左上の「釣行を開始」を押すと、航跡の記録が始まります。帰港したら「終了」を押してください。押し忘れても、釣果はいつも通り記録できます。</p>
-        </details></li>
-        <li><details name="howto-flow" class="flow__item">
-          <summary><span class="flow__n" aria-hidden="true">2</span><span>釣れたら、1枚撮る</span></summary>
-          <p class="flow__body">画面下の中央のカメラで撮るだけ。魚種・水深・潮・海面水温が入り、そのまま、いまの海と答え合わせができます。違うところがあれば、そこだけ直してください。</p>
-        </details></li>
-        <li><details name="howto-flow" class="flow__item">
-          <summary><span class="flow__n" aria-hidden="true">3</span><span>帰ったら、振り返り</span></summary>
-          <p class="flow__body">釣行の画面で押すと、その日の船宿の釣果と並べた振り返りを作ります。船宿の釣果は夜9時ごろに届くので、作れるのはそれ以降です。</p>
-        </details></li>
-      </ol>
+  </section>
+
+  <!-- ============ 03: いま（NOW） ============ -->
+  <section id="now" class="section feature" aria-labelledby="now-heading">
+    <div class="split">
+      <div class="split__text">
+        <p class="feature-meta"><span class="feature-no">03</span></p>
+        <h2 id="now-heading" class="feature-heading"><span class="tt-orange"><span class="nw">いま、</span></span><span class="nw">何が</span><span class="nw">釣れているか。</span></h2>
+        <p class="feature-lead">船宿の釣果を毎晩まとめて、海域ごとに好調な魚を表示します。</p>
+        <p class="section-link"><a href="#survey-area">見たい海を教える →</a></p>
+        <p class="feature-fine">出船の判断は、船宿とご自身でお願いします。</p>
+      </div>
+      <figure class="loop-video">
+        <div class="loop-video__frame">
+          <video class="js-section-video" muted loop playsinline preload="none" width="720" height="1280"
+            poster="/assets/img/3.0/r2-now-poster.webp"
+            aria-label="釣況の「いま」で、東京湾のカードがマダイ、カワハギ、サワラと切り替わり、サワラの画面を開いて、推移からいまの釣れ方まで下へ送る動画">
+            <source src="/assets/img/3.0/r2-now.webm?v=2" type="video/webm" />
+            <source src="/assets/img/3.0/r2-now.mp4?v=2" type="video/mp4" />
+          </video>
+          <button type="button" class="loop-video__play" aria-label="動画を再生する">▶ 再生</button>
+        </div>
+      </figure>
     </div>
   </section>
 
-  <!-- ============ 2.5: 共有（SHARE）3.0.3 ============ -->
-  <section id="share" class="section" aria-labelledby="share-heading">
-    <div class="split">
+  <!-- ============ 04: 作戦（PLAN） ============ -->
+  <section id="plan" class="section section--sand feature" aria-labelledby="plan-heading">
+    <div class="split split--flip">
       <div class="split__text">
-        <span class="tag">無料</span>
-        <h2 id="share-heading" class="section-heading"><span class="tt-orange"><span class="nw">同じ船の</span><span class="nw">仲間と、</span></span><span class="nw">その日の</span><span class="nw">釣行を</span><span class="nw">分け合う</span></h2>
-        <p class="section-lead">同じ船に乗った人に、その日の釣果・写真・航跡・メモを、ひとつのファイルにまとめて送れます。</p>
-        <p class="section-lead">受け取った人は、そのまま自分の釣果ログに取り込めます。誰が何を釣ったかも、どこを走ったかも、みんなの記録に残ります。</p>
+        <p class="feature-meta"><span class="feature-no">04</span><span class="tag">無料</span></p>
+        <h2 id="plan-heading" class="feature-heading"><span class="tt-orange"><span class="nw">金曜の夜、</span></span><span class="nw">もう釣りは</span><span class="nw">始まってる。</span></h2>
+        <p class="feature-lead">日と魚を選ぶと、時間・水深・仕掛けを 1 枚の作戦にまとめます。</p>
+        <p class="feature-fine">今の釣況との照らし合わせと、帰港後の答え合わせは釣果ログ プラス。</p>
       </div>
-      <!-- iPhone のリポジトリの docs/3.0.3/screens/03c_インポートの確かめ.png（デモのデータ。場所は写っていない） -->
+      <!-- iPhone のリポジトリの docs/3.0.6/screenshots/plan306/306_scheduled.png（デモのデータ。場所は写っていない） -->
       <figure class="share-shot">
         <div class="share-shot__frame">
-          <img src="/assets/img/3.0.3/share-import.webp" alt="受け取った人が開いたところ。「この釣行をインポートしますか」と、釣行の日付・釣果の数・写真の数" width="644" height="1400" loading="lazy" decoding="async" />
+          <img src="/assets/img/3.0.5/plan-card.webp" alt="作戦の画面。日付と魚を選ぶと、アマダイの水深帯・仕掛けと結論を1枚にまとめた札。釣行予定の印" width="644" height="1400" loading="lazy" decoding="async" />
           <span class="share-shot__note">架空のデータです</span>
         </div>
       </figure>
     </div>
-    <div class="container">
-      <!-- 押すと説明が開く。1 つ開くと、ほかは閉じる -->
-      <ol class="flow flow--open">
-        <li><details name="share-flow" class="flow__item">
-          <summary><span class="flow__n" aria-hidden="true">1</span><span>釣行を開いて「共有」</span></summary>
-          <p class="flow__body">釣行の画面か、地図の画面の「共有」を押します。「釣果ログ_釣行_日付.zip」というファイルができます。</p>
-        </details></li>
-        <li><details name="share-flow" class="flow__item">
-          <summary><span class="flow__n" aria-hidden="true">2</span><span>いつもの方法で送る</span></summary>
-          <p class="flow__body">AirDrop、メッセージ、LINE、メールなど、ふだん使っている方法で送ってください。</p>
-        </details></li>
-        <li><details name="share-flow" class="flow__item">
-          <summary><span class="flow__n" aria-hidden="true">3</span><span>受け取った人が取り込む</span></summary>
-          <p class="flow__body">iPhone では、受け取ったファイルの共有のメニューから「釣果ログに取り込む」を選び、釣果ログを開きます。Android では、共有のメニューから釣果ログを選びます。「この釣行をインポートしますか」と出たら、取り込むを押してください。</p>
-        </details></li>
-      </ol>
-      <div class="share-notes">
-        <p>受け取る人にも、釣果ログが入っている必要があります。iPhone 同士、Android 同士のほか、iPhone と Android の間でも送り合えます。</p>
-        <p>ファイルには釣った場所も入っています。送る相手をよく選んでください。ファイルは送る人と受け取る人の間で直接やり取りされ、私たちのサーバーには送られません。</p>
-        <p>AI の振り返りはファイルに入りません。同じ釣行がすでに入っているときは、二重に取り込まれません。</p>
-      </div>
-    </div>
   </section>
 
-  <!-- ============ 2.8: 船団マップ（FLEET）3.1 ============ -->
-  <section id="fleet" class="section section--sand" aria-labelledby="fleet-heading">
+  <!-- ============ 05: AI の振り返り（REVIEW） ============ -->
+  <section id="review" class="section feature" aria-labelledby="review-heading">
     <div class="split">
       <div class="split__text">
-        <h2 id="fleet-heading" class="section-heading"><span class="tt-orange"><span class="nw">衛星が見た、</span></span><span class="nw">船が集まる場所。</span></h2>
-        <p class="section-lead">釣果ログ 3.1 の「船団マップ」は、ヨーロッパの地球観測衛星 Sentinel-2 が撮影した直近 2 年分の画像から、船が繰り返し集まった場所を全国の海で探し出し、地図に表示します。初めての海でも、船が集まる場所の見当がつきます。</p>
-        <ul class="fleet-points">
-          <li><strong>船団ポイント</strong>：船が繰り返し写った場所を、多さの 3 段階で表示します。</li>
-          <li><strong>月ごとの船の多さ</strong>：どの季節に船が集まる場所かを、月ごとのグラフで確認できます（釣果ログ プラス）。</li>
-          <li><strong>網・いかだ</strong>：定置網や養殖のいかだと思われる区域と、定置漁業権・区画漁業権の区域を表示します。航行の安全のため、どなたでも無料で表示できます。</li>
-        </ul>
+        <p class="feature-meta"><span class="feature-no">05</span><span class="tag">最初の 3 回まで無料</span></p>
+        <h2 id="review-heading" class="feature-heading"><span class="tt-orange"><span class="nw">帰ったら、</span></span><span class="nw">AI と振り返り。</span></h2>
+        <p class="feature-lead">その日の船宿の釣果と並べて、よかったことと次に試すことを書きます。</p>
       </div>
-      <!-- 画面：iPhone のリポジトリの docs/3.1/screens/states/standard/4_plus_sheet.png（プラスの状態。範囲の形と月ごとの棒） -->
-      <figure class="share-shot">
-        <div class="share-shot__frame">
-          <img src="/assets/img/3.1/fleet-sheet.webp" alt="船団ポイントの画面。相模湾の沖の範囲の形と、「船がよく集まる場所です。」、多さは特に多い、月ごとの船の多さのグラフ（10月から3月が多い）、マイポイントに追加と緯度経度をコピーのボタン" width="644" height="1400" loading="lazy" decoding="async" />
-        </div>
-      </figure>
-    </div>
-
-    <div class="split split--flip fleet-more">
-      <div class="split__text">
-        <table class="plan-table fleet-table">
-          <caption class="sr-only">船団マップの、無料と釣果ログ プラスで使えるもの</caption>
-          <thead>
-            <tr><th scope="col"><span class="sr-only">機能</span></th><th scope="col">無料</th><th scope="col" class="plan-table__plus"><span class="nw">釣果ログ</span> <span class="nw">プラス</span></th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">船団ポイントの位置</th><td><span class="nw">500m 四方の</span><span class="nw">範囲で表示</span></td><td><span class="nw">正確な位置と</span><span class="nw">範囲の形</span></td></tr>
-            <tr><th scope="row">多さ（3 段階）</th><td>○</td><td>○</td></tr>
-            <tr><th scope="row">月ごとの船の多さ</th><td class="is-no">－</td><td>○</td></tr>
-            <tr><th scope="row"><span class="nw">この近くの</span><span class="nw">ご自身の釣果</span></th><td class="is-no">－</td><td>○</td></tr>
-            <tr><th scope="row"><span class="nw">マイポイントに追加・</span><span class="nw">緯度経度のコピー</span></th><td class="is-no">－</td><td>○</td></tr>
-            <tr><th scope="row">網・いかだ</th><td>○</td><td>○</td></tr>
-          </tbody>
-        </table>
-        <p class="fleet-text">無料でお使いの方も、船団ポイントの画面から「7 日間、無料で詳しく表示する」を選ぶと、7 日間は正確な位置と月ごとの船の多さを表示できます。期間の終了後に、自動で課金されることはありません。</p>
-        <!-- 対応している海域の数は、ページを開いたときに船団マップの一覧（index.json）から数えて出す。取れなかったときは何も出さない（/assets/js/fleet-areas.js） -->
-        <p class="fleet-text fleet-areas" id="fleet-areas" hidden></p>
-        <p class="fleet-text">船団マップは iPhone 版から提供します。Android 版は、準備が整いしだい対応します。</p>
-        <p class="price-fine">衛星の画像から、船が繰り返し集まった場所を推定したものです。釣果を保証するものではありません。航海には正規の海図と航海計器を使用してください。</p>
-      </div>
-      <!-- 画面：iPhone のリポジトリの docs/3.1/screens/real/real_07_net_map.png（網〈緑の区域〉といかだ〈灰色の点線の区域〉） -->
-      <figure class="share-shot">
-        <div class="share-shot__frame">
-          <img src="/assets/img/3.1/fleet-net.webp" alt="網・いかだの地図。鎌倉の沖に、緑の網の区域と、灰色の点線のいかだの区域が出ている" width="644" height="1400" loading="lazy" decoding="async" />
-        </div>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ 3: 地図（MAP） ============ -->
-  <!-- 2.0 の TRACK の節への古い飛び先 #track も、#map と同じ所に飛ぶ -->
-  <div id="track" aria-hidden="true"></div>
-  <section id="map" class="section section--compact" aria-labelledby="map-heading">
-    <div class="split">
-      <div class="split__text">
-        <span class="tag">無料</span>
-        <h2 id="map-heading" class="section-heading"><span class="tt-orange"><span class="nw">この地図、</span></span><span class="nw">無料です。</span></h2>
-        <p class="section-lead">全国の等深線を、寄るほど細かく。出港から帰港までの航跡も残ります。</p>
-        <p class="section-link"><a href="https://map.margheritaworks.com/" target="_blank" rel="noopener">全国の海底の地図を開く →</a></p>
-      </div>
-      <figure class="loop-video">
-        <div class="loop-video__frame">
-          <video class="js-section-video" muted loop playsinline preload="none" width="750" height="1631" style="aspect-ratio:750/1631"
-            poster="/assets/img/2.0/map-day-poster.webp"
-            aria-label="地図のタブで、2026年10月3日の釣行を再生する動画。三崎港を出て、釣り場で流し、アジ・マダイ・カワハギを釣って帰港するまで">
-            <source src="/assets/img/2.0/map-day.webm" type="video/webm" />
-            <source src="/assets/img/2.0/map-day.mp4" type="video/mp4" />
-          </video>
-          <button type="button" class="loop-video__play" aria-label="動画を再生する">▶ 再生</button>
-        </div>
-        <figcaption>画面はデモ用の記録です。<br />航海には使えません。</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ 4: 振り返り（REVIEW） ============ -->
-  <section id="review" class="section section--sand" aria-labelledby="review-heading">
-    <div class="split">
-      <div class="split__text">
-        <span class="tag">最初の3回まで無料</span>
-        <h2 id="review-heading" class="section-heading"><span class="tt-orange"><span class="nw">海のせい？</span></span><span class="nw">自分のせい？</span></h2>
-        <p class="section-lead">その日の船宿の釣果と並べて、AI が振り返ります。よかったことと、次に試すことまで書きます。</p>
-        <ul class="kinds" aria-label="4つの日">
-          <li>腕で釣った日</li>
-          <li>海に乗った日</li>
-          <li>海が渋かった日</li>
-          <li>取りこぼした日</li>
-        </ul>
-      </div>
-      <div class="media-pair">
         <figure class="loop-video">
         <div class="loop-video__frame">
           <video class="js-section-video" muted loop playsinline preload="none" width="720" height="1280"
@@ -815,49 +679,47 @@
           <button type="button" class="loop-video__play" aria-label="動画を再生する">▶ 再生</button>
         </div>
       </figure>
-        <div class="media-pair__shot"><img src="/assets/img/3.0/hero-review-next.webp" alt="振り返りの下の方。時間の使い方、自分の過去との比べ、よかったこと、次に試すこと" class="phone-mockup__screen" width="750" height="995" decoding="async" /></div>
+    </div>
+  </section>
+
+  <!-- ============ ダウンロード（2 回目） ============ -->
+  <section id="download-2" class="section section--sand section--compact feature-dl" aria-label="ダウンロード">
+    <div class="hero-cta feature-dl__cta">
+      <div class="hero-cta__item hero-cta__ios">
+      <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" aria-label="App Store でダウンロード">
+        <img
+          src="/assets/img/appstore-badge-ja.svg"
+          alt="App Store でダウンロード"
+          class="appstore-badge"
+          width="141" height="52"
+          decoding="async"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+        />
+        <!-- バッジ画像がない場合のフォールバック -->
+        <span class="btn-primary" style="display:none" aria-hidden="true">
+          ▶ App Store でダウンロード
+        </span>
+      </a>
+      </div>
+
+      <div class="hero-cta__item hero-cta__android">
+        <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="gp-badge" aria-label="Google Play で手に入れよう">
+          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" alt="Google Play で手に入れよう" width="180" height="70" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex'" />
+          <span class="btn-primary btn-android gp-badge__fallback" style="display:none">Google Play で手に入れよう</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ============ 5: 作戦（PLAN） ============ -->
-  <section id="plan" class="section" aria-labelledby="plan-heading">
-    <div class="split split--flip">
-      <div class="split__text">
-        <span class="tag">無料・照らし合わせはプラス</span>
-        <h2 id="plan-heading" class="section-heading"><span class="tt-orange"><span class="nw">金曜の夜、</span></span><span class="nw">もう釣りは</span><span class="nw">始まってる。</span></h2>
-        <p class="section-lead">釣行の日と狙う魚を選ぶと、潮と風の予報と、魚種ごとの釣り方の資料から、本命の時間・水深帯・仕掛け・誘い方を1枚の作戦にまとめます。ここまでは、どなたでも無料でご覧いただけます。</p>
-        <p class="section-lead">釣果ログ プラスでは、いまの船宿の釣況とあなたの過去の記録を海底地図に重ねて、作戦を絞り込みます。釣行予定の日の予報が変わったときにお知らせし、帰港後は AI の振り返りとあわせて、作戦がどれだけ当たったかを答え合わせします。</p>
-      </div>
-      <!-- iPhone のリポジトリの docs/3.0.6/screenshots/plan306/306_scheduled.png（デモのデータ。場所は写っていない） -->
-      <figure class="share-shot">
-        <div class="share-shot__frame">
-          <img src="/assets/img/3.0.5/plan-card.webp" alt="作戦の画面。日付と魚を選ぶと、アマダイの水深帯・仕掛けと結論を1枚にまとめた札。釣行予定の印" width="644" height="1400" loading="lazy" decoding="async" />
-          <span class="share-shot__note">架空のデータです</span>
-        </div>
-      </figure>
-    </div>
-
-    <!-- たまるほど、自分の海になる。（2.0 の ZUKAN・SHARE・ANALYSIS・DEPTH・AUTO・VIEWS を畳んだ段。古い飛び先を残す） -->
-    <div class="container" id="features" style="margin-top:var(--section-gap);">
-      <h3 class="sub-heading" style="font-size:var(--text-heading);"><span class="tt-orange"><span class="nw">たまるほど、</span></span><span class="nw">自分の</span><span class="nw">海になる。</span></h3>
-      <p class="section-lead">分析、図鑑、シェア画像は、無料のままです。3.0.5 から、図鑑の魚のページに「旬と釣り方」が加わりました。</p>
-      <div class="mini-grid mini-grid--many">
-        <figure class="mini-card"><img src="/assets/img/2.0/past-2-trips.webp" alt="地図に過去の釣行を2回分出した画面。釣行ごとに色を変えた航跡の線と、釣れた魚の名前（デモ用の記録）" width="750" height="1631" loading="lazy" decoding="async" /><figcaption>釣行の航跡</figcaption></figure>
-        <figure class="mini-card"><img src="/assets/img/2.0/catch-detail.webp" alt="釣果の画面。マダイ 52cm、水深 78m、釣った時の潮位のグラフ、天気・風・底質・潮流（デモ用の記録）" width="750" height="1631" loading="lazy" decoding="async" /><figcaption>釣果の詳細</figcaption></figure>
-        <figure class="mini-card"><img src="/assets/img/2.0/auto-trip-timeline.webp" alt="釣行の画面。航跡の入った地図と、潮位・潮流・風・天気の帯の上に釣れた時刻が並ぶタイムライン（デモ用の記録）" width="750" height="1631" loading="lazy" decoding="async" /><figcaption>釣行のタイムライン</figcaption></figure>
-        <figure class="mini-card" id="auto-data"><img src="/assets/img/2.0/analysis.webp" alt="分析の画面。よく釣れている条件と傾向の一覧" width="750" height="1631" loading="lazy" decoding="async" /><figcaption>統計分析</figcaption></figure>
-        <figure class="mini-card"><img src="/assets/img/2.0/auto-matrix.webp" alt="分析の水深×潮の表と、魚種ランキング、魚種ごとの水深レンジ（デモ用の記録）" width="750" height="1631" loading="lazy" decoding="async" /><figcaption>水深×潮</figcaption></figure>
-        <figure class="mini-card"><img src="/assets/img/2.0/views-gallery-real.webp" alt="記録のギャラリー。釣った魚の写真がタイルで並ぶ" width="750" height="1625" loading="lazy" decoding="async" /><figcaption>ギャラリー</figcaption></figure>
-        <figure class="mini-card"><img src="/assets/img/2.0/views-species-real.webp" alt="記録を魚種ごとにまとめた一覧" width="750" height="1625" loading="lazy" decoding="async" /><figcaption>魚種ごと</figcaption></figure>
-        <figure class="mini-card"><img src="/assets/img/2.0/views-depth-real.webp" alt="記録を水深の深い順に並べた一覧" width="750" height="1625" loading="lazy" decoding="async" /><figcaption>水深の順</figcaption></figure>
-        <figure class="mini-card" id="zukan"><img src="/assets/img/3.0/zukan-now.webp" alt="図鑑のワラサの画面の「今の相模湾」。始まった、7日前より上がった船宿5軒中1軒、直近14日の推移" width="750" height="1101" loading="lazy" decoding="async" /><figcaption>図鑑</figcaption></figure>
-        <figure class="mini-card"><img src="/assets/img/2.0/zukan-pb-real.webp" alt="図鑑のワラサの自己記録の推移。75cm から 86cm までのグラフと、すべての記録の一覧" width="750" height="1625" loading="lazy" decoding="async" /><figcaption>自己記録の推移</figcaption></figure>
-        <figure class="mini-card" id="share-image"><img src="/assets/img/3.0/share-line.webp" alt="シェア画像。ワラサ 70cm に、今の海の一行「相模湾 ブリ 始まりの日の1尾」。場所は出ない" width="750" height="1631" loading="lazy" decoding="async" /><figcaption>シェア画像</figcaption></figure>
-        <figure class="mini-card"><img src="/assets/img/3.0/bulk-review-top.webp" alt="まとめた振り返り。30釣行を4つに分けたます目と、海に乗るのがうまいタイプ" width="750" height="1631" loading="lazy" decoding="async" /><figcaption>まとめた振り返り<span class="tag tag--plus" style="margin:2px 0 0;">プラス</span></figcaption></figure>
-      </div>
-      <p class="price-fine" style="margin-top:12px;">釣行の航跡、釣果の詳細、釣行のタイムライン、水深×潮の画面はデモ用の記録です。</p>
-      <p class="section-link" style="margin-top:24px;"><a href="/analysis/">分析の見方をくわしく見る →</a></p>
+  <!-- ============ 06: ほかにも、できること（小さい節。共有・取り込み・分析） ============ -->
+  <!-- 古い飛び先 #share・#import・#import-steps・#features は、この節の各行に付ける -->
+  <section id="more" class="section section--compact feature feature--mini" aria-labelledby="more-heading">
+    <div class="col-narrow">
+      <p class="feature-meta"><span class="feature-no">06</span></p>
+      <h2 id="more-heading" class="feature-heading feature-heading--sm">ほかにも、できること。</h2>
+      <p class="feature-line" id="share">同じ船の仲間と、釣果・写真・航跡を送り合えます。</p>
+      <p class="feature-line" id="import"><span id="import-steps"></span><a href="/kaichozu/">海釣図V の記録を取り込めます。</a></p>
+      <p class="feature-line" id="features"><a href="/analysis/">分析・図鑑・シェア画像は無料です。</a></p>
     </div>
   </section>
 
@@ -865,7 +727,7 @@
   <section id="plus" class="section section--sand" aria-labelledby="plus-heading">
     <div class="col-narrow">
       <h2 id="plus-heading" class="section-heading">釣果ログ プラス</h2>
-      <p class="section-lead" style="margin-top:16px;">2.0 で使えていたものは、すべてそのまま無料です。解約しても、記録も、書いてもらった振り返りも消えません。</p>
+      <p class="section-lead" style="margin-top:16px;">正確な船団ポイント、作戦の照らし合わせ、AI の振り返りをご利用いただけます。</p>
       <table class="plan-table">
         <caption class="sr-only">無料とプラスで使えるもの</caption>
         <thead>
@@ -890,6 +752,7 @@
           <tr><th scope="row">海の上の通知</th><td class="is-no">−</td><td>○</td></tr>
         </tbody>
       </table>
+      <p class="feature-fine plan-fleet-note">船団マップは 7 日間の無料体験があります。期間後に自動で課金されることはありません。</p>
       <p class="price-fine">※1 船宿ごとの直近の一覧（船宿の名前と釣果）は、プラスだけです。</p>
       <p class="price">年額 5,400円（月あたり450円）／月額 600円。税込・自動更新。</p>
       <details class="terms-box" id="plus-terms">
@@ -908,70 +771,6 @@
           <dt>プライバシー</dt><dd><a href="/privacy/">プライバシーポリシー</a></dd>
         </dl>
       </details>
-    </div>
-  </section>
-
-  <!-- ============ 7: 取り込み（IMPORT） ============ -->
-  <section id="import" class="section" aria-labelledby="import-heading">
-    <div class="split">
-      <div class="split__text">
-        <span class="tag">無料</span>
-        <h2 id="import-heading" class="section-heading"><span class="tt-orange"><span class="nw">これまでの</span><span class="nw">記録も、</span></span><span class="nw">いっしょに。</span></h2>
-        <p class="section-lead">海釣図V のバックアップから、航跡と釣果を取り込めます。取り込みはスマートフォンの中だけで、外には何も送りません。</p>
-      </div>
-      <figure class="loop-video">
-        <div class="loop-video__frame">
-          <video class="js-section-video" muted loop playsinline preload="none" width="720" height="1280"
-            poster="/assets/img/3.0/r6-import-poster.webp"
-            aria-label="海釣図のバックアップの取り込みで、点を「魚」の札で絞り、写真を自動で探すを選び、確かめて取り込むまでの動画">
-            <source src="/assets/img/3.0/r6-import.webm" type="video/webm" />
-            <source src="/assets/img/3.0/r6-import.mp4" type="video/mp4" />
-          </video>
-          <button type="button" class="loop-video__play" aria-label="動画を再生する">▶ 再生</button>
-        </div>
-      </figure>
-    </div>
-    <div class="container">
-      <!-- 押すと手順が開く。1 つ開くと、ほかは閉じる（中に画面が入るので、PC でも縦に並べる） -->
-      <ol class="flow flow--open flow--stack" id="import-steps">
-        <li><details name="import-flow" class="flow__item">
-          <summary><span class="flow__n" aria-hidden="true">1</span><span>バックアップを選ぶ</span></summary>
-          <div class="flow__body flow__body--steps">
-          <ol class="import-steps">
-        <li class="no-shot"><div><h4>海釣図V のバックアップの機能で zip を作る</h4></div></li>
-        <li><div><h4>釣果ログの 設定 →「釣行の記録」→「海釣図のバックアップから取り込む」で、その zip を選ぶ</h4><p>ファイルのアプリから zip を選ぶと、中に入っている航跡とマイポイントの数が出ます。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-1.webp" alt="設定の「釣行の記録」。GPX から釣行を取り込む、海釣図のバックアップから取り込む" width="750" height="1631" loading="lazy" decoding="async" /><img src="/assets/img/3.0/import-2.webp" alt="海釣図のバックアップの中身。航跡171回（2022年5月〜2026年10月）、マイポイント803か所" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
-          </ol>
-          </div>
-        </details></li>
-        <li><details name="import-flow" class="flow__item">
-          <summary><span class="flow__n" aria-hidden="true">2</span><span>釣果にする点を選ぶ</span></summary>
-          <div class="flow__body flow__body--steps">
-          <ol class="import-steps">
-        <li><div><h4>取り込む航跡を選ぶ</h4><p>期間で絞れます。すでにアプリにある航跡と時間が重なる回は、「取り込み済み」として最初から外れます。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-3.webp" alt="取り込む航跡の一覧。日時・時間・距離が並び、取り込む航跡171回" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
-        <li><div><h4>釣果にするマイポイントを選ぶ</h4><p>最初は何も選ばれていません。アイコン、色、付けた日、「釣行中に付けた点だけ」、名前のまとまりで絞って選びます。点を選ばず、航跡だけを取り込むこともできます。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-4.webp" alt="釣果にする点を選ぶ画面。アイコンの「魚 27」を選んだところ。色・付けた日・釣行中に付けた点だけの絞り込み" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
-        <li class="no-shot"><div><h4>魚の名前を確かめる</h4><p>点の名前が魚の一覧に合えば、自動で入ります（ひらがなや、カッコ書き、絵文字の付いた名前も見ます）。合わない名前は、まとまりごとに一度に決められます。</p></div></li>
-          </ol>
-          </div>
-        </details></li>
-        <li><details name="import-flow" class="flow__item">
-          <summary><span class="flow__n" aria-hidden="true">3</span><span>取り込む</span></summary>
-          <div class="flow__body flow__body--steps">
-          <ol class="import-steps">
-        <li><div><h4>写真を「iPhone から自動で探す」か「何もしない」を選ぶ</h4><p>自動のときは、釣果の時刻の前後10分以内に撮った写真を、いちばん近い釣果に1枚付けます。写真の位置は使いません。写真ライブラリの許可を求めるのは、写真を探すときだけです。写真はスマートフォンの外へ送りません。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-5.webp" alt="写真の選び方。iPhone から自動で探す、何もしない" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
-        <li><div><h4>件数を確かめて取り込む</h4><p>途中で「やめる」を押すと、その回の分は何も残りません。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-6-confirm.webp" alt="確かめて取り込む画面。航跡171回、釣果27件、写真（数えています）を取り込みます" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
-          </ol>
-          </div>
-        </details></li>
-        <li><details name="import-flow" class="flow__item">
-          <summary><span class="flow__n" aria-hidden="true">4</span><span>これまでの記録のまとめを見る</span></summary>
-          <p class="flow__body">取り込みが終わると、釣行の数、よく釣った魚、魚種ごとの自己記録、釣った場所の地図をまとめて表示します。そこから図鑑や地図、これまでの振り返りに進めます。</p>
-        </details></li>
-        <li><details name="import-flow" class="flow__item">
-          <summary><span class="flow__n" aria-hidden="true">5</span><span>写真から釣果を入れる</span></summary>
-          <p class="flow__body">取り込みが終わると、直近の釣行の写真を探すかどうかを尋ねます。探すと、その釣行の時間に撮った魚の写真を見つけて、釣果に写真と魚種を入れます。魚かどうかの見分けと魚種の判定は、スマートフォンの中で行います。候補は1回に50件まで出ます。残りは、登録した後にもう一度「写真を探す」を押すと出ます。あとからでも、釣行の画面の「写真を探す」から同じことができます。</p>
-        </details></li>
-      </ol>
-      <p class="section-link" style="margin-top:20px;"><a href="/kaichozu/">海釣図V でのバックアップの作り方から見る ›</a></p>
     </div>
   </section>
 
@@ -1703,6 +1502,15 @@
         </thead>
         <tbody>
           <tr id="changelog-31"><th scope="row"><span class="nw">3.1</span><br><span class="changelog__date">2026年12月</span></th><td>船団マップを追加しました。2 年分の衛星画像から、船が繰り返し集まった場所を、全国の海で地図に表示します。定置網や養殖のいかだと思われる区域と、定置漁業権・区画漁業権の区域も表示します（網・いかだ）。</td></tr>
+        </tbody>
+      </table>
+      <details class="changelog-more">
+        <summary>すべて見る</summary>
+      <table class="def-table changelog-table" aria-label="これまでの更新履歴">
+        <thead>
+          <tr><th scope="col">版</th><th scope="col">おもな変更</th></tr>
+        </thead>
+        <tbody>
           <tr id="changelog-305"><th scope="row"><span class="nw">3.0.5</span><br><span class="changelog__date">2026年11月</span></th><td>・釣況と図鑑の魚の画面に「旬と釣り方」を追加しました。その海域での旬の月、狙う水深、誘い方、仕掛けを表示します。読み込むときに、位置は送信しません。<br>・作戦の画面を作り直しました。釣行の日と狙う魚を選択すると、本命の時間・水深帯・仕掛けを1枚にまとめた作戦を表示します。<br>・釣況の「いま」の一番上に「次の釣行」を表示し、そこから作戦を開くようにしました。これまでの「あなた × 今の海」の欄はなくなりました。<br>・魚種ごとの釣り方の資料をもとに、仕掛け・エサ・誘い方・時間割を表示します。この部分は、どなたでも回数の制限なくご覧いただけます。<br>・釣行予定にした作戦は端末に保存され、電波のない沖でも表示できます（海底地図を除く）。<br>・釣行予定の日の予報や釣況が大きく変わった場合は、通知でお知らせすることがあります（釣果ログ プラス）。<br>・釣行の画面に「写真を探す」を追加しました。釣行の時間に撮影した魚の写真を探し、釣果に写真と魚種を入力します。海釣図V から取り込んだ釣行にも使用できます。写真の解析はスマートフォンの中で行います。<br>・釣行の時間外に撮影した写真からも、日時と場所を選択して釣果を追加できるようにしました。<br>・釣果の画面に「この釣果を削除」と「写真を外す」を追加しました。<br>・釣況の海域を分け直し、地方ごとに並べました。選択していた海域が分かれた場合は、海域の一覧から選び直してください。<br>・2026年の釣行・釣果・自己記録をまとめた「2026年のまとめ」を追加しました。共有用の画像も作成できます。表示は2027年1月31日までです。<br>・出世魚（ワカシ〜ブリ、セイゴ〜スズキ など）の呼び名を、同じ魚として扱うようにしました。<br>・AI の振り返りと作戦の無料の回数を、別々に数えるようにしました。アプリを入れ直した場合も、作戦の無料の初回は、同じ日と魚であればもう一度表示できます。<br>・潮の曲線の表示などを修正しました。</td></tr>
           <tr><th scope="row"><span class="nw">3.0.4</span><br><span class="changelog__date">2026年11月</span></th><td>・航跡をタップすると、その地点を通過した時刻と水深を表示します。表示した地点から、写真がなくても釣果を追加できます。<br>・他のアプリで撮影した写真から、撮影時刻をもとに航跡上の地点へ釣果を追加できます。ヒットした時刻に合わせて調整できます。<br>・同船者から受け取った釣行にも、ご自身の釣果を追加できます。<br>・地図を拡大すると、画面の隅に広域の地図を表示し、現在見ている範囲を示します。<br>・地図を縮小したときも、航跡を細い線で表示するようにしました。<br>・作戦画面で、狙う魚を選択できるようにしました（釣果ログ プラス）。<br>・天気予報の取得先を二重にし、予報を取得できない場合を少なくしました。<br>・作戦の作成が終わらない場合がある問題、潮の予報が表示されない問題などを修正しました。</td></tr>
           <tr><th scope="row"><span class="nw">3.0.3</span><br><span class="changelog__date">2026年11月</span></th><td>同じ船に乗った人と、その日の釣行をファイルで分け合えるようになりました。出船の目安に最大瞬間風速を加え、「自分の船」と「遊漁船」で目安を選べるようにしました。海釣図Vから取り込んだあとに、これまでの記録のまとめを表示します。見られるようになった海域を、アプリを開いたときにお知らせします。魚種の判定が違っていたときに、その場から知らせられるようにしました。</td></tr>
@@ -1712,8 +1520,10 @@
           <tr><th scope="row"><span class="nw">1.2</span><br><span class="changelog__date">2026年10月</span></th><td>カメラのボタン。写真からの魚種の判定と、水深の自動入力。図鑑。シェア画像。Android版の先行公開（2026年10月1日）</td></tr>
           <tr><th scope="row"><span class="nw">1.1</span><br><span class="changelog__date">2026年9月</span></th><td>等深線・底質・沈船などを地図に重ねる。釣行ごとのタイムライン。よく釣れている条件の表示。ボウズの日の記録</td></tr>
           <tr><th scope="row"><span class="nw">1.0</span><br><span class="changelog__date">2026年9月15日</span></th><td>初回リリース</td></tr>
+        
         </tbody>
       </table>
+      </details>
     </div>
   </section>
 
@@ -2034,6 +1844,7 @@
 <script defer src="/assets/js/map-anim.js"></script>
 <script defer src="/assets/js/store-src.js?v=2"></script>
 <script defer src="/assets/js/fleet-areas.js?v=1"></script>
+<script defer src="/assets/js/zoom.js?v=1"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ede13281e7b5473dad0fcfdd10a4c235"}'></script>
 </body>
 </html>
