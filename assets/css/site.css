@@ -1177,6 +1177,12 @@ details:not([open]) .faq-icon-minus { display: none; }
   border-top: none;
 }
 
+/* 背景の写真を敷いた節（3.1 で入力の節に戻す）：字を白に */
+.section--photo-f .section-heading { color: var(--color-paper); }
+.section--photo-f .section-lead { color: rgba(255,255,255,.82); }
+.section--photo-f .tag { background: var(--color-paper); color: var(--color-ink); }
+.section--photo-f .flow li { background: var(--color-paper); color: var(--color-ink); }
+
 /* ── シェア画像ギャラリー（1.2で追加） ── */
 .share-gallery {
   display: grid;
@@ -2304,3 +2310,154 @@ details.more[open] > summary { margin-bottom: 8px; }
   .hero .hero-cta .appstore-badge { height: var(--badge-h); }
   .hero .hero-cta .gp-badge img { width: calc(var(--badge-h) * 646 / 192); }
 }
+
+/* ─── MARK: 3.1（2026-12-03 の直し：本番を土台に、地図の節と小さい節だけ） ─── */
+/* 地図の節：文の下に、無料とプラスの 2 枚。スマートフォンの枠（CSS で描く）に入れて横 1 列、右を手前に少し重ねる */
+.map-sec { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+.map-sec > .tag { align-self: flex-start; margin-left: 0; }
+.map-fine { margin: 0; }
+.phone-row { display: flex; justify-content: center; align-items: flex-start; gap: 24px; margin: 16px auto 8px; width: 100%; max-width: 540px; }
+.phone-row__item { margin: 0; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; }
+.phone-row__item:last-child { z-index: 2; }
+.phone-row--2 .phone-row__item:first-child .phone-frame { transform: translateX(26px) scale(.96); transform-origin: top center; }
+.phone-row--2 .phone-row__item:last-child .phone-frame { transform: translateX(-26px); }
+.phone-row__tag { margin: 0; }
+.phone-row figcaption { width: 100%; font-size: 14px; line-height: 1.6; text-align: center; color: var(--color-ink); font-weight: 700; }
+.phone-frame { position: relative; width: 100%; max-width: 240px; padding: 7px; background: #111; border-radius: 34px; box-shadow: 0 12px 32px rgba(11, 26, 33, .28); line-height: 0; }
+.phone-frame::before { content: ""; position: absolute; top: 13px; left: 50%; width: 30%; height: 16px; transform: translateX(-50%); background: #111; border-radius: 999px; z-index: 1; }
+.phone-frame img { display: block; width: 100%; height: auto; border-radius: 27px; }
+@media (max-width: 767px) {
+  .phone-row { max-width: 350px; gap: 14px; }
+  .phone-row--2 .phone-row__item:first-child .phone-frame { transform: translateX(15px) scale(.96); }
+  .phone-row--2 .phone-row__item:last-child .phone-frame { transform: translateX(-15px); }
+  .phone-frame { padding: 5px; border-radius: 26px; }
+  .phone-frame::before { top: 9px; height: 11px; }
+  .phone-frame img { border-radius: 21px; }
+  .phone-row figcaption { font-size: 13px; }
+}
+/* 小さい節（取り込み・共有）：見出し＋ 1 行＋小さい画面を 1 列に */
+.section--small { padding-top: 48px; padding-bottom: 48px; }
+.section--small + .section--small { border-top: 1px solid var(--color-hairline); }
+.small-sec .section-heading { margin-top: 8px; }
+.small-shots { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.small-shots img { display: block; width: 120px; height: auto; flex-shrink: 0; border-radius: 12px; box-shadow: 0 4px 14px rgba(11, 26, 33, .14); }
+@media (max-width: 767px) {
+  .small-shots { gap: 8px; }
+  .small-shots img { width: 72px; border-radius: 10px; }
+  .small-shots .share-shot__frame img { width: 120px; }
+}
+/* 本文の箇条書き（いま・作戦） */
+.lead-list { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; color: var(--color-ink-muted); }
+.lead-list strong { color: var(--color-ink); font-weight: 700; }
+
+/* ─── MARK: 3.1（2026-12-03 09:50 の決定） ─── */
+/* 1 枚だけの枠（等深線の節） */
+.phone-one { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.phone-one .phone-frame { width: 300px; max-width: 100%; }
+@media (max-width: 767px) { .phone-one .phone-frame { width: 260px; } }
+
+/* 船団マップの節：3 枚を横 1 列で重ね、中を前に少し大きく */
+.fleet-sec { display: flex; flex-direction: column; gap: 16px; max-width: 820px; }
+.fleet-sec > .tag { align-self: flex-start; margin-left: 0; }
+.fleet-sec__sub { margin: 16px 0 0; font-size: 18px; font-weight: 700; }
+.phone-row--3 { max-width: 720px; gap: 8px; }
+.phone-row--3 .phone-frame { max-width: 220px; }
+.phone-row--3 .phone-row__item:first-child .phone-frame { transform: translateX(30px) scale(.92); transform-origin: top center; }
+.phone-row--3 .phone-row__item:last-child .phone-frame { transform: translateX(-30px) scale(.92); transform-origin: top center; }
+.phone-row--3 .phone-row__item--front { z-index: 3; }
+.phone-row--3 .phone-row__item:first-child, .phone-row--3 .phone-row__item:last-child { z-index: 1; }
+@media (max-width: 767px) {
+  .phone-row--3 { gap: 12px; }
+  .phone-row--3 .phone-row__item:first-child .phone-frame { transform: translateX(18px) scale(.9); }
+  .phone-row--3 .phone-row__item:last-child .phone-frame { transform: translateX(-18px) scale(.9); }
+  .phone-row--3 .phone-frame { padding: 4px; border-radius: 20px; }
+  .phone-row--3 .phone-frame::before { top: 7px; height: 8px; }
+  .phone-row--3 .phone-frame img { border-radius: 16px; }
+  .phone-row--3 figcaption { font-size: 12px; }
+  .phone-row--3 .phone-row__tag { font-size: 10px; padding: 3px 7px; white-space: nowrap; }
+}
+.trial-band { margin: 8px 0 0; padding: 18px 22px; border: 2px solid var(--color-fish-orange); border-radius: var(--radius); background: #fff4ea; }
+.trial-band p { margin: 0; color: var(--color-ink); }
+.trial-band__head { font-weight: 700; font-size: 18px; margin-bottom: 4px !important; }
+
+/* 船の上で：釣果の画面の項目に、順に枠を当てる */
+.focus-demo { margin: 0; display: flex; gap: 24px; align-items: center; justify-content: center; }
+.focus-demo .phone-frame { width: 300px; max-width: none; flex-shrink: 0; }
+.focus-demo__screen { position: relative; }
+.focus-demo__screen .share-shot__note { line-height: 1.4; }
+.focus-box { position: absolute; border: 3px solid var(--color-fish-orange); border-radius: 10px; box-shadow: 0 0 0 3px rgba(255, 255, 255, .7); }
+.focus-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.focus-list li { padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 15px; background: var(--color-fish-orange); color: #fff; white-space: nowrap; }
+.js-focus-demo.is-ready .focus-box { opacity: 0; }
+.js-focus-demo.is-ready .focus-list li { background: var(--color-hairline); color: var(--color-ink); opacity: 1; }
+.js-focus-demo.is-run .focus-box { animation: focus-on .3s ease calc(var(--i) * var(--step, .8s)) forwards; }
+.js-focus-demo.is-run .focus-list li { animation: focus-chip .3s ease calc(var(--i) * var(--step, .8s)) forwards; }
+@keyframes focus-on { to { opacity: 1; } }
+@keyframes focus-chip { to { background: var(--color-fish-orange); color: #fff; } }
+@media (max-width: 767px) {
+  .focus-demo { gap: 12px; }
+  .focus-demo .phone-frame { width: 210px; max-width: 62%; }
+  .focus-list { gap: 6px; }
+  .focus-list { flex: 1 1 0; min-width: 0; }
+  .focus-list li { font-size: 12px; padding: 4px 9px; white-space: normal; line-height: 1.4; }
+}
+
+/* 本文の箇条書きの前後 */
+.split__text .lead-list { margin-top: -4px; }
+
+/* 釣果ログ プラス：カード 8 枚 */
+.plus-sec { max-width: 900px; display: flex; flex-direction: column; gap: 14px; }
+.plus-sec__lead { margin: 0 0 12px; font-size: 20px; line-height: 1.7; font-weight: 700; color: var(--color-ink); }
+.plus-group { align-self: flex-start; margin: 14px 0 0 !important; }
+.plus-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.plus-card { padding: 20px 22px; border: 1px solid var(--color-hairline); border-radius: var(--radius); background: #fff; }
+.plus-card p { margin: 0; color: var(--color-ink-muted); line-height: 1.7; }
+.plus-card strong { color: var(--color-ink); }
+.plus-card__name { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+.plus-card__fine { margin-top: 8px !important; font-size: 13px; }
+.plus-card--wide { grid-column: 1 / -1; display: flex; gap: 20px; align-items: center; justify-content: space-between; }
+.plus-card__img { width: 90px; height: auto; border-radius: 14px; flex-shrink: 0; box-shadow: 0 6px 18px rgba(11, 26, 33, .16); }
+.plus-free { margin-top: 10px; }
+.price-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+.price-box { padding: 18px 20px; border: 1px solid var(--color-hairline); border-radius: var(--radius); background: #fff; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.price-box p { margin: 0; color: var(--color-ink-muted); }
+.price-box--main { border: 2px solid var(--color-fish-orange); }
+.price-box .tag { margin: 0; }
+.price-box__yen { font-size: 22px; color: var(--color-ink); white-space: nowrap; }
+.plus-sec__after { margin: 0; color: var(--color-ink); }
+@media (max-width: 767px) {
+  .plus-sec__lead { font-size: 17px; }
+  .plus-cards { grid-template-columns: 1fr; }
+  .plus-card__img { width: 84px; }
+  .price-boxes { gap: 10px; }
+  .price-box { padding: 14px; }
+  .price-box__yen { font-size: 17px; }
+  .price-box p { font-size: 13px; }
+}
+
+/* 1 台の画面で、画面を順に切り替える（船団・作戦）。JS が動かないときと「動きを減らす」のときは、最後の画面を見せる */
+.seq-shot { display: block; width: 100%; height: auto; border-radius: 27px; }
+.seq-shot--abs { position: absolute; inset: 0; }
+.js-focus-demo.is-ready .seq-shot--abs { opacity: 0; }
+.js-focus-demo.is-ready .seq-shot--rise { opacity: 1; clip-path: inset(100% 0 0 0); }
+.js-focus-demo.is-run .seq-shot--abs { animation: seq-cut .12s linear calc(var(--i) * var(--step, .8s)) forwards; }
+.js-focus-demo.is-run .seq-shot--rise { animation: seq-rise .55s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * var(--step, .8s)) forwards; }
+@keyframes seq-cut { to { opacity: 1; } }
+@keyframes seq-rise { to { clip-path: inset(0 0 0 0); } }
+.focus-demo__screen .share-shot__note { z-index: 2; }
+@media (max-width: 767px) { .seq-shot { border-radius: 21px; } }
+
+/* 入力の節：風の後に、釣果の画面を下へすーっと送り（--scroll の量）、釣れた場所に枠を当てる */
+.focus-demo__screen--scroll { overflow: hidden; aspect-ratio: 644 / 1400; border-radius: 27px; }
+.focus-demo__track { position: relative; transform: translateY(calc(-1 * var(--scroll, 0%))); }
+.focus-demo__track > img { display: block; width: 100%; height: auto; }
+.js-focus-demo.is-ready .focus-demo__track { transform: none; }
+.js-focus-demo.is-run .focus-demo__track { animation: demo-scroll .9s cubic-bezier(.45, 0, .2, 1) calc(8 * var(--step, .8s)) forwards; }
+@keyframes demo-scroll { to { transform: translateY(calc(-1 * var(--scroll, 0%))); } }
+.js-focus-demo.is-run .focus-box--after-scroll { animation-delay: calc(8 * var(--step, .8s) + .9s); }
+.js-focus-demo.is-run .focus-list__after-scroll { animation-delay: calc(8 * var(--step, .8s) + .9s); }
+.focus-demo__fixed { position: absolute; left: 0; width: 100%; height: auto; display: block; z-index: 1; pointer-events: none; }
+.focus-demo__fixed--top { top: 0; }
+.focus-demo__fixed--bottom { bottom: 0; }
+@media (max-width: 767px) { .focus-demo__screen--scroll { border-radius: 21px; } }
+
