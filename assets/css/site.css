@@ -2440,3 +2440,15 @@ details.more[open] > summary { margin-bottom: 8px; }
 @keyframes seq-rise { to { clip-path: inset(0 0 0 0); } }
 .focus-demo__screen .share-shot__note { z-index: 2; }
 @media (max-width: 767px) { .seq-shot { border-radius: 21px; } }
+
+/* 入力の節：風の後に、釣果の画面を下へすーっと送り（--scroll の量）、釣れた場所に枠を当てる */
+.focus-demo__screen--scroll { overflow: hidden; aspect-ratio: 644 / 1400; border-radius: 27px; }
+.focus-demo__track { position: relative; transform: translateY(calc(-1 * var(--scroll, 0%))); }
+.focus-demo__track > img { display: block; width: 100%; height: auto; }
+.js-focus-demo.is-ready .focus-demo__track { transform: none; }
+.js-focus-demo.is-run .focus-demo__track { animation: demo-scroll .9s cubic-bezier(.45, 0, .2, 1) calc(8 * var(--step, .8s)) forwards; }
+@keyframes demo-scroll { to { transform: translateY(calc(-1 * var(--scroll, 0%))); } }
+.js-focus-demo.is-run .focus-box--after-scroll { animation-delay: calc(8 * var(--step, .8s) + .9s); }
+.js-focus-demo.is-run .focus-list__after-scroll { animation-delay: calc(8 * var(--step, .8s) + .9s); }
+@media (max-width: 767px) { .focus-demo__screen--scroll { border-radius: 21px; } }
+
