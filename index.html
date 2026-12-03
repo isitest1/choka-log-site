@@ -604,7 +604,7 @@
         </ul>
         <p class="section-link"><a href="https://map.margheritaworks.com/" target="_blank" rel="noopener">全国の海底の地図を開く →</a></p>
       </div>
-      <!-- 写真：dev-reports/2026-12-03-web-photos/web_3_contours_free.png（仮。撮り直しが同じ名前で届いたら替える） -->
+      <!-- 写真：dev-reports/2026-12-03-web-photos/web_3_contours_free.png（11:01 の版） -->
       <figure class="phone-one">
         <span class="tag phone-row__tag">等深線・底質・沈船・網の区域まで。</span>
         <div class="phone-frame"><img src="/assets/img/3.1/contours-free.webp" alt="無料の地図を寄せたところ。等深線が細かく出ている" width="644" height="1400" loading="lazy" decoding="async" /></div>
@@ -634,12 +634,12 @@
         <p class="section-link"><a href="#plus">釣果ログ プラスを見る →</a></p>
       </div>
       <!-- 演出：等深線と航跡 → 船団ポイントの形がパッと出る → 月ごとの船の多さのシートが下から出る（/assets/js/focus-demo.js）。
-           写真は仮：fleet-compare-free（web_2a）・fleet-compare-plus（web_2b）・fleet-sheet（web_4）。web_5a_base・web_5b_spots・web_5c_sheet が届いたら替える -->
+           写真：dev-reports/2026-12-03-web-photos/ の web_5a_base・web_5b_spots・web_5c_sheet -->
       <figure class="focus-demo js-focus-demo" style="--step:1.2s">
         <div class="phone-frame">
           <div class="focus-demo__screen">
-            <img class="seq-shot" style="--i:0" src="/assets/img/3.1/fleet-compare-free.webp" alt="等深線と航跡の地図" width="644" height="1400" loading="lazy" decoding="async" />
-            <img class="seq-shot seq-shot--abs" style="--i:1" src="/assets/img/3.1/fleet-compare-plus.webp" alt="同じ地図に、船団ポイントの形が出たところ" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot" style="--i:0" src="/assets/img/3.1/fleet-base.webp" alt="等深線と航跡の地図" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs" style="--i:1" src="/assets/img/3.1/fleet-spots.webp" alt="同じ地図に、船団ポイントの形が出たところ" width="644" height="1400" loading="lazy" decoding="async" />
             <img class="seq-shot seq-shot--abs seq-shot--rise" style="--i:2" src="/assets/img/3.1/fleet-sheet.webp" alt="船団ポイントのシート。月ごとの船の多さの 12 本の棒" width="644" height="1400" loading="lazy" decoding="async" />
           </div>
         </div>
@@ -754,14 +754,13 @@
           <li>プラスでは、<strong>予報が変わったら</strong>お知らせします。</li>
         </ul>
       </div>
-      <!-- 演出：日を選ぶ → 魚を選ぶ → 作戦が出る（/assets/js/focus-demo.js）。写真は仮：3 枚とも 3.0.5/plan-card.webp（デモのデータ）。web_6a_date・web_6b_target・web_6c_plan が届いたら替える -->
+      <!-- 演出：日を選ぶ → 魚を選ぶ → 作戦が出る（/assets/js/focus-demo.js）。写真：dev-reports/2026-12-03-web-photos/ の web_6a_date・web_6b_target・web_6c_plan（6c は撮り直しが同じ名前で届いたら替える）。「作戦の内容は架空のデータです」は写真の中にある -->
       <figure class="focus-demo js-focus-demo" style="--step:1.2s">
         <div class="phone-frame">
           <div class="focus-demo__screen">
-            <img class="seq-shot" style="--i:0" src="/assets/img/3.0.5/plan-card.webp" alt="作戦の画面。釣行の日を選ぶところ" width="644" height="1400" loading="lazy" decoding="async" />
-            <img class="seq-shot seq-shot--abs" style="--i:1" src="/assets/img/3.0.5/plan-card.webp" alt="作戦の画面。狙う魚を選ぶところ" width="644" height="1400" loading="lazy" decoding="async" />
-            <img class="seq-shot seq-shot--abs" style="--i:2" src="/assets/img/3.0.5/plan-card.webp" alt="作戦の画面。アマダイの水深帯・仕掛けと結論を1枚にまとめた札" width="644" height="1400" loading="lazy" decoding="async" />
-            <span class="share-shot__note">架空のデータです</span>
+            <img class="seq-shot" style="--i:0" src="/assets/img/3.1/plan-date.webp" alt="作戦の画面。釣行の日を選ぶところ" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs" style="--i:1" src="/assets/img/3.1/plan-target.webp" alt="作戦の画面。狙う魚を選ぶところ" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs" style="--i:2" src="/assets/img/3.1/plan-result.webp" alt="作戦の画面。アマダイの本命の時間・水深帯・仕掛けと、狙う水深帯の海底地図" width="644" height="1400" loading="lazy" decoding="async" />
           </div>
         </div>
         <ol class="focus-list" aria-label="順に出るもの">
@@ -843,7 +842,7 @@
             <p>船が集まる場所の、<strong>正確な位置と形</strong>。<strong>月ごとの多さ</strong>も分かります。</p>
             <p class="plus-card__fine">無料は、おおよその位置の点まで。</p>
           </div>
-          <img class="plus-card__img" src="/assets/img/3.1/fleet-compare-plus.webp" alt="船団ポイントの形が出ている地図" width="644" height="1400" loading="lazy" decoding="async" />
+          <img class="plus-card__img" src="/assets/img/3.1/fleet-spots.webp" alt="船団ポイントの形が出ている地図" width="644" height="1400" loading="lazy" decoding="async" />
         </div>
         <div class="plus-card">
           <h3 class="plus-card__name">作戦の照らし合わせ</h3>
