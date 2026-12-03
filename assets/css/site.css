@@ -2310,20 +2310,20 @@ details.more[open] > summary { margin-bottom: 8px; }
 .map-sec { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
 .map-sec > .tag { align-self: flex-start; margin-left: 0; }
 .map-fine { margin: 0; }
-.phone-row { display: flex; justify-content: center; align-items: flex-start; margin: 16px auto 8px; width: 100%; max-width: 520px; }
+.phone-row { display: flex; justify-content: center; align-items: flex-start; gap: 24px; margin: 16px auto 8px; width: 100%; max-width: 540px; }
 .phone-row__item { margin: 0; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; }
 .phone-row__item:last-child { z-index: 2; }
-.phone-row--2 .phone-row__item:first-child .phone-frame { transform: translateX(22px) scale(.96); transform-origin: top center; }
-.phone-row--2 .phone-row__item:last-child .phone-frame { transform: translateX(-22px); }
+.phone-row--2 .phone-row__item:first-child .phone-frame { transform: translateX(26px) scale(.96); transform-origin: top center; }
+.phone-row--2 .phone-row__item:last-child .phone-frame { transform: translateX(-26px); }
 .phone-row__tag { margin: 0; }
-.phone-row figcaption { font-size: 14px; line-height: 1.6; text-align: center; color: var(--color-ink); font-weight: 700; }
+.phone-row figcaption { width: 100%; font-size: 14px; line-height: 1.6; text-align: center; color: var(--color-ink); font-weight: 700; }
 .phone-frame { position: relative; width: 100%; max-width: 240px; padding: 7px; background: #111; border-radius: 34px; box-shadow: 0 12px 32px rgba(11, 26, 33, .28); line-height: 0; }
 .phone-frame::before { content: ""; position: absolute; top: 13px; left: 50%; width: 30%; height: 16px; transform: translateX(-50%); background: #111; border-radius: 999px; z-index: 1; }
 .phone-frame img { display: block; width: 100%; height: auto; border-radius: 27px; }
 @media (max-width: 767px) {
-  .phone-row { max-width: 350px; }
-  .phone-row--2 .phone-row__item:first-child .phone-frame { transform: translateX(9px) scale(.96); }
-  .phone-row--2 .phone-row__item:last-child .phone-frame { transform: translateX(-9px); }
+  .phone-row { max-width: 350px; gap: 14px; }
+  .phone-row--2 .phone-row__item:first-child .phone-frame { transform: translateX(15px) scale(.96); }
+  .phone-row--2 .phone-row__item:last-child .phone-frame { transform: translateX(-15px); }
   .phone-frame { padding: 5px; border-radius: 26px; }
   .phone-frame::before { top: 9px; height: 11px; }
   .phone-frame img { border-radius: 21px; }
@@ -2340,3 +2340,6 @@ details.more[open] > summary { margin-bottom: 8px; }
   .small-shots img { width: 72px; border-radius: 10px; }
   .small-shots .share-shot__frame img { width: 120px; }
 }
+/* 本文の箇条書き（いま・作戦） */
+.lead-list { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; color: var(--color-ink-muted); }
+.lead-list strong { color: var(--color-ink); font-weight: 700; }
