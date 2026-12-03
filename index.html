@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.1h" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.1i" />
 
   <!-- Android の端末で開いた場合だけ、最初の画面の Android 版のボタンを先に表示する。判定できない場合は今の並びのまま -->
   <script>if (/Android/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-android');</script>
@@ -653,29 +653,33 @@
   </section>
 
   <!-- ============ 2: 撮るだけ（HOWTO） ============ -->
-  <section id="howto" class="section section--sand" aria-labelledby="howto-heading">
+  <!-- 背景：マリーナの写真（assets/img/section-f-bg.jpg）。2.0 まで「水深は自動で。」の節（F）に敷いていたもの。3.0 の下書き（e26adb7）で節と一緒に外れていたのを、中身の近いこの節に戻す -->
+  <section id="howto" class="section section--dark bg-dark section--photo-f" aria-labelledby="howto-heading">
     <div class="split split--flip">
       <div class="split__text">
         <span class="tag">無料</span>
         <h2 id="howto-heading" class="section-heading"><span class="tt-orange"><span class="nw">船の上で、</span></span><span class="nw">入力なんて</span><span class="nw">してられない。</span></h2>
         <p class="section-lead">釣れたら、1 枚撮るだけ。魚の名前も、水深も、潮も、自動でそろいます。</p>
       </div>
-      <!-- 演出：釣果の画面（assets/img/2.0/catch-detail.webp。デモの記録）の項目に、順に枠を当てる。1 つ約 0.8 秒。風の後に画面を下へ送り、釣れた場所（地図）に枠を当てる。最後は全部が点いた状態で止める（/assets/js/focus-demo.js）。海面水温はこの画面に無いので、名前だけを点ける -->
+      <!-- 演出：釣果の画面（assets/img/3.1/catch-long.webp。web_7_catch_long。デモの記録）の項目に、順に枠を当てる。1 つ約 0.8 秒。風の後に画面を下へ送り、釣れた場所（地図）に枠を当てる。最後は全部が点いた状態で止める（/assets/js/focus-demo.js）。海面水温はこの画面に無いので、名前だけを点ける -->
       <figure class="focus-demo js-focus-demo">
         <div class="phone-frame">
           <div class="focus-demo__screen focus-demo__screen--scroll">
-            <!-- 釣果の画面を下へ送る量（--scroll）。今の画像は地図の上の端までしか無いので 0%。地図の部分まで入った縦長の画像が届いたら、その量にする -->
-            <div class="focus-demo__track" style="--scroll:0%">
-            <img src="/assets/img/2.0/catch-detail.webp" alt="釣果の画面。マダイ 52cm、水深 78m、上げ潮・小潮、潮位のグラフ、天気・風・底質・沈船" width="750" height="1631" loading="lazy" decoding="async" />
-            <span class="focus-box" style="--i:0;left:4.5%;top:22.5%;width:39%;height:5%"></span>
-            <span class="focus-box" style="--i:1;left:4%;top:31%;width:92%;height:9.8%"></span>
-            <span class="focus-box" style="--i:2;left:5%;top:45.4%;width:47%;height:4.4%"></span>
-            <span class="focus-box" style="--i:4;left:5%;top:50.5%;width:89.5%;height:18.2%"></span>
-            <span class="focus-box" style="--i:5;left:73.5%;top:70.2%;width:23%;height:6.6%"></span>
-            <span class="focus-box" style="--i:6;left:50.5%;top:76.8%;width:22%;height:6.6%"></span>
-            <span class="focus-box" style="--i:7;left:27%;top:70.2%;width:22.5%;height:6.6%"></span>
-            <span class="focus-box focus-box--after-scroll" style="--i:8;left:4%;top:84.3%;width:92%;height:6.6%"></span>
+            <!-- 釣果の画面は iPhone のセッションが撮った縦長の 1 枚（web_7_catch_long。デモの記録）。時刻の帯と下のタブは動かさず、間の画面だけを下へ送る（--scroll）-->
+            <div class="focus-demo__track" style="--scroll:23.38%">
+            <img src="/assets/img/3.1/catch-long.webp" alt="釣果の画面。マダイ 52cm、水深 78m、海面水温 25℃、上げ潮・小潮、潮位のグラフ、天気・風・底質・沈船、釣れた場所の地図" width="644" height="1827" loading="lazy" decoding="async" />
+            <span class="focus-box" style="--i:0;left:4.9%;top:9.56%;width:37.7%;height:3.06%"></span>
+            <span class="focus-box" style="--i:1;left:4.2%;top:18.32%;width:44.5%;height:7.05%"></span>
+            <span class="focus-box" style="--i:2;left:7.0%;top:29.6%;width:43.5%;height:2.64%"></span>
+            <span class="focus-box" style="--i:3;left:51.3%;top:18.32%;width:44.5%;height:7.05%"></span>
+            <span class="focus-box" style="--i:4;left:4.2%;top:33.15%;width:91.7%;height:14.83%"></span>
+            <span class="focus-box" style="--i:5;left:73.4%;top:48.35%;width:22.4%;height:4.72%"></span>
+            <span class="focus-box" style="--i:6;left:50.4%;top:53.38%;width:22.3%;height:4.78%"></span>
+            <span class="focus-box" style="--i:7;left:27.0%;top:48.35%;width:23.1%;height:4.72%"></span>
+            <span class="focus-box focus-box--after-scroll" style="--i:8;left:4.2%;top:59.02%;width:91.7%;height:32.24%"></span>
             </div>
+            <img class="focus-demo__fixed focus-demo__fixed--top" src="/assets/img/3.1/catch-status.webp" alt="" width="644" height="100" loading="lazy" decoding="async" />
+            <img class="focus-demo__fixed focus-demo__fixed--bottom" src="/assets/img/3.1/catch-tabbar.webp" alt="" width="644" height="132" loading="lazy" decoding="async" />
             <span class="share-shot__note">航跡と釣果は架空のデータです</span>
           </div>
         </div>
@@ -754,7 +758,7 @@
           <li>プラスでは、<strong>予報が変わったら</strong>お知らせします。</li>
         </ul>
       </div>
-      <!-- 演出：日を選ぶ → 魚を選ぶ → 作戦が出る（/assets/js/focus-demo.js）。写真：dev-reports/2026-12-03-web-photos/ の web_6a_date・web_6b_target・web_6c_plan（6c は 11:26 の撮り直しの版）。「作戦の内容は架空のデータです」は写真の中にある -->
+      <!-- 演出：日を選ぶ → 魚を選ぶ → 作戦が出る（/assets/js/focus-demo.js）。写真：dev-reports/2026-12-03-web-photos/ の web_6a_date・web_6b_target・web_6c_plan（6c は 11:46 の撮り直しの版）。「作戦の内容は架空のデータです」は写真の中にある -->
       <figure class="focus-demo js-focus-demo" style="--step:1.2s">
         <div class="phone-frame">
           <div class="focus-demo__screen">

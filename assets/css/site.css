@@ -1177,6 +1177,12 @@ details:not([open]) .faq-icon-minus { display: none; }
   border-top: none;
 }
 
+/* 背景の写真を敷いた節（3.1 で入力の節に戻す）：字を白に */
+.section--photo-f .section-heading { color: var(--color-paper); }
+.section--photo-f .section-lead { color: rgba(255,255,255,.82); }
+.section--photo-f .tag { background: var(--color-paper); color: var(--color-ink); }
+.section--photo-f .flow li { background: var(--color-paper); color: var(--color-ink); }
+
 /* ── シェア画像ギャラリー（1.2で追加） ── */
 .share-gallery {
   display: grid;
@@ -2450,5 +2456,8 @@ details.more[open] > summary { margin-bottom: 8px; }
 @keyframes demo-scroll { to { transform: translateY(calc(-1 * var(--scroll, 0%))); } }
 .js-focus-demo.is-run .focus-box--after-scroll { animation-delay: calc(8 * var(--step, .8s) + .9s); }
 .js-focus-demo.is-run .focus-list__after-scroll { animation-delay: calc(8 * var(--step, .8s) + .9s); }
+.focus-demo__fixed { position: absolute; left: 0; width: 100%; height: auto; display: block; z-index: 1; pointer-events: none; }
+.focus-demo__fixed--top { top: 0; }
+.focus-demo__fixed--bottom { bottom: 0; }
 @media (max-width: 767px) { .focus-demo__screen--scroll { border-radius: 21px; } }
 
