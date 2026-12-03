@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.1f" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.1g" />
 
   <!-- Android の端末で開いた場合だけ、最初の画面の Android 版のボタンを先に表示する。判定できない場合は今の並びのまま -->
   <script>if (/Android/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-android');</script>
@@ -606,7 +606,7 @@
       </div>
       <!-- 写真：dev-reports/2026-12-03-web-photos/web_3_contours_free.png（仮。撮り直しが同じ名前で届いたら替える） -->
       <figure class="phone-one">
-        <span class="tag phone-row__tag">寄ると、ここまで細かく。</span>
+        <span class="tag phone-row__tag">等深線・底質・沈船・網の区域まで。</span>
         <div class="phone-frame"><img src="/assets/img/3.1/contours-free.webp" alt="無料の地図を寄せたところ。等深線が細かく出ている" width="644" height="1400" loading="lazy" decoding="async" /></div>
       </figure>
     </div>
@@ -614,42 +614,41 @@
 
   <!-- ============ 3.5: 船団マップ（FLEET） ============ -->
   <section id="fleet" class="section" aria-labelledby="fleet-heading">
-    <div class="container fleet-sec">
-      <span class="tag">無料・詳しい位置はプラス</span>
-      <h2 id="fleet-heading" class="section-heading"><span class="tt-orange"><span class="nw">衛星が見た、</span></span><span class="nw">船が集まる場所。</span></h2>
-      <p class="section-lead">2 年分の衛星画像から、船が繰り返し集まった場所を見つけました。全国の沿岸を、地図に出します。</p>
-      <!-- 写真：dev-reports/2026-12-03-web-photos/ の web_2a_compare_free.png（左・仮）・web_2b_compare_plus.png（中・仮）・web_4_sheet_plus.png（右）。仮の 2 枚は、撮り直しが同じ名前で届いたら替える -->
-      <div class="phone-row phone-row--3">
-        <figure class="phone-row__item">
-          <span class="tag phone-row__tag">無料</span>
-          <div class="phone-frame"><img src="/assets/img/3.1/fleet-compare-free.webp" alt="無料の画面。寄せると、等深線と航跡だけが出ている" width="644" height="1400" loading="lazy" decoding="async" /></div>
-          <figcaption><span class="nw">寄せると、</span><span class="nw">等深線だけ。</span></figcaption>
-        </figure>
-        <figure class="phone-row__item phone-row__item--front">
-          <span class="tag tag--plus phone-row__tag">釣果ログ プラス</span>
-          <div class="phone-frame"><img src="/assets/img/3.1/fleet-compare-plus.webp" alt="釣果ログ プラスの画面。同じ場所に、船団ポイントの形が出ている" width="644" height="1400" loading="lazy" decoding="async" /></div>
-          <figcaption><span class="nw">同じ場所に、</span><span class="nw">ポイントの形。</span></figcaption>
-        </figure>
-        <figure class="phone-row__item">
-          <span class="tag tag--plus phone-row__tag">釣果ログ プラス</span>
-          <div class="phone-frame"><img src="/assets/img/3.1/fleet-sheet.webp" alt="船団ポイントのシート。船がよく集まる場所、多さのメーター、月ごとの船の多さの 12 本の棒" width="644" height="1400" loading="lazy" decoding="async" /></div>
-          <figcaption><span class="nw">何月に船が</span><span class="nw">多いかも、</span><span class="nw">分かります。</span></figcaption>
-        </figure>
+    <div class="split">
+      <div class="split__text">
+        <span class="tag tag--plus">釣果ログ プラス</span>
+        <h2 id="fleet-heading" class="section-heading"><span class="tt-orange"><span class="nw">衛星が見た、</span></span><span class="nw">船が集まる場所。</span></h2>
+        <p class="section-lead">2 年分の衛星画像から、船が繰り返し集まった場所を見つけました。全国の沿岸を、地図に出します。</p>
+        <h3 class="fleet-sec__sub">釣果ログ プラスで分かること</h3>
+        <ul class="lead-list">
+          <li><strong>正確な位置</strong>と、<strong>範囲の形</strong></li>
+          <li><strong>月ごとの船の多さ</strong>（12 か月の棒）と、多さのメーター</li>
+          <li><strong>マイポイント</strong>に追加、緯度経度のコピー</li>
+        </ul>
+        <p class="section-lead">無料でも、地図を広く表示したときに、船団ポイントのおおよその位置が点で分かります。</p>
+        <div class="trial-band">
+          <p class="trial-band__head">7 日間、詳しい表示を無料で試せます。</p>
+          <p>船団ポイントの画面から始められます。自動の課金はありません。</p>
+        </div>
+        <p class="price-fine">定置網や養殖のいかだと思われる区域は、どなたにも表示します。</p>
+        <p class="section-link"><a href="#plus">釣果ログ プラスを見る →</a></p>
       </div>
-      <h3 class="fleet-sec__sub">釣果ログ プラスで分かること</h3>
-      <ul class="lead-list">
-        <li><strong>正確な位置</strong>と、<strong>範囲の形</strong></li>
-        <li><strong>月ごとの船の多さ</strong>（12 か月の棒）と、多さのメーター</li>
-        <li><strong>水深の目安</strong>と、近くの<strong>自分の釣果</strong></li>
-        <li><strong>マイポイント</strong>に追加、緯度経度のコピー</li>
-      </ul>
-      <p class="section-lead">無料では、地図を広く表示したときに、<strong>おおよその位置が点で</strong>分かります。</p>
-      <div class="trial-band">
-        <p class="trial-band__head">7 日間、詳しい表示を無料で試せます。</p>
-        <p>船団ポイントの画面から始められます。自動の課金はありません。</p>
-      </div>
-      <p class="price-fine">定置網や養殖のいかだと思われる区域は、どなたにも表示します。</p>
-      <p class="section-link"><a href="#plus">釣果ログ プラスを見る →</a></p>
+      <!-- 演出：等深線と航跡 → 船団ポイントの形がパッと出る → 月ごとの船の多さのシートが下から出る（/assets/js/focus-demo.js）。
+           写真は仮：fleet-compare-free（web_2a）・fleet-compare-plus（web_2b）・fleet-sheet（web_4）。web_5a_base・web_5b_spots・web_5c_sheet が届いたら替える -->
+      <figure class="focus-demo js-focus-demo" style="--step:1.2s">
+        <div class="phone-frame">
+          <div class="focus-demo__screen">
+            <img class="seq-shot" style="--i:0" src="/assets/img/3.1/fleet-compare-free.webp" alt="等深線と航跡の地図" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs" style="--i:1" src="/assets/img/3.1/fleet-compare-plus.webp" alt="同じ地図に、船団ポイントの形が出たところ" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs seq-shot--rise" style="--i:2" src="/assets/img/3.1/fleet-sheet.webp" alt="船団ポイントのシート。月ごとの船の多さの 12 本の棒" width="644" height="1400" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <ol class="focus-list" aria-label="順に出るもの">
+          <li style="--i:0">船が集まった場所</li>
+          <li style="--i:1">正確な位置と形</li>
+          <li style="--i:2">月ごとの船の多さ</li>
+        </ol>
+      </figure>
     </div>
   </section>
 
@@ -717,7 +716,7 @@
         <ul class="lead-list">
           <li><strong>いま好調な魚</strong>が、海域ごとに分かる</li>
           <li>魚を開くと、<strong>旬と釣り方</strong>（狙う水深・誘い方・仕掛け）</li>
-          <li><strong>出船の目安</strong>（風・波・最大瞬間風速）。自分の船か遊漁船かで判定</li>
+          <li><strong>出船の目安</strong>（風・波・最大瞬間風速）</li>
           <li><strong>船宿ごとの直近の釣果</strong>は、釣果ログ プラスで一覧にできます。</li>
         </ul>
         <p class="section-link"><a href="#survey-area">見たい海を教える →</a></p>
@@ -750,12 +749,21 @@
           <li>プラスでは、<strong>予報が変わったら</strong>お知らせします。</li>
         </ul>
       </div>
-      <!-- iPhone のリポジトリの docs/3.0.6/screenshots/plan306/306_scheduled.png（デモのデータ。場所は写っていない） -->
-      <figure class="share-shot">
-        <div class="share-shot__frame">
-          <img src="/assets/img/3.0.5/plan-card.webp" alt="作戦の画面。日付と魚を選ぶと、アマダイの水深帯・仕掛けと結論を1枚にまとめた札。釣行予定の印" width="644" height="1400" loading="lazy" decoding="async" />
-          <span class="share-shot__note">架空のデータです</span>
+      <!-- 演出：日を選ぶ → 魚を選ぶ → 作戦が出る（/assets/js/focus-demo.js）。写真は仮：3 枚とも 3.0.5/plan-card.webp（デモのデータ）。web_6a_date・web_6b_target・web_6c_plan が届いたら替える -->
+      <figure class="focus-demo js-focus-demo" style="--step:1.2s">
+        <div class="phone-frame">
+          <div class="focus-demo__screen">
+            <img class="seq-shot" style="--i:0" src="/assets/img/3.0.5/plan-card.webp" alt="作戦の画面。釣行の日を選ぶところ" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs" style="--i:1" src="/assets/img/3.0.5/plan-card.webp" alt="作戦の画面。狙う魚を選ぶところ" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs" style="--i:2" src="/assets/img/3.0.5/plan-card.webp" alt="作戦の画面。アマダイの水深帯・仕掛けと結論を1枚にまとめた札" width="644" height="1400" loading="lazy" decoding="async" />
+            <span class="share-shot__note">架空のデータです</span>
+          </div>
         </div>
+        <ol class="focus-list" aria-label="順に出るもの">
+          <li style="--i:0">釣行の日を選ぶ</li>
+          <li style="--i:1">狙う魚を選ぶ</li>
+          <li style="--i:2">本命の時間・水深・仕掛け</li>
+        </ol>
       </figure>
     </div>
   </section>

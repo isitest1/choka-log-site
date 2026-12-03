@@ -2376,7 +2376,7 @@ details.more[open] > summary { margin-bottom: 8px; }
 
 /* 船の上で：釣果の画面の項目に、順に枠を当てる */
 .focus-demo { margin: 0; display: flex; gap: 24px; align-items: center; justify-content: center; }
-.focus-demo .phone-frame { width: 300px; flex-shrink: 0; }
+.focus-demo .phone-frame { width: 300px; max-width: none; flex-shrink: 0; }
 .focus-demo__screen { position: relative; }
 .focus-demo__screen .share-shot__note { line-height: 1.4; }
 .focus-box { position: absolute; border: 3px solid var(--color-fish-orange); border-radius: 10px; box-shadow: 0 0 0 3px rgba(255, 255, 255, .7); }
@@ -2384,15 +2384,16 @@ details.more[open] > summary { margin-bottom: 8px; }
 .focus-list li { padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 15px; background: var(--color-fish-orange); color: #fff; white-space: nowrap; }
 .js-focus-demo.is-ready .focus-box { opacity: 0; }
 .js-focus-demo.is-ready .focus-list li { background: var(--color-hairline); color: var(--color-ink); opacity: 1; }
-.js-focus-demo.is-run .focus-box { animation: focus-on .3s ease calc(var(--i) * .8s) forwards; }
-.js-focus-demo.is-run .focus-list li { animation: focus-chip .3s ease calc(var(--i) * .8s) forwards; }
+.js-focus-demo.is-run .focus-box { animation: focus-on .3s ease calc(var(--i) * var(--step, .8s)) forwards; }
+.js-focus-demo.is-run .focus-list li { animation: focus-chip .3s ease calc(var(--i) * var(--step, .8s)) forwards; }
 @keyframes focus-on { to { opacity: 1; } }
 @keyframes focus-chip { to { background: var(--color-fish-orange); color: #fff; } }
 @media (max-width: 767px) {
   .focus-demo { gap: 12px; }
-  .focus-demo .phone-frame { width: 210px; }
+  .focus-demo .phone-frame { width: 210px; max-width: 62%; }
   .focus-list { gap: 6px; }
-  .focus-list li { font-size: 12px; padding: 4px 9px; }
+  .focus-list { flex: 1 1 0; min-width: 0; }
+  .focus-list li { font-size: 12px; padding: 4px 9px; white-space: normal; line-height: 1.4; }
 }
 
 /* 本文の箇条書きの前後 */
@@ -2427,3 +2428,15 @@ details.more[open] > summary { margin-bottom: 8px; }
   .price-box__yen { font-size: 17px; }
   .price-box p { font-size: 13px; }
 }
+
+/* 1 台の画面で、画面を順に切り替える（船団・作戦）。JS が動かないときと「動きを減らす」のときは、最後の画面を見せる */
+.seq-shot { display: block; width: 100%; height: auto; border-radius: 27px; }
+.seq-shot--abs { position: absolute; inset: 0; }
+.js-focus-demo.is-ready .seq-shot--abs { opacity: 0; }
+.js-focus-demo.is-ready .seq-shot--rise { opacity: 1; clip-path: inset(100% 0 0 0); }
+.js-focus-demo.is-run .seq-shot--abs { animation: seq-cut .12s linear calc(var(--i) * var(--step, .8s)) forwards; }
+.js-focus-demo.is-run .seq-shot--rise { animation: seq-rise .55s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * var(--step, .8s)) forwards; }
+@keyframes seq-cut { to { opacity: 1; } }
+@keyframes seq-rise { to { clip-path: inset(0 0 0 0); } }
+.focus-demo__screen .share-shot__note { z-index: 2; }
+@media (max-width: 767px) { .seq-shot { border-radius: 21px; } }
