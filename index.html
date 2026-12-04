@@ -96,7 +96,7 @@
             "name": "プラスで何ができますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "釣行の振り返り（その日の船宿の釣れ方と比べて、腕で釣った日か、海に乗った日かを読み解き、よかったことと次に試すことを書きます）を、すべての釣行で使えます。作戦では、いまの船宿の釣況とあなたの過去の記録を海底地図に重ねて、作戦を絞り込めます（作戦の照らし合わせは1日10回まで）。釣行予定の日の予報や釣況が大きく変わったときのお知らせと、帰港後の作戦の答え合わせも使えます。ほかに、いくつかの釣行をまとめて読み、あなたの当たりの形を探す「まとめた振り返り」、ひと月の釣行を振り返る「月報」、魚種ごとにいまどの船宿が釣れているかを並べる「船宿ごとの直近」、出港するとその日の作戦を知らせ、作戦の水深から外れたときや当たりの条件と重なる日も知らせる「海の上の通知」が使えます。"
+              "text": "釣行の振り返り（その日の船宿の釣れ方と比べて、腕で釣った日か、海に乗った日かを読み解き、よかったことと次に試すことを書きます）を、すべての釣行で使えます。作戦では、いまの船宿の釣況とあなたの過去の記録を海底地図に重ねて、作戦を絞り込めます（作戦の照らし合わせは1日10回まで）。釣行予定の日の予報や釣況が大きく変わったときのお知らせと、帰港後の作戦の答え合わせも使えます。ほかに、いくつかの釣行をまとめて読み、あなたの当たりの形を探す「まとめた振り返り」、ひと月の釣行を振り返る「月報」、魚種ごとにいまどの船宿が釣れているかを並べる「船宿ごとの直近」、出港するとその日の作戦を知らせ、作戦の水深から外れたときや当たりの条件と重なる日も知らせる「海の上の通知」が使えます。iPhone 版 3.2 からは、数日おきの衛星画像で見えた「直近の船団」の表示、船団ポイントや直近の船団のマイポイントへの追加、作戦の結果の下に近くの船団ポイントを最大 3 つ表示することも使えます（Android 版は後日）。"
             }
           },
           {
@@ -272,7 +272,7 @@
             "name": "Android でも使えますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "使えます。Google Play で公開しています。2026年11月7日に、iPhone版と同じ日に 3.0 になりました。3.0.5 で、iPhone版の 3.0.5 と同じ機能になりました。いまの海（釣況）、魚ごとの旬と釣り方、AI の振り返りと作戦、釣果ログ プラス、海面水温の自動入力、海釣図V の記録の取り込み、写真からの釣果の自動入力も入っています（出港を自動で見つけて記録を始める設定は、Android版にはまだありません）。Android 10 以上の端末でお使いいただけます。詳しくは Android版のページ をご覧ください。船団マップも、iPhone 版と同じく Android 版で使えます。"
+              "text": "使えます。Google Play で公開しています。2026年11月7日に、iPhone版と同じ日に 3.0 になりました。3.0.5 で、iPhone版の 3.0.5 と同じ機能になりました。いまの海（釣況）、魚ごとの旬と釣り方、AI の振り返りと作戦、釣果ログ プラス、海面水温の自動入力、海釣図V の記録の取り込み、写真からの釣果の自動入力も入っています（出港を自動で見つけて記録を始める設定は、Android版にはまだありません）。Android 10 以上の端末でお使いいただけます。詳しくは Android版のページ をご覧ください。船団マップも、iPhone 版と同じく Android 版で使えます。直近の船団は、iPhone 版から提供します。Android 版は後日対応します。"
             }
           },
           {
@@ -376,7 +376,7 @@
             "name": "船団マップとは何ですか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ヨーロッパの地球観測衛星 Sentinel-2 が撮影した直近 2 年分の画像から、船が繰り返し写った場所を探し出し、地図に表示する機能です。衛星の画像から推定した場所で、釣果を保証するものではありません。航海には正規の海図と航海計器を使用してください。"
+              "text": "ヨーロッパの地球観測衛星 Sentinel-2 が撮影した直近 2 年分の画像から、船が繰り返し写った場所を探し出し、地図に表示する機能です。iPhone 版 3.2 からは、数日おきに届く画像で見えた最近の船団（直近の船団）も、黄色い丸で重ねて表示します。どちらも衛星の画像から推定した場所で、釣果を保証するものではありません。航海には正規の海図と航海計器を使用してください。"
             }
           },
           {
@@ -392,7 +392,31 @@
             "name": "船団マップは Android でも使えますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "船団マップも、iPhone 版と同じく Android 版で使えます。"
+              "text": "船団マップも、iPhone 版と同じく Android 版で使えます。直近の船団は、iPhone 版から提供します。Android 版は後日対応します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "直近の船団は、どのくらいの間隔で変わりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "衛星は数日おきで、雲がある日は見えないことがあります。出るのは 7 日以内の画像までです。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "プラスをやめると、マイポイントはどうなりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "プラスをやめても、マイポイントは消えません。自分で地図に打ったポイントは、そのまま残ります。船団ポイントや直近の船団から追加したポイントだけ、位置が半径 500m の円での表示に変わります。名前とコメントは残り、もう一度加入すると元の正確な位置に戻ります。7 日間のお試しが終わったときも同じです。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "マイポイントは、機種変更で引き継げますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "引き継げます（iPhone 版 3.2 から。Android 版は後日）。マイポイントはサーバーに保存するので、機種変更やアプリの入れ直しのあとも戻せます。アカウントを作る必要はなく、名前やメールアドレスもいただきません。アプリの設定の「サーバーの自分のデータをすべて消す」で、サーバーのマイポイントをすべて消せます。"
             }
           },
           {
@@ -585,7 +609,7 @@
 
   <!-- ============ B.5: 版の帯 ============ -->
   <div id="whats-new" class="band-30">
-    <p><span class="nw">3.1 で、</span><span class="nw">船が集まる場所が</span><span class="nw">地図に出るように</span><span class="nw">なりました。</span></p>
+    <p><span class="nw">3.2 で、</span><span class="nw">ここ数日の船団も</span><span class="nw">地図に出るように</span><span class="nw">なりました</span><span class="nw">（iPhone 版から）。</span></p>
   </div>
 
   <!-- ============ 3: 地図（MAP）：等深線だけ ============ -->
@@ -617,10 +641,13 @@
     <div class="split">
       <div class="split__text">
         <span class="tag tag--plus">釣果ログ プラス</span>
-        <h2 id="fleet-heading" class="section-heading"><span class="tt-orange"><span class="nw">衛星が見た、</span></span><span class="nw">船が集まる場所。</span></h2>
-        <p class="section-lead">2 年分の衛星画像から、船が繰り返し集まった場所を見つけました。全国の沿岸を、地図に出します。</p>
+        <h2 id="fleet-heading" class="section-heading"><span class="tt-orange"><span class="nw">船が集まる場所を、</span></span><span class="nw">過去 2 年と</span><span class="nw">ここ数日の</span><span class="nw">両方で見る。</span></h2>
+        <p class="section-lead">船団マップは、衛星画像に写った船の集まりを地図に出す機能です。2 年分の画像からは、船が繰り返し集まる場所が分かります。3.2 からは、数日おきに届く画像で見えた最近の船団も、黄色い丸で重ねて見られます。行き先を決めるときの手がかりにしてください。</p>
+        <!-- 案：「始まった海域の名前を載せる」。名前がまだ届いていないので、届いたらこの文の後に足す -->
+        <p class="price-fine">直近の船団は、海域ごとに順に始まります。</p>
         <h3 class="fleet-sec__sub">釣果ログ プラスで分かること</h3>
         <ul class="lead-list">
+          <li><strong>直近の船団</strong>：数日おきの衛星画像で見えた船団を地図に表示（iPhone 版から。Android 版は後日。）</li>
           <li><strong>正確な位置</strong>と、<strong>範囲の形</strong></li>
           <li><strong>月ごとの船の多さ</strong>（12 か月の棒）と、多さのメーター</li>
           <li><strong>マイポイント</strong>に追加、緯度経度のコピー</li>
@@ -631,6 +658,7 @@
           <p>初めて船団マップを開いた日から始まります。自動の課金はありません。</p>
         </div>
         <p class="price-fine">定置網や養殖のいかだと思われる区域は、どなたにも表示します。</p>
+        <p class="price-fine">船団ポイントも直近の船団も、衛星の画像から推定した場所で、釣果を保証するものではありません。航海には正規の海図と航海計器を使用してください。</p>
         <p class="section-link"><a href="#plus">釣果ログ プラスを見る →</a></p>
       </div>
       <!-- 演出：等深線と航跡 → 船団ポイントの形がパッと出る → 月ごとの船の多さのシートが下から出る（/assets/js/focus-demo.js）。
@@ -842,11 +870,28 @@
       <div class="plus-cards">
         <div class="plus-card plus-card--wide">
           <div>
+            <h3 class="plus-card__name">直近の船団</h3>
+            <p>数日おきの衛星画像で見えた船団を、<strong>黄色い丸</strong>で地図に表示します。</p>
+            <p class="plus-card__fine">iPhone 版から。Android 版は後日。</p>
+          </div>
+        </div>
+        <div class="plus-card plus-card--wide">
+          <div>
             <h3 class="plus-card__name">船団マップ</h3>
             <p>船が集まる場所の、<strong>正確な位置と形</strong>。<strong>月ごとの多さ</strong>も分かります。</p>
             <p class="plus-card__fine">無料は、おおよその位置の点まで。</p>
           </div>
           <img class="plus-card__img" src="/assets/img/3.1/fleet-spots.webp" alt="船団ポイントの形が出ている地図" width="644" height="1400" loading="lazy" decoding="async" />
+        </div>
+        <div class="plus-card">
+          <h3 class="plus-card__name">マイポイントに追加</h3>
+          <p>船団ポイントや直近の船団を、<strong>マイポイント</strong>に追加できます。</p>
+          <p class="plus-card__fine">iPhone 版から。Android 版は後日。</p>
+        </div>
+        <div class="plus-card">
+          <h3 class="plus-card__name">作戦の近くの船団ポイント</h3>
+          <p>作戦の結果の下に、<strong>近くの船団ポイント</strong>を最大 3 つ表示します。</p>
+          <p class="plus-card__fine">iPhone 版から。Android 版は後日。</p>
         </div>
         <div class="plus-card">
           <h3 class="plus-card__name">作戦の照らし合わせ</h3>
@@ -888,7 +933,13 @@
         </div>
       </div>
 
-      <p class="price-fine plus-free">無料で使えるもの：1 枚撮るだけの記録、地図と航跡、いまの海、旬と釣り方、作戦、分析、図鑑、シェア画像、取り込み、釣行の共有。</p>
+      <div class="trial-band plus-mypoint">
+        <span class="tag">無料</span>
+        <p class="trial-band__head">自分のポイントは、無料でずっと残せます。</p>
+        <p>地図の海の上を長押しすると、自分のポイントを作れます。名前と星とコメントを付けて、500 か所まで保存できます。機種変更やアプリの入れ直しのあとも戻せます。アカウントを作る必要はなく、名前やメールアドレスもいただきません。</p>
+        <p class="price-fine">iPhone 版から。Android 版は後日。</p>
+      </div>
+      <p class="price-fine plus-free">無料で使えるもの：1 枚撮るだけの記録、地図と航跡、マイポイント、「この場所は釣り場ではない」のお知らせ（この 2 つは iPhone 版から。Android 版は後日）、いまの海、旬と釣り方、作戦、分析、図鑑、シェア画像、取り込み、釣行の共有。</p>
 
       <div class="price-boxes">
         <div class="price-box price-box--main">
@@ -901,6 +952,7 @@
       </div>
       <p class="plus-sec__after">税込・自動更新です。</p>
       <p class="price-fine">解約しても、記録も振り返りも消えません。</p>
+      <p class="price-fine">プラスをやめても、マイポイントは消えません。自分で地図に打ったポイントは、そのまま残ります。船団ポイントや直近の船団から追加したポイントだけ、位置が半径 500m の円での表示に変わります。名前とコメントは残り、もう一度加入すると元の正確な位置に戻ります。7 日間のお試しが終わったときも同じです。</p>
       <p class="plus-sec__after">まず 7 日間、船団マップの詳しい表示を無料で試せます。自動の課金はありません。</p>
       <details class="terms-box" id="plus-terms">
         <summary>購入の前に</summary>
@@ -985,7 +1037,7 @@
               <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
               <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
             </summary>
-            <div class="faq-answer">釣行の振り返り（その日の船宿の釣れ方と比べて、腕で釣った日か、海に乗った日かを読み解き、よかったことと次に試すことを書きます）を、すべての釣行で使えます。作戦では、いまの船宿の釣況とあなたの過去の記録を海底地図に重ねて、作戦を絞り込めます（作戦の照らし合わせは1日10回まで）。釣行予定の日の予報や釣況が大きく変わったときのお知らせと、帰港後の作戦の答え合わせも使えます。ほかに、いくつかの釣行をまとめて読み、あなたの当たりの形を探す「まとめた振り返り」、ひと月の釣行を振り返る「月報」、魚種ごとにいまどの船宿が釣れているかを並べる「船宿ごとの直近」、出港するとその日の作戦を知らせ、作戦の水深から外れたときや当たりの条件と重なる日も知らせる「海の上の通知」が使えます。</div>
+            <div class="faq-answer">釣行の振り返り（その日の船宿の釣れ方と比べて、腕で釣った日か、海に乗った日かを読み解き、よかったことと次に試すことを書きます）を、すべての釣行で使えます。作戦では、いまの船宿の釣況とあなたの過去の記録を海底地図に重ねて、作戦を絞り込めます（作戦の照らし合わせは1日10回まで）。釣行予定の日の予報や釣況が大きく変わったときのお知らせと、帰港後の作戦の答え合わせも使えます。ほかに、いくつかの釣行をまとめて読み、あなたの当たりの形を探す「まとめた振り返り」、ひと月の釣行を振り返る「月報」、魚種ごとにいまどの船宿が釣れているかを並べる「船宿ごとの直近」、出港するとその日の作戦を知らせ、作戦の水深から外れたときや当たりの条件と重なる日も知らせる「海の上の通知」が使えます。iPhone 版 3.2 からは、数日おきの衛星画像で見えた「直近の船団」の表示、船団ポイントや直近の船団のマイポイントへの追加、作戦の結果の下に近くの船団ポイントを最大 3 つ表示することも使えます（Android 版は後日）。</div>
           </details>
         </div>
 
@@ -1226,7 +1278,7 @@
               <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
               <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
             </summary>
-            <div class="faq-answer">使えます。<a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb">Google Play</a> で公開しています。2026年11月7日に、iPhone版と同じ日に 3.0 になりました。3.0.5 で、iPhone版の 3.0.5 と同じ機能になりました。いまの海（釣況）、魚ごとの旬と釣り方、AI の振り返りと作戦、釣果ログ プラス、海面水温の自動入力、海釣図V の記録の取り込み、写真からの釣果の自動入力も入っています（出港を自動で見つけて記録を始める設定は、Android版にはまだありません）。Android 10 以上の端末でお使いいただけます。詳しくは <a href="/android/?src=faq">Android版のページ</a> をご覧ください。船団マップも、iPhone 版と同じく Android 版で使えます。</div>
+            <div class="faq-answer">使えます。<a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb">Google Play</a> で公開しています。2026年11月7日に、iPhone版と同じ日に 3.0 になりました。3.0.5 で、iPhone版の 3.0.5 と同じ機能になりました。いまの海（釣況）、魚ごとの旬と釣り方、AI の振り返りと作戦、釣果ログ プラス、海面水温の自動入力、海釣図V の記録の取り込み、写真からの釣果の自動入力も入っています（出港を自動で見つけて記録を始める設定は、Android版にはまだありません）。Android 10 以上の端末でお使いいただけます。詳しくは <a href="/android/?src=faq">Android版のページ</a> をご覧ください。船団マップも、iPhone 版と同じく Android 版で使えます。直近の船団は、iPhone 版から提供します。Android 版は後日対応します。</div>
           </details>
         </div>
 
@@ -1366,7 +1418,7 @@
               <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
               <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
             </summary>
-            <div class="faq-answer">ヨーロッパの地球観測衛星 Sentinel-2 が撮影した直近 2 年分の画像から、船が繰り返し写った場所を探し出し、地図に表示する機能です。衛星の画像から推定した場所で、釣果を保証するものではありません。航海には正規の海図と航海計器を使用してください。</div>
+            <div class="faq-answer">ヨーロッパの地球観測衛星 Sentinel-2 が撮影した直近 2 年分の画像から、船が繰り返し写った場所を探し出し、地図に表示する機能です。iPhone 版 3.2 からは、数日おきに届く画像で見えた最近の船団（直近の船団）も、黄色い丸で重ねて表示します。どちらも衛星の画像から推定した場所で、釣果を保証するものではありません。航海には正規の海図と航海計器を使用してください。</div>
           </details>
         </div>
 
@@ -1388,7 +1440,37 @@
               <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
               <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
             </summary>
-            <div class="faq-answer">船団マップも、iPhone 版と同じく Android 版で使えます。</div>
+            <div class="faq-answer">船団マップも、iPhone 版と同じく Android 版で使えます。直近の船団は、iPhone 版から提供します。Android 版は後日対応します。</div>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>
+              <h3 style="margin:0; font-size:inherit; font-weight:inherit;"><span class="nw">直近の船団は、</span><span class="nw">どのくらいの間隔で</span><span class="nw">変わりますか？</span></h3>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">衛星は数日おきで、雲がある日は見えないことがあります。出るのは 7 日以内の画像までです。</div>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>
+              <h3 style="margin:0; font-size:inherit; font-weight:inherit;"><span class="nw">プラスをやめると、</span><span class="nw">マイポイントは</span><span class="nw">どうなりますか？</span></h3>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">プラスをやめても、マイポイントは消えません。自分で地図に打ったポイントは、そのまま残ります。船団ポイントや直近の船団から追加したポイントだけ、位置が半径 500m の円での表示に変わります。名前とコメントは残り、もう一度加入すると元の正確な位置に戻ります。7 日間のお試しが終わったときも同じです。</div>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>
+              <h3 style="margin:0; font-size:inherit; font-weight:inherit;"><span class="nw">マイポイントは、</span><span class="nw">機種変更で</span><span class="nw">引き継げますか？</span></h3>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">引き継げます（iPhone 版 3.2 から。Android 版は後日）。マイポイントはサーバーに保存するので、機種変更やアプリの入れ直しのあとも戻せます。アカウントを作る必要はなく、名前やメールアドレスもいただきません。アプリの設定の「サーバーの自分のデータをすべて消す」で、サーバーのマイポイントをすべて消せます。</div>
           </details>
         </div>
 
@@ -1656,6 +1738,7 @@
           <tr><th scope="col">版</th><th scope="col">おもな変更</th></tr>
         </thead>
         <tbody>
+          <tr id="changelog-32"><th scope="row"><span class="nw">3.2</span><br><span class="changelog__date">2026年12月</span><br><span class="changelog__date">iPhone版</span></th><td>・直近の船団を追加しました。数日おきに届く衛星画像で見えた最近の船団を、黄色い丸で地図に重ねて表示します（釣果ログ プラス）。<br>・マイポイントを追加しました。地図の海の上を長押しすると、自分のポイントを作れます。名前と星とコメントを付けて 500 か所まで保存でき、機種変更やアプリの入れ直しのあとも戻せます。<br>・船団ポイントや直近の船団を、マイポイントに追加できるようにしました（釣果ログ プラス）。<br>・「この場所は釣り場ではない」のお知らせを送れるようにしました。多くの方から届いた場所は地図から外れます。<br>・作戦の結果の下に、近くの船団ポイントを最大 3 つ表示します（釣果ログ プラス）。<br>・等深線の数字を直しました（ご要望をいただいて直しました）。<br>Android 版は後日対応します。</td></tr>
           <tr id="changelog-31"><th scope="row"><span class="nw">3.1</span><br><span class="changelog__date">2026年12月</span></th><td>船団マップを追加しました。2 年分の衛星画像から、船が繰り返し集まった場所を、全国の海で地図に表示します。定置網や養殖のいかだと思われる区域と、定置漁業権・区画漁業権の区域も表示します（網・いかだ）。</td></tr>
           <tr id="changelog-305"><th scope="row"><span class="nw">3.0.5</span><br><span class="changelog__date">2026年11月</span></th><td>・釣況と図鑑の魚の画面に「旬と釣り方」を追加しました。その海域での旬の月、狙う水深、誘い方、仕掛けを表示します。読み込むときに、位置は送信しません。<br>・作戦の画面を作り直しました。釣行の日と狙う魚を選択すると、本命の時間・水深帯・仕掛けを1枚にまとめた作戦を表示します。<br>・釣況の「いま」の一番上に「次の釣行」を表示し、そこから作戦を開くようにしました。これまでの「あなた × 今の海」の欄はなくなりました。<br>・魚種ごとの釣り方の資料をもとに、仕掛け・エサ・誘い方・時間割を表示します。この部分は、どなたでも回数の制限なくご覧いただけます。<br>・釣行予定にした作戦は端末に保存され、電波のない沖でも表示できます（海底地図を除く）。<br>・釣行予定の日の予報や釣況が大きく変わった場合は、通知でお知らせすることがあります（釣果ログ プラス）。<br>・釣行の画面に「写真を探す」を追加しました。釣行の時間に撮影した魚の写真を探し、釣果に写真と魚種を入力します。海釣図V から取り込んだ釣行にも使用できます。写真の解析はスマートフォンの中で行います。<br>・釣行の時間外に撮影した写真からも、日時と場所を選択して釣果を追加できるようにしました。<br>・釣果の画面に「この釣果を削除」と「写真を外す」を追加しました。<br>・釣況の海域を分け直し、地方ごとに並べました。選択していた海域が分かれた場合は、海域の一覧から選び直してください。<br>・2026年の釣行・釣果・自己記録をまとめた「2026年のまとめ」を追加しました。共有用の画像も作成できます。表示は2027年1月31日までです。<br>・出世魚（ワカシ〜ブリ、セイゴ〜スズキ など）の呼び名を、同じ魚として扱うようにしました。<br>・AI の振り返りと作戦の無料の回数を、別々に数えるようにしました。アプリを入れ直した場合も、作戦の無料の初回は、同じ日と魚であればもう一度表示できます。<br>・潮の曲線の表示などを修正しました。</td></tr>
           <tr><th scope="row"><span class="nw">3.0.4</span><br><span class="changelog__date">2026年11月</span></th><td>・航跡をタップすると、その地点を通過した時刻と水深を表示します。表示した地点から、写真がなくても釣果を追加できます。<br>・他のアプリで撮影した写真から、撮影時刻をもとに航跡上の地点へ釣果を追加できます。ヒットした時刻に合わせて調整できます。<br>・同船者から受け取った釣行にも、ご自身の釣果を追加できます。<br>・地図を拡大すると、画面の隅に広域の地図を表示し、現在見ている範囲を示します。<br>・地図を縮小したときも、航跡を細い線で表示するようにしました。<br>・作戦画面で、狙う魚を選択できるようにしました（釣果ログ プラス）。<br>・天気予報の取得先を二重にし、予報を取得できない場合を少なくしました。<br>・作戦の作成が終わらない場合がある問題、潮の予報が表示されない問題などを修正しました。</td></tr>
