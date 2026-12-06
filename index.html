@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.2b" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.2c" />
 
   <!-- Android の端末で開いた場合だけ、最初の画面の Android 版のボタンを先に表示する。判定できない場合は今の並びのまま -->
   <script>if (/Android/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-android');</script>
@@ -332,7 +332,6 @@
           <li><strong>出船の目安</strong>（風・波・最大瞬間風速）</li>
           <li><strong>船宿ごとの直近の釣果</strong>は、釣果ログ プラスで一覧にできます。</li>
         </ul>
-        <p class="section-link"><a href="#survey-area">見たい海を教える →</a></p>
       </div>
       <figure class="loop-video">
         <div class="loop-video__frame">
@@ -597,7 +596,7 @@
       <!-- ── アンケート入口 ── -->
       <div style="margin-top:8px; margin-bottom:12px;">
         <span class="label label--blue" style="display:block; margin-bottom:12px;">SURVEY</span>
-        <p style="margin:0 0 6px; font-size:var(--text-heading-sm); font-weight:700; line-height:1.35;">検討中のことについて、3つだけ教えてください</p>
+        <p style="margin:0 0 6px; font-size:var(--text-heading-sm); font-weight:700; line-height:1.35;">検討中のことについて、2つだけ教えてください</p>
         <p style="margin:0; font-size:var(--text-body-sm); color:var(--color-ink-muted);">回答は集計のみに使用し、このページや釣果記録には残りません。</p>
       </div>
 
@@ -631,55 +630,6 @@
           <button type="submit" name="answer" value="sonar-only"   class="poll-option">魚探の水深だけを見ており、海図は使用していない</button>
         </form>
         <div id="thanks-seabed-chart" style="margin-top:16px; font-size:var(--text-body-sm); color:var(--color-ink-muted);">
-          ご回答ありがとうございました。
-        </div>
-      </div>
-
-      <!-- ── 質問 3: 釣況を見たい海域 ── -->
-      <div class="poll-row" id="survey-area" style="margin-top:24px;">
-        <p class="poll-question">「いまの海」で、次に見たい海域はどこですか？ 次の海域は、声の多いところから決めます。</p>
-        <form method="post" action="https://api.margheritaworks.com/poll" class="poll-buttons-vertical">
-          <input type="hidden" name="app"    value="choka-log" />
-          <input type="hidden" name="q"      value="chokyo-area-v1" />
-          <input type="hidden" name="return" value="https://chokalog.margheritaworks.com/#thanks-chokyo-area" />
-          <p class="poll-area-group">北海道・東北</p>
-          <div class="poll-area-grid">
-            <button type="submit" name="answer" value="hokkaido-japansea" class="poll-option poll-option--area"><span><span class="nw">北海道</span><span class="nw">（日本海側）</span></span></button>
-            <button type="submit" name="answer" value="hokkaido-pacific" class="poll-option poll-option--area"><span><span class="nw">北海道</span><span class="nw">（太平洋側）</span></span></button>
-            <button type="submit" name="answer" value="hokkaido-okhotsk" class="poll-option poll-option--area"><span><span class="nw">北海道</span><span class="nw">（オホーツク）</span></span></button>
-            <button type="submit" name="answer" value="aomori-mutsu" class="poll-option poll-option--area"><span><span class="nw">青森・</span><span class="nw">陸奥湾</span></span></button>
-            <button type="submit" name="answer" value="sanriku" class="poll-option poll-option--area"><span>三陸</span></button>
-            <button type="submit" name="answer" value="sendai-fukushima" class="poll-option poll-option--area"><span><span class="nw">仙台湾・</span><span class="nw">福島</span></span></button>
-            <button type="submit" name="answer" value="akita-yamagata" class="poll-option poll-option--area"><span><span class="nw">秋田・</span><span class="nw">山形</span></span></button>
-          </div>
-          <p class="poll-area-group">日本海側（新潟〜山陰）</p>
-          <div class="poll-area-grid">
-            <button type="submit" name="answer" value="sanin" class="poll-option poll-option--area"><span>山陰</span></button>
-          </div>
-          <p class="poll-area-group">太平洋側（関東〜四国）</p>
-          <div class="poll-area-grid">
-            <button type="submit" name="answer" value="kujukuri" class="poll-option poll-option--area"><span>九十九里</span></button>
-            <button type="submit" name="answer" value="izu-islands" class="poll-option poll-option--area"><span>伊豆諸島</span></button>
-            <button type="submit" name="answer" value="enshu" class="poll-option poll-option--area"><span>遠州灘</span></button>
-          </div>
-          <p class="poll-area-group">九州・山口・沖縄</p>
-          <div class="poll-area-grid">
-            <button type="submit" name="answer" value="bungo-hyuga" class="poll-option poll-option--area"><span><span class="nw">豊後水道・</span><span class="nw">日向灘</span></span></button>
-            <button type="submit" name="answer" value="hibiki-yamaguchi" class="poll-option poll-option--area"><span><span class="nw">響灘・</span><span class="nw">山口北部</span></span></button>
-            <button type="submit" name="answer" value="okinawa" class="poll-option poll-option--area"><span>沖縄</span></button>
-          </div>
-          <button type="submit" name="answer" value="other"   class="poll-option">このどれでもない（海域の名前を教えてください）</button>
-        </form>
-        <!-- 「このどれでもない」を押したときだけ出す。票（other）は /poll、書いた名前は /feedback へ（アプリの海域の希望と同じ形） -->
-        <div class="area-other" id="area-other" hidden>
-          <label class="fb-field-label" for="area-other-name">海域の名前</label>
-          <div class="area-other__row">
-            <input type="text" id="area-other-name" class="fb-input" maxlength="60" placeholder="例：小名浜、駿河湾の西など" autocomplete="off" />
-            <button type="button" id="area-other-send" class="btn-primary">送る</button>
-          </div>
-          <p class="area-other__done" id="area-other-done" hidden>ありがとうございます。海域を広げる順番の参考にします</p>
-        </div>
-        <div id="thanks-chokyo-area" style="margin-top:16px; font-size:var(--text-body-sm); color:var(--color-ink-muted);">
           ご回答ありがとうございました。
         </div>
       </div>
@@ -900,58 +850,6 @@
         alert('ネットワークに接続できませんでした。\nsupport@margheritaworks.com へ直接お送りください。');
         submitBtn.disabled = false;
         submitBtn.textContent = '送信';
-      }
-    });
-  }
-
-  /* ── アンケートの 3 問目：「このどれでもない」は、票を送ったうえで、その場に海域の名前の欄を出す ── */
-  var areaOtherBtn = document.querySelector('#survey-area button[name="answer"][value="other"]');
-  var areaOther = document.getElementById('area-other');
-  if (areaOtherBtn && areaOther) {
-    var areaForm = areaOtherBtn.form;
-    var areaName = document.getElementById('area-other-name');
-    var areaSend = document.getElementById('area-other-send');
-    var areaDone = document.getElementById('area-other-done');
-    var areaVoted = false;
-    areaOtherBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      areaOther.hidden = false;
-      areaName.focus();
-      if (areaVoted) return;
-      areaVoted = true;
-      fetch(areaForm.action, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          app: areaForm.elements.app.value,
-          q: areaForm.elements.q.value,
-          answer: 'other',
-          source: 'web'
-        })
-      }).catch(function () {});
-    });
-    areaSend.addEventListener('click', async function () {
-      var name = areaName.value.trim();
-      if (!name) { areaName.focus(); return; }
-      areaSend.disabled = true;
-      try {
-        var resp = await fetch('https://api.margheritaworks.com/feedback', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ app: 'choka-log', type: 'request', message: '海域の希望：' + name, source: 'web' })
-        });
-        if (resp.ok || resp.status === 204) {
-          areaName.disabled = true;
-          areaSend.hidden = true;
-          areaDone.hidden = false;
-        } else {
-          var data = await resp.json().catch(function () { return {}; });
-          alert(data.message || '送信できませんでした。しばらくしてから再度お試しください。');
-          areaSend.disabled = false;
-        }
-      } catch (_) {
-        alert('ネットワークに接続できませんでした。\nsupport@margheritaworks.com へ直接お送りください。');
-        areaSend.disabled = false;
       }
     });
   }
