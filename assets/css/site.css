@@ -2438,3 +2438,12 @@ details.more[open] > summary { margin-bottom: 8px; }
   .hero__credit--sp { display: block; }
   .hero__credit--pc { display: none; }
 }
+
+/* 演出の中の断り（3.2）：--from のこまで出て、--to のこまで消える。動かないとき（最後のこまのまま）は出さない */
+.focus-demo__screen .seq-note { opacity: 0; }
+.focus-demo__screen .seq-note--track { right: auto; left: 3%; bottom: 14.5%; }
+.js-focus-demo.is-run .seq-note {
+  animation: seq-cut .12s linear calc(var(--from) * var(--step, .8s)) forwards,
+             seq-off .12s linear calc(var(--to) * var(--step, .8s)) forwards;
+}
+@keyframes seq-off { from { opacity: 1; } to { opacity: 0; } }
