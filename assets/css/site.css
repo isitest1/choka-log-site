@@ -2461,3 +2461,11 @@ details.more[open] > summary { margin-bottom: 8px; }
 .focus-demo__fixed--bottom { bottom: 0; }
 @media (max-width: 767px) { .focus-demo__screen--scroll { border-radius: 21px; } }
 
+
+/* ヒーローの地図の出典（3.2）：スマートフォンの幅とデスクトップで、見えている写真の下に 1 つだけ出す */
+.hero__credit { margin: 4px 0 0; font-size: 11px; text-align: center; }
+.hero__credit--sp { display: none; }
+@media (max-width: 767px) {
+  .hero__credit--sp { display: block; }
+  .hero__credit--pc { display: none; }
+}
