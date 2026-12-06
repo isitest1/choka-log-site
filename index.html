@@ -219,7 +219,8 @@
           <li><strong>直近船団</strong></li>
           <li><strong>正確な位置</strong>と<strong>範囲の形</strong></li>
           <li><strong>月ごとの船の多さ</strong></li>
-          <li><strong>マイポイント</strong>に追加</li>
+          <li><strong>マイポイント</strong></li>
+          <li><strong>ここへ行く</strong>（方位と距離）</li>
         </ul>
         <div class="trial-band">
           <p class="trial-band__head">7 日間、詳しい表示を無料で試せます。</p>
@@ -229,7 +230,7 @@
       </div>
       <!-- 演出：等深線と航跡 → 船団ポイントの形がパッと出る → 月ごとの船の多さのシートが下から出る（/assets/js/focus-demo.js）。
            写真：dev-reports/2026-12-03-web-photos/ の web_5a_base・web_5b_spots・web_5c_sheet -->
-      <figure class="focus-demo js-focus-demo" style="--step:1.2s">
+      <figure class="focus-demo js-focus-demo" style="--step:1.2s; flex-wrap:wrap;">
         <div class="phone-frame">
           <div class="focus-demo__screen">
             <img class="seq-shot" style="--i:0" src="/assets/img/3.1/fleet-base.webp" alt="等深線と航跡の地図" width="644" height="1400" loading="lazy" decoding="async" />
@@ -242,6 +243,7 @@
           <li style="--i:1">正確な位置と形</li>
           <li style="--i:2">月ごとの船の多さ</li>
         </ol>
+        <figcaption class="price-fine" style="flex-basis:100%; text-align:center; margin:8px 0 0;">船団：Copernicus Sentinel-2 を加工</figcaption>
       </figure>
     </div>
   </section>
@@ -359,7 +361,7 @@
         </ul>
       </div>
       <!-- 演出：日を選ぶ → 魚を選ぶ → 作戦が出る（/assets/js/focus-demo.js）。写真：dev-reports/2026-12-03-web-photos/ の web_6a_date・web_6b_target・web_6c_plan（6c は 11:46 の撮り直しの版）。「作戦の内容は架空のデータです」は写真の中にある -->
-      <figure class="focus-demo js-focus-demo" style="--step:1.2s">
+      <figure class="focus-demo js-focus-demo" style="--step:1.2s; flex-wrap:wrap;">
         <div class="phone-frame">
           <div class="focus-demo__screen">
             <img class="seq-shot" style="--i:0" src="/assets/img/3.1/plan-date.webp" alt="作戦の画面。釣行の日を選ぶところ" width="644" height="1400" loading="lazy" decoding="async" />
@@ -451,12 +453,13 @@
             <h3 class="plus-card__name">船団マップ</h3>
             <p>船が集まる場所の、<strong>正確な位置と形</strong>。<strong>月ごとの多さ</strong>も分かります。</p>
             <p class="plus-card__fine">無料は、おおよその位置の点まで。</p>
+            <p class="plus-card__fine">船団：Copernicus Sentinel-2 を加工</p>
           </div>
           <img class="plus-card__img" src="/assets/img/3.1/fleet-spots.webp" alt="船団ポイントの形が出ている地図" width="644" height="1400" loading="lazy" decoding="async" />
         </div>
         <div class="plus-card">
-          <h3 class="plus-card__name">マイポイントに追加</h3>
-          <p>船団ポイントや直近船団を、<strong>マイポイント</strong>に追加できます。</p>
+          <h3 class="plus-card__name">マイポイント</h3>
+          <p>地図を長押しして、<strong>自分のポイント</strong>を作れます。船団ポイントや直近船団からも追加できます。</p>
         </div>
         <div class="plus-card">
           <h3 class="plus-card__name">作戦の近くの船団ポイント</h3>
@@ -483,6 +486,10 @@
           <h3 class="plus-card__name">海の上の通知</h3>
           <p>当たりの条件と重なる日や、作戦の水深から外れたときに、お知らせします。</p>
         </div>
+        <div class="plus-card">
+          <h3 class="plus-card__name">ここへ行く</h3>
+          <p>マイポイントや船団ポイントを選ぶと、地図に<strong>まっすぐの線と、方位・距離</strong>を出します。</p>
+        </div>
       </div>
 
       <span class="tag plus-group">帰ったら</span>
@@ -503,11 +510,11 @@
       </div>
 
       <div class="trial-band plus-mypoint">
-        <span class="tag">無料</span>
-        <p class="trial-band__head">自分のポイントは、無料でずっと残せます。</p>
-        <p>地図の海の上を長押しすると、自分のポイントを作れます。名前と星とコメントを付けて、500 か所まで保存できます。機種変更やアプリの入れ直しのあとも戻せます。アカウントを作る必要はなく、名前やメールアドレスもいただきません。</p>
+        <span class="tag tag--plus">プラス</span>
+        <p class="trial-band__head">自分のポイントを、地図に残せます。</p>
+        <p>釣果ログ プラスに加入すると、地図の海の上を長押しして、自分のポイントを作れます。名前と星とコメントを付けて、500 か所まで保存できます。機種変更やアプリの入れ直しのあとも戻せます。アカウントを作る必要はなく、名前やメールアドレスもいただきません。</p>
       </div>
-      <p class="price-fine plus-free">無料で使えるもの：1 枚撮るだけの記録、地図と航跡、マイポイント、「この場所は釣り場ではない」のお知らせ、いまの海、旬と釣り方、作戦、分析、図鑑、シェア画像、取り込み、釣行の共有。</p>
+      <p class="price-fine plus-free">無料で使えるもの：1 枚撮るだけの記録、地図と航跡、「この場所は釣り場ではない」のお知らせ、いまの海、旬と釣り方、作戦、分析、図鑑、シェア画像、取り込み、釣行の共有。</p>
 
       <div class="price-boxes">
         <div class="price-box price-box--main">
@@ -520,7 +527,7 @@
       </div>
       <p class="plus-sec__after">税込・自動更新です。</p>
       <p class="price-fine">解約しても、記録も振り返りも消えません。</p>
-      <p class="price-fine">プラスをやめても、マイポイントは消えません。自分で地図に打ったポイントは、そのまま残ります。船団ポイントや直近船団から追加したポイントだけ、位置が半径 500m の円での表示に変わります。名前とコメントは残り、もう一度加入すると元の正確な位置に戻ります。7 日間のお試しが終わったときも同じです。</p>
+      <p class="price-fine">プラスをやめても、マイポイントは消えません。自分で地図に打ったポイントは、そのまま残ります。船団ポイントや直近船団から追加したポイントだけ、位置が半径 500m の円での表示に変わります。名前とコメントは残り、もう一度加入すると元の正確な位置に戻ります。</p>
       <p class="plus-sec__after">まず 7 日間、船団マップの詳しい表示を無料で試せます。自動の課金はありません。</p>
       <details class="terms-box" id="plus-terms">
         <summary>購入の前に</summary>
@@ -728,7 +735,7 @@
           <tr><th scope="col">版</th><th scope="col">おもな変更</th></tr>
         </thead>
         <tbody>
-          <tr id="changelog-32"><th scope="row"><span class="nw">3.2</span><br><span class="changelog__date">2026年12月</span></th><td>直近船団（ここ1週間の衛星画像に写った船団を、写った日ごとに地図に表示）とマイポイントを追加。「この場所は釣り場ではない」のお知らせ、作戦の下の近くの船団ポイント。</td></tr>
+          <tr id="changelog-32"><th scope="row"><span class="nw">3.2</span><br><span class="changelog__date">2026年12月</span></th><td>直近船団（ここ1週間の衛星画像に写った船団を、写った日ごとに地図に表示）、マイポイント、ここへ行く（方位と距離）を追加（いずれもプラス）。「この場所は釣り場ではない」のお知らせ、作戦の下の近くの船団ポイント。</td></tr>
           <tr id="changelog-31"><th scope="row"><span class="nw">3.1</span><br><span class="changelog__date">2026年12月</span></th><td>船団マップを追加。2 年分の衛星画像から、船が繰り返し集まった場所と、網・いかだの区域を地図に表示。</td></tr>
           <tr id="changelog-305"><th scope="row"><span class="nw">3.0.5</span><br><span class="changelog__date">2026年11月</span></th><td>魚ごとの「旬と釣り方」、作り直した作戦、釣行の写真をまとめて探す「写真を探す」、「2026年のまとめ」。</td></tr>
           <tr><th scope="row"><span class="nw">3.0.4</span><br><span class="changelog__date">2026年11月</span></th><td>航跡をタップして、通った時刻と水深を表示。写真がなくても航跡から釣果を追加。地図の隅に広域の地図。</td></tr>
