@@ -2452,10 +2452,10 @@ details.more[open] > summary { margin-bottom: 8px; }
 .focus-demo__track { position: relative; transform: translateY(calc(-1 * var(--scroll, 0%))); }
 .focus-demo__track > img { display: block; width: 100%; height: auto; }
 .js-focus-demo.is-ready .focus-demo__track { transform: none; }
-.js-focus-demo.is-run .focus-demo__track { animation: demo-scroll .9s cubic-bezier(.45, 0, .2, 1) calc(8 * var(--step, .8s)) forwards; }
+.js-focus-demo.is-run .focus-demo__track { animation: demo-scroll .9s cubic-bezier(.45, 0, .2, 1) calc(var(--scroll-at, 8) * var(--step, .8s)) forwards; }
 @keyframes demo-scroll { to { transform: translateY(calc(-1 * var(--scroll, 0%))); } }
-.js-focus-demo.is-run .focus-box--after-scroll { animation-delay: calc(8 * var(--step, .8s) + .9s); }
-.js-focus-demo.is-run .focus-list__after-scroll { animation-delay: calc(8 * var(--step, .8s) + .9s); }
+.js-focus-demo.is-run .focus-box--after-scroll { animation-delay: calc(var(--scroll-at, 8) * var(--step, .8s) + .9s); }
+.js-focus-demo.is-run .focus-list__after-scroll { animation-delay: calc(var(--scroll-at, 8) * var(--step, .8s) + .9s); }
 .focus-demo__fixed { position: absolute; left: 0; width: 100%; height: auto; display: block; z-index: 1; pointer-events: none; }
 .focus-demo__fixed--top { top: 0; }
 .focus-demo__fixed--bottom { bottom: 0; }

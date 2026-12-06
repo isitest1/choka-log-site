@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>データの出典｜釣果ログ</title>
+  <meta name="description" content="釣果ログが使っているデータの出典と利用条件の表示（海しる、Copernicus Sentinel、J-EGG500、国土数値情報、NASA/JPL MUR SST ほか）。" />
+  <link rel="canonical" href="https://chokalog.margheritaworks.com/data-sources/" />
+
+  <!-- OGP -->
+  <meta property="og:type"        content="article" />
+  <meta property="og:url"         content="https://chokalog.margheritaworks.com/data-sources/" />
+  <meta property="og:title"       content="データの出典｜釣果ログ" />
+  <meta property="og:description" content="釣果ログが使っているデータの出典と利用条件の表示（海しる、Copernicus Sentinel、J-EGG500、国土数値情報、NASA/JPL MUR SST ほか）。" />
+  <meta property="og:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale"      content="ja_JP" />
+  <meta property="og:site_name"   content="釣果ログ" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png" />
+
+  <!-- フォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.2a" />
+
+  <!-- 構造化データ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://margheritaworks.com/" },
+      { "@type": "ListItem", "position": 2, "name": "釣果ログ サポート", "item": "https://chokalog.margheritaworks.com/" },
+      { "@type": "ListItem", "position": 3, "name": "データの出典", "item": "https://chokalog.margheritaworks.com/data-sources/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<!-- ============ ヘッダー ============ -->
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+    <a href="/" class="brand" aria-label="釣果ログ サポートトップへ">
+      <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+      <span class="brand__name">釣果ログ</span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="メインナビゲーション">
+      <a href="/#map"      class="nav-link">地図</a>
+      <a href="/#howto"    class="nav-link">使い方</a>
+      <a href="/#features" class="nav-link">機能</a>
+      <a href="/faq/"      class="nav-link">よくある質問</a>
+      <a href="/#contact"  class="nav-link">お問い合わせ</a>
+      <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary" aria-label="App Store でダウンロード">App Store で見る →</a>
+    </nav>
+
+    <details class="nav-toggle" aria-label="ナビゲーションを開く">
+      <summary>☰ メニュー</summary>
+      <nav class="nav-toggle__menu" aria-label="モバイルナビゲーション">
+        <a href="/#map"      class="nav-link">地図</a>
+        <a href="/#howto"    class="nav-link">使い方</a>
+        <a href="/#features" class="nav-link">機能</a>
+        <a href="/faq/"      class="nav-link">よくある質問</a>
+        <a href="/#contact"  class="nav-link">お問い合わせ</a>
+        <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store で見る →</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+
+    <div class="privacy-page-header" style="padding-top: 48px;">
+      <span class="label label--blue" style="display:block; margin-bottom:16px;">DATA SOURCE</span>
+      <h1 style="margin:0 0 12px; font-size:var(--text-display); font-weight:700; line-height:1.28;"><span class="nw">データの</span><span class="nw">出典</span></h1>
+    </div>
+  </div>
+  <!-- ============ K: データの出典（法的表示） ============ -->
+  <section id="data-sources" class="section" aria-labelledby="data-sources-heading">
+    <div class="container">
+      <h2 id="data-sources-heading" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); margin:0 0 24px; font-size:var(--text-heading); font-weight:700; line-height:1.35;"><span class="nw">データの</span><span class="nw">出典</span></h2>
+      <div class="notice-block">
+        <span class="label label--blue">DATA SOURCE</span>
+        <!-- 3.1 の船団マップ（衛星の画像と、漁業権の区域） -->
+        <p class="notice-text">船団・網・いかだ：Contains modified Copernicus Sentinel data (2024–2026)</p>
+        <p class="notice-text">漁業権の区域：出典：海洋状況表示システム（海しる） <a href="https://www.msil.go.jp/">https://www.msil.go.jp/</a></p>
+        <!-- 海しるAPI利用規約第5条の文言（一字一句変更禁止） -->
+        <p class="notice-text">このサービスは、海しるAPIを利用して取得した情報をもとに作成しているが、サービスの内容は海上保安庁によって保証されたものではない</p>
+        <p class="notice-text">出典：海洋状況表示システム（<a href="https://www.msil.go.jp/">https://www.msil.go.jp/</a>）</p>
+        <p class="notice-text">底質・魚礁・沈船：海洋状況表示システム（海しる、海上保安庁）から取得（等深線には使っていません）</p>
+        <p class="notice-text">水深の自動入力・等深線・水深の色分け：日本海洋データセンター（JODC）「500mメッシュ水深データ（J-EGG500）」をもとに、本アプリで加工して作成</p>
+        <p class="notice-text">陸の形：「国土数値情報（行政区域データ）」（国土交通省、CC BY 4.0）をもとに加工して作成</p>
+        <p class="notice-text">魚種の判定：BioCLIP（Imageomics Institute、MIT License）</p>
+        <p class="notice-text">船宿の釣果は、各船宿が公開している釣果を、<a href="https://imatsure.com/">今釣れ（imatsure.com）</a>がまとめたものです。</p>
+        <p class="notice-text">掲載を望まない船宿の方は、<a href="/#contact">お問い合わせ</a>からご連絡ください。</p>
+        <p class="notice-text">海面水温：NASA/JPL MUR SST。These data were provided by JPL under support by NASA MEaSUREs program.</p>
+        <p class="notice-text">Google Play および Google Play ロゴは、Google LLC の商標です。</p>
+        <p class="notice-text" style="color:var(--color-ink-muted);">船団ポイントと直近船団は、衛星の画像から推定した場所で、釣果を保証するものではありません。航海には正規の海図と航海計器を使用してください。</p>
+        <p class="notice-text" style="color:var(--color-ink-muted);">本アプリは、航海・安全・漁業その他の専門的判断には使用できません。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- フッター -->
+<footer class="site-footer" style="margin-top: var(--section-gap);" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__row">
+      <a href="/" class="brand brand--footer" aria-label="釣果ログ サポートトップへ">
+        <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+        <span class="brand__name">釣果ログ</span>
+      </a>
+      <nav class="site-footer__links" aria-label="フッターナビゲーション">
+        <a href="/">SUPPORT</a>
+        <a href="/privacy/">PRIVACY</a>
+        <a href="/terms/">利用規約</a>
+        <a href="/tokushoho/">特定商取引法に基づく表示</a>
+        <a href="/data-sources/">DATA SOURCE</a>
+        <a href="/#contact">CONTACT</a>
+        <a href="https://map.margheritaworks.com/" target="_blank" rel="noopener">全国の海底の地図</a>
+      </nav>
+    </div>
+    <div class="site-footer__copy">
+      © 2026 Margherita Works by Kohei Ishikawa ／ 出典：海洋状況表示システム（<a href="https://www.msil.go.jp/" style="color:inherit;">https://www.msil.go.jp/</a>）
+    </div>
+  </div>
+</footer>
+
+<script defer src="/assets/js/store-src.js?v=2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ede13281e7b5473dad0fcfdd10a4c235"}'></script>
+</body>
+</html>
