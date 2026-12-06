@@ -230,20 +230,25 @@
         </div>
         <p class="section-link"><a href="#plus">釣果ログ プラスを見る →</a></p>
       </div>
-      <!-- 演出：等深線と航跡 → 船団ポイントの形がパッと出る → 月ごとの船の多さのシートが下から出る（/assets/js/focus-demo.js）。
-           写真：dev-reports/2026-12-03-web-photos/ の web_5a_base・web_5b_spots・web_5c_sheet -->
+      <!-- 演出：等深線と航跡 → 直近船団の黄色い丸 → 直近船団のシートが下から出る → 船団ポイントの形 → 月ごとの船の多さのシートが下から出る（/assets/js/focus-demo.js）。
+           写真：dev-reports/2026-12-03-web-photos/ の web_5a_base・web_5c_sheet、dev-reports/site-3-2-shots/recent/ の recent_a〜c（直近船団の点は開発用の見本） -->
       <figure class="focus-demo js-focus-demo" style="--step:1.2s; flex-wrap:wrap;">
         <div class="phone-frame">
           <div class="focus-demo__screen">
             <img class="seq-shot" style="--i:0" src="/assets/img/3.1/fleet-base.webp" alt="等深線と航跡の地図" width="644" height="1400" loading="lazy" decoding="async" />
-            <img class="seq-shot seq-shot--abs" style="--i:1" src="/assets/img/3.1/fleet-spots.webp" alt="同じ地図に、船団ポイントの形が出たところ" width="644" height="1400" loading="lazy" decoding="async" />
-            <img class="seq-shot seq-shot--abs seq-shot--rise" style="--i:2" src="/assets/img/3.1/fleet-sheet.webp" alt="船団ポイントのシート。月ごとの船の多さの 12 本の棒" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs" style="--i:1" src="/assets/img/3.2/recent-dots.webp" alt="同じ地図に、直近船団の黄色い丸が出たところ。3日以内は大きく、4〜7日前は小さく" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs seq-shot--rise" style="--i:2" src="/assets/img/3.2/recent-sheet.webp" alt="直近船団のシート。衛星画像の日と写っていた船の数、マイポイントに追加とここへ行くのボタン" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs" style="--i:3" src="/assets/img/3.2/recent-spots.webp" alt="同じ地図に、船団ポイントの形も出たところ" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs seq-shot--rise" style="--i:4" src="/assets/img/3.1/fleet-sheet.webp" alt="船団ポイントのシート。月ごとの船の多さの 12 本の棒" width="644" height="1400" loading="lazy" decoding="async" />
+            <span class="share-shot__note">画面の船団は架空のデータです</span>
           </div>
         </div>
         <ol class="focus-list" aria-label="順に出るもの">
           <li style="--i:0">船が集まった場所</li>
-          <li style="--i:1">正確な位置と形</li>
-          <li style="--i:2">月ごとの船の多さ</li>
+          <li style="--i:1">直近船団</li>
+          <li style="--i:2">マイポイントに追加・ここへ行く</li>
+          <li style="--i:3">正確な位置と形</li>
+          <li style="--i:4">月ごとの船の多さ</li>
         </ol>
         <figcaption class="price-fine" style="flex-basis:100%; text-align:center; margin:8px 0 0;">船団：Copernicus Sentinel-2 を加工</figcaption>
       </figure>
