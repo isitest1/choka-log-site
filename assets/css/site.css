@@ -2537,6 +2537,7 @@ details.more[open] > summary { margin-bottom: 8px; }
 .voice-card__photo {
   flex: 0 0 240px;
   width: 240px;
+  height: auto;
   aspect-ratio: 9 / 16;
   border-radius: var(--radius-img);
   object-fit: cover;
