@@ -2512,7 +2512,7 @@ details.more[open] > summary { margin-bottom: 8px; }
 }
 @media (max-width: 767px) { .focus-demo__screen--clip { border-radius: 21px; } }
 
-/* ===== 使っている方の声（RIKOさん。2027-05 末で外す） ===== */
+/* ===== ご利用いただいている方の声（RIKOさん。2027-05 末で外す） ===== */
 .voice-card {
   margin: 24px 0 0;
   display: flex;
