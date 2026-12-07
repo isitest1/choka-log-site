@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.2e" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.2f" />
 
   <!-- Android の端末で開いた場合だけ、最初の画面の Android 版のボタンを先に表示する。判定できない場合は今の並びのまま -->
   <script>if (/Android/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-android');</script>
@@ -231,20 +231,22 @@
         <p class="section-link"><a href="#plus">釣果ログ プラスを見る →</a></p>
       </div>
       <!-- 演出（12/7 オーナーの指示の順）：① 広い地図（寄っていく）→ ② 船団ポイントの形 → ③ 直近船団の黄色い丸がパッと出る → ④ 船団ポイントのシート（月ごとの船の多さ）が下から出る → ⑤ ここへ行く（線と方位・距離）（/assets/js/focus-demo.js）。
-           写真：① ~/Developer/Claude/dev-reports/2026-12-03-reel31-footage/app/A_first_frame.png（無料の表示。時計の横の黒い部分は塗った）、② assets/img/3.1/fleet-spots.webp（web_5b）、③ assets/img/3.2/recent-spots.webp、④ recent-spots の上半分に fleet-sheet.webp（web_5c）のシートを重ねたもの、⑤ 同じフォルダの R43_2_goto_still.png（直近船団の点は開発用の見本） -->
+           写真：① ~/Developer/Claude/dev-reports/2026-12-07-site-shots-ios/1_fleet_map_sagami_plus.png（相模湾を広く見た画面。時計の横の黒い部分は周りの色で埋めた）、② assets/img/3.1/fleet-spots.webp（web_5b）、③ assets/img/3.2/recent-spots.webp、④ recent-spots の上半分に fleet-sheet.webp（web_5c）のシートを重ねたもの、⑤ 同じフォルダの 2_goto_fleet_point_sagami.png（3.2 の作り。① と ⑤ の船団ポイントはアプリの見本＝架空のデータ） -->
       <figure class="focus-demo js-focus-demo" style="--step:1.4s; flex-wrap:wrap;">
         <div class="phone-frame">
           <div class="focus-demo__screen focus-demo__screen--clip">
-            <img class="seq-shot seq-shot--zoom" style="--i:0" src="/assets/img/3.2/map-wide.webp" alt="船団マップを広く表示した画面。沿岸に、船が集まった場所が点で表示されています。" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--zoom" style="--i:0" src="/assets/img/3.2/map-wide.webp" alt="相模湾を広く表示した船団マップ。船が集まった場所が点で表示されています。" width="644" height="1400" loading="lazy" decoding="async" />
             <img class="seq-shot seq-shot--abs seq-shot--fade" style="--i:1" src="/assets/img/3.1/fleet-spots.webp" alt="地図を拡大した画面。船団ポイントの範囲の形が表示されています。" width="644" height="1400" loading="lazy" decoding="async" />
             <img class="seq-shot seq-shot--abs" style="--i:2" src="/assets/img/3.2/recent-spots.webp" alt="同じ地図に、直近船団の黄色い丸が表示された画面。3日以内は大きく、4〜7日前は小さく表示されます。" width="644" height="1400" loading="lazy" decoding="async" />
             <img class="seq-shot seq-shot--abs seq-shot--rise" style="--i:3" src="/assets/img/3.2/fleet-sheet-recent.webp" alt="船団ポイントの画面。月ごとの船の多さを示す12か月の棒グラフ。" width="644" height="1400" loading="lazy" decoding="async" />
-            <img class="seq-shot seq-shot--abs" style="--i:4" src="/assets/img/3.2/goto.webp" alt="ここへ行くの画面。今いる所から目的地までのオレンジの線と、距離と方位（4.1 km／325°）が表示されています。" width="644" height="1400" loading="lazy" decoding="async" />
-            <!-- 断りは写っているこまの間だけ出す。① は架空のデータなし。② は航跡の断りが焼き込み済み。直近船団の印：③〜⑤。航跡：③（左下）・④（シートの上）・⑤（左下）。船団ポイントは本物のデータ -->
-            <span class="share-shot__note seq-note seq-note--stay" style="--from:2">直近船団の印は架空のデータです</span>
+            <img class="seq-shot seq-shot--abs" style="--i:4" src="/assets/img/3.2/goto.webp" alt="ここへ行くの画面。今いる所から船団ポイントまでのオレンジの線と、右上の窓に目的地までの距離（28 km）・方位（209°）・残りの時間（約 58 分）が表示されています。" width="644" height="1400" loading="lazy" decoding="async" />
+            <!-- 断りは写っているこまの間だけ、左の隅に小さく出す。① と ⑤ の船団ポイントは架空のデータ。② は航跡の断りが焼き込み済み（②〜④ の船団ポイントは本物のデータ）。直近船団の印と航跡：③ は左下、④ はシートの上の左 -->
+            <span class="share-shot__note seq-note seq-note--fleet seq-note--first" style="--from:0; --to:1">船団ポイントは架空のデータです</span>
+            <span class="share-shot__note seq-note seq-note--dots" style="--from:2; --to:3">直近船団の印は架空のデータです</span>
             <span class="share-shot__note seq-note seq-note--track" style="--from:2; --to:3">航跡は架空のデータです</span>
+            <span class="share-shot__note seq-note seq-note--dots seq-note--high" style="--from:3; --to:4">直近船団の印は架空のデータです</span>
             <span class="share-shot__note seq-note seq-note--track seq-note--high" style="--from:3; --to:4">航跡は架空のデータです</span>
-            <span class="share-shot__note seq-note seq-note--track seq-note--stay" style="--from:4">航跡は架空のデータです</span>
+            <span class="share-shot__note seq-note seq-note--fleet seq-note--stay" style="--from:4">船団ポイントは架空のデータです</span>
           </div>
         </div>
         <ol class="focus-list" aria-label="順に出るもの">

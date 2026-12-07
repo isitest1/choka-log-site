@@ -2496,11 +2496,26 @@ details.more[open] > summary { margin-bottom: 8px; }
 /* 船団マップの演出（3.2・12/7 の順）：① 広い地図に寄っていき、② は重ねて溶かすように出す。
    最後のこま（ここへ行く）の断りは消さない。動かないとき（最後のこまのまま見せる）も出しておく */
 .focus-demo__screen--clip { overflow: hidden; border-radius: 27px; }
-.js-focus-demo.is-run .seq-shot--zoom { transform-origin: 62% 42%; animation: seq-zoom 1.1s ease-in .25s forwards; }
+.js-focus-demo.is-run .seq-shot--zoom { transform-origin: 45% 58%; animation: seq-zoom 1.1s ease-in .25s forwards; }
 @keyframes seq-zoom { from { transform: scale(1); } to { transform: scale(1.8); } }
 .js-focus-demo.is-run .seq-shot--fade { animation: seq-cut .4s ease calc(var(--i) * var(--step, .8s)) forwards; }
 .focus-demo__screen .seq-note--stay { opacity: 1; }
 .js-focus-demo.is-ready .seq-note--stay { opacity: 0; }
 .js-focus-demo.is-run .seq-note--stay { animation: seq-cut .12s linear calc(var(--from) * var(--step, .8s)) forwards; }
-.focus-demo__screen .seq-note--high { bottom: 53%; }
+/* 12/7 戦略の指示：この演出の断りは、帯に見えないよう小さくして左の隅に寄せる（2 つは縦に重ねる） */
+.focus-demo__screen--clip .share-shot__note { font-size: 9px; padding: 1px 6px; line-height: 1.4; right: auto; left: 3%; }
+.focus-demo__screen--clip .seq-note--track,
+.focus-demo__screen--clip .seq-note--fleet { bottom: 15.5%; }
+.focus-demo__screen--clip .seq-note--dots { bottom: calc(15.5% + 18px); }
+.focus-demo__screen--clip .seq-note--track.seq-note--high { bottom: 53%; }
+.focus-demo__screen--clip .seq-note--dots.seq-note--high { bottom: calc(53% + 18px); }
+/* ① の断り：① は動く前から見えているので、動く前（is-ready）も出しておく。動かないとき（⑤ だけ見せる）は消す */
+.focus-demo__screen .seq-note--first { opacity: 0; }
+.js-focus-demo.is-ready .seq-note--first { opacity: 1; }
+.js-focus-demo.is-run .seq-note--first { opacity: 1; animation: seq-off .12s linear calc(var(--to) * var(--step, .8s)) forwards; }
+@media (max-width: 767px) {
+  .focus-demo__screen--clip .share-shot__note { font-size: 8px; padding: 1px 5px; }
+  .focus-demo__screen--clip .seq-note--dots { bottom: calc(15.5% + 15px); }
+  .focus-demo__screen--clip .seq-note--dots.seq-note--high { bottom: calc(53% + 15px); }
+}
 @media (max-width: 767px) { .focus-demo__screen--clip { border-radius: 21px; } }
