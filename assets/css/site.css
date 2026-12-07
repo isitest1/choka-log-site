@@ -2680,9 +2680,11 @@ details.more[open] > summary { margin-bottom: 8px; }
 .js-focus-demo.is-run .focus-list--cards li .focus-list__name { animation: focus-card-name .3s ease calc(var(--i) * var(--step, .8s)) forwards; }
 @keyframes focus-card { to { border-color: var(--color-fish-orange); } }
 @keyframes focus-card-name { to { color: var(--color-deep-orange); } }
+/* スマホも、画面（左）と札（右）を横に並べる（12/7 21:34 オーナーの指摘）。幅が足りないので、札は名前だけを見せる */
 @media (max-width: 767px) {
-  .focus-list--cards { width: 100%; flex: 1 1 100%; }
-  .focus-list--cards li, .js-focus-demo.is-ready .focus-list--cards li { font-size: 13px; padding: 8px 12px; }
-  .focus-list__name { font-size: 14px; }
+  .focus-list--cards { width: auto; flex: 1 1 0; min-width: 0; }
+  .focus-list--cards li, .js-focus-demo.is-ready .focus-list--cards li { padding: 6px 9px; }
+  .focus-list__name { font-size: 13px; line-height: 1.4; }
+  .focus-list__text { display: none; }
   .fleet-feat__head { font-size: 16px; }
 }
