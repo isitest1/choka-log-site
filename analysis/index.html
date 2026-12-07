@@ -26,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.2h" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.2i" />
 
   <!-- 分析ページ専用の小さな追加スタイル（トークンはCSS変数のみ使用） -->
   <style>
@@ -41,7 +41,7 @@
     .insight-quote {
       background: var(--color-sand);
       border-left: 4px solid var(--color-fish-orange);
-      border-radius: 14px;
+      border-radius: var(--radius);
       padding: 18px 22px;
       margin: 0 0 24px;
       font-size: var(--text-body);
@@ -74,7 +74,7 @@
     }
     .shot--wide img {
       max-width: 460px;
-      border-radius: 16px;
+      border-radius: var(--radius-img);
     }
     .shot figcaption {
       font-size: var(--text-caption);
