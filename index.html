@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.2g" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.2h" />
 
   <!-- Android の端末で開いた場合だけ、最初の画面の Android 版のボタンを先に表示する。判定できない場合は今の並びのまま -->
   <script>if (/Android/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-android');</script>
@@ -473,99 +473,127 @@
 
   <!-- ============ 6: 釣果ログ プラス（PLUS）：増えるものだけをカードで ============ -->
   <section id="plus" class="section" aria-labelledby="plus-heading">
+    <!-- 12/7 作り直し（オーナーの指示 12/7 17:38 と Fable の案。文は戦略の Claude が Gemini の決まりに合わせて直したもの） -->
     <div class="container plus-sec">
       <h2 id="plus-heading" class="section-heading">釣果ログ プラス</h2>
       <p class="plus-sec__lead">どこで釣るか。いつ行くか。帰ってから、何を変えるか。<br>釣果ログ プラスは、次の釣行のための道具です。</p>
+      <p class="plus-sec__table-link"><a href="#plus-table">無料とプラスの違いを表で見る →</a></p>
 
-      <span class="tag plus-group">行く前に</span>
-      <div class="plus-cards">
-        <div class="plus-card plus-card--wide">
-          <div>
-            <h3 class="plus-card__name">直近船団</h3>
-            <p>直近7日間の衛星画像に写った船団を、撮影日ごとに<strong>黄色い丸</strong>で地図に表示します。</p>
+      <h3 class="plus-group-head">どこで釣るか</h3>
+      <div class="pc-grid pc-grid--2">
+        <div class="pc pc--big">
+          <p class="pc__name">船団マップ</p>
+          <h4 class="pc__title">船団ができる所を、正確な位置と形で。</h4>
+          <p>2年分の衛星画像から見つけた船団の場所を、海図に重ねます。月ごとの船の多さも分かります。無料では、おおよその位置（500m四方）までです。</p>
+          <div class="pc__shot phone-frame"><img src="/assets/img/3.1/fleet-spots.webp" alt="相模湾の船団マップ。船団ができる所が、正確な位置と形で表示されています。" width="644" height="1400" loading="lazy" decoding="async" /></div>
+        </div>
+        <div class="pc pc--big">
+          <p class="pc__name">直近船団</p>
+          <h4 class="pc__title">直近7日間に、船団がいた所。</h4>
+          <p>直近7日間の衛星画像に写った船団を、撮影日ごとに黄色い丸で海図に表示します。3日以内は大きい丸、4〜7日前は小さい丸です。</p>
+          <div class="pc__shot phone-frame"><img src="/assets/img/3.2/recent-spots.webp" alt="同じ海域の地図に、直近船団の黄色い丸が大小で表示されています。" width="644" height="1400" loading="lazy" decoding="async" /><span class="share-shot__note pc__note">直近船団の印は架空のデータです</span></div>
+        </div>
+      </div>
+      <p class="price-fine">船団：Copernicus Sentinel-2 を加工</p>
+      <div class="trial-band">
+        <p>船団マップの詳しい表示と直近船団は、初めて船団マップを開いた日から7日間、無料でお試しいただけます。期間終了後に自動で課金されることはありません。</p>
+      </div>
+      <div class="pc-grid pc-grid--3">
+        <div class="pc pc--shot pc--span2">
+          <div class="pc__text">
+            <p class="pc__name">マイポイント</p>
+            <h4 class="pc__title">自分のポイントを、地図に残す。</h4>
+            <p>地図を長押しして作ります。船団ポイントや直近船団からも追加でき、名前・星・コメントを付けて500か所まで保存できます。アカウント登録は不要で、機種変更後も復元できます。</p>
           </div>
+          <!-- 画像：dev-reports/2026-12-07-site-shots-ios/3_mypoints.png（iOS セッションが撮る）。届くまで仮の枠 -->
+          <div class="pc__shot pc__shot--sm pc__shot--placeholder" aria-hidden="true">画面（準備中）<span class="share-shot__note pc__note">マイポイントは架空のデータです</span></div>
         </div>
-        <div class="plus-card plus-card--wide">
-          <div>
-            <h3 class="plus-card__name">船団マップ</h3>
-            <p>船が集まる場所の、<strong>正確な位置と形</strong>。<strong>月ごとの多さ</strong>も分かります。</p>
-            <p class="plus-card__fine">無料版では、おおよその位置の点表示まで確認できます。</p>
-            <p class="plus-card__fine">船団：Copernicus Sentinel-2 を加工</p>
-          </div>
-          <img class="plus-card__img" src="/assets/img/3.1/fleet-spots.webp" alt="船団ポイントの形が出ている地図" width="644" height="1400" loading="lazy" decoding="async" />
+        <div class="pc">
+          <p class="pc__name">ここへ行く</p>
+          <h4 class="pc__title">そこまでの方位と距離。</h4>
+          <p>マイポイントや船団ポイントを選ぶと、地図に直線と方位・距離を表示します。</p>
         </div>
-        <div class="plus-card">
-          <h3 class="plus-card__name">マイポイント</h3>
-          <p>地図を長押しして、<strong>ご自身のポイント</strong>を作成できます。船団ポイントや直近船団からも追加できます。</p>
-        </div>
-        <div class="plus-card">
-          <h3 class="plus-card__name">作戦の近くの船団ポイント</h3>
-          <p>作戦の結果の下に、<strong>周辺の船団ポイント</strong>を最大3つ表示します。</p>
-        </div>
-        <div class="plus-card">
-          <h3 class="plus-card__name">作戦の照らし合わせ</h3>
-          <p><strong>いまの釣況・海底地図・ご自身の記録</strong>を照らし合わせて、作戦を作成します。</p>
-          <p class="plus-card__fine">無料版では、最初の1回までご利用いただけます。</p>
-        </div>
-        <div class="plus-card">
-          <h3 class="plus-card__name">船宿ごとの釣果</h3>
+      </div>
+
+      <h3 class="plus-group-head">いつ行くか</h3>
+      <div class="pc pc--big pc--wide">
+        <p class="pc__name">作戦</p>
+        <h4 class="pc__title">作戦を、釣況と自分の記録に照らす。</h4>
+        <p>作戦（本命の時間・水深帯・仕掛け）は、無料で何度でもご覧いただけます。プラスでは、いまの釣況・海底地図・ご自身の記録と照らし合わせ、近くの船団ポイントを最大3つ添えます。無料の照らし合わせは、最初の1回までです。</p>
+      </div>
+      <div class="pc-grid pc-grid--3">
+        <div class="pc">
+          <p class="pc__name">船宿ごとの直近の一覧</p>
+          <h4 class="pc__title">船宿ごとに、直近の釣果を並べる。</h4>
           <p>船宿名と<strong>直近の釣果</strong>を一覧で表示します。</p>
         </div>
-        <div class="plus-card">
-          <h3 class="plus-card__name">釣行予定のお知らせ</h3>
-          <p><strong>予報が変わった際に</strong>お知らせします。</p>
+        <div class="pc">
+          <p class="pc__name">釣行予定のお知らせ</p>
+          <h4 class="pc__title">予報が変わったら、お知らせ。</h4>
+          <p>釣行予定の日の予報や釣況が大きく変わったときに、お知らせします。</p>
         </div>
-      </div>
-
-      <span class="tag plus-group">海の上で</span>
-      <div class="plus-cards">
-        <div class="plus-card">
-          <h3 class="plus-card__name">海の上の通知</h3>
+        <div class="pc">
+          <p class="pc__name">海の上の通知</p>
+          <h4 class="pc__title">海の上で、気づける。</h4>
           <p>好条件と重なる日や、作戦の水深から外れた際にお知らせします。</p>
         </div>
-        <div class="plus-card">
-          <h3 class="plus-card__name">ここへ行く</h3>
-          <p>マイポイントや船団ポイントを選択すると、地図上に<strong>直線と方位・距離</strong>を表示します。</p>
+      </div>
+
+      <h3 class="plus-group-head">帰ってから、何を変えるか</h3>
+      <div class="pc-grid pc-grid--3">
+        <div class="pc">
+          <p class="pc__name">AI の振り返り</p>
+          <h4 class="pc__title">その日の釣りを、振り返る。</h4>
+          <p>その日の船宿の釣果と並べて、AI が振り返りを作成します。無料は最初の3回までです。</p>
+        </div>
+        <div class="pc">
+          <p class="pc__name">作戦の答え合わせ</p>
+          <h4 class="pc__title">作戦は、当たっていたか。</h4>
+          <p>帰港後に、その日の作戦と実際の釣果を比べます。</p>
+        </div>
+        <div class="pc">
+          <p class="pc__name">まとめた振り返り・月報</p>
+          <h4 class="pc__title">釣行を、まとめて見る。</h4>
+          <p>釣行をまとめて振り返り、月ごとの月報も届きます。</p>
         </div>
       </div>
 
-      <span class="tag plus-group">帰ったら</span>
-      <div class="plus-cards">
-        <div class="plus-card">
-          <h3 class="plus-card__name">AI の振り返り</h3>
-          <p><strong>すべての釣行</strong>で、振り返りを作成します。</p>
-          <p class="plus-card__fine">無料版では、最初の3回までご利用いただけます。</p>
-        </div>
-        <div class="plus-card">
-          <h3 class="plus-card__name">帰港後の答え合わせ</h3>
-          <p>帰港後に、その日の作戦の答え合わせを行います。</p>
-        </div>
-        <div class="plus-card">
-          <h3 class="plus-card__name">まとめた振り返り・月報</h3>
-          <p>釣行をまとめて振り返ります。<strong>月報</strong>も届きます。</p>
-        </div>
+      <div class="plus-table-wrap" id="plus-table">
+        <h3 class="plus-group-head">無料とプラスの違い</h3>
+        <p class="plus-table__legend">△＝一部まで使えます</p>
+        <table class="plus-table">
+          <colgroup><col class="plus-table__c1"><col class="plus-table__c2"><col class="plus-table__c3"></colgroup>
+          <thead><tr><th scope="col">機能</th><th scope="col">無料</th><th scope="col">プラス</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">記録・地図・航跡・いまの海・旬と釣り方</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">分析・図鑑・シェア画像・取り込み・釣行の共有</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">作戦（本命の時間・水深帯・仕掛け）</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">船団マップ（おおよその位置）</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">船団マップの正確な位置と形・月ごとの多さ<span class="plus-table__sub">無料は7日間のお試し</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">一部まで使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">直近船団<span class="plus-table__sub">無料は7日間のお試し</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">一部まで使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">マイポイント</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">ここへ行く</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">作戦の照らし合わせ<span class="plus-table__sub">無料は最初の1回まで</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">一部まで使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">作戦の近くの船団ポイント</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">船宿ごとの直近の一覧</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">釣行予定のお知らせ</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">海の上の通知</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">AI の振り返り<span class="plus-table__sub">無料は最初の3回まで</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">一部まで使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">作戦の答え合わせ</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">まとめた振り返り・月報</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+          </tbody>
+        </table>
       </div>
 
-      <div class="trial-band plus-mypoint">
-        <span class="tag tag--plus">プラス</span>
-        <p class="trial-band__head">ご自身のポイントを、地図に保存できます。</p>
-        <p>釣果ログ プラスに加入すると、地図の海上を長押しして、ご自身のポイントを作成できます。名前・星・コメントを付けて500か所まで保存でき、機種変更やアプリの再インストール後も復元できます。アカウント登録は不要で、氏名やメールアドレスなどの個人情報は受け取りません。</p>
+      <div class="plus-price">
+        <p class="plus-price__main"><strong class="plus-price__yen">年額 5,400円</strong><span class="plus-price__per">（月あたり450円）</span><span class="plus-price__month">月額 600円</span></p>
+        <p class="plus-price__tax">税込・自動更新</p>
       </div>
-      <p class="price-fine plus-free">無料で使える機能：1枚撮るだけの記録、地図と航跡、「この場所は釣り場ではない」のお知らせ、いまの海、旬と釣り方、基本の作戦、分析、図鑑、シェア画像、データの取り込み、釣行の共有。</p>
-
-      <div class="price-boxes">
-        <div class="price-box price-box--main">
-          <span class="tag tag--plus">おすすめ</span>
-          <p><strong class="price-box__yen">年額 5,400円</strong>　月あたり 450円</p>
-        </div>
-        <div class="price-box">
-          <p><strong class="price-box__yen">月額 600円</strong></p>
-        </div>
-      </div>
-      <p class="plus-sec__after">税込・自動更新です。</p>
-      <p class="price-fine">解約しても、釣行記録や振り返りのデータは残ります。</p>
+      <p class="plus-sec__after">解約しても、記録や振り返りは消えません。</p>
       <p class="price-fine">釣果ログ プラスを解約しても、マイポイントは削除されません。ご自身で地図に作成したポイントはそのまま残ります。船団ポイントや直近船団から追加したポイントのみ、位置が半径500mの円での表示に変わります。名前とコメントは残り、再加入すると元の正確な位置に戻ります。</p>
-      <p class="plus-sec__after">まずは7日間、船団マップの詳しい表示を無料でお試しいただけます。期間終了後に自動で課金されることはありません。</p>
+      <div class="trial-band">
+        <p>船団マップの詳しい表示と直近船団は、初めて船団マップを開いた日から7日間、無料でお試しいただけます。期間終了後に自動で課金されることはありません。</p>
+      </div>
       <details class="terms-box" id="plus-terms">
         <summary>購入の前に</summary>
         <div class="plus-words">
