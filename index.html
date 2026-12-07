@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.2d" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.2e" />
 
   <!-- Android の端末で開いた場合だけ、最初の画面の Android 版のボタンを先に表示する。判定できない場合は今の並びのまま -->
   <script>if (/Android/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-android');</script>
@@ -230,28 +230,29 @@
         </div>
         <p class="section-link"><a href="#plus">釣果ログ プラスを見る →</a></p>
       </div>
-      <!-- 演出：等深線と航跡 → 直近船団の黄色い丸 → 直近船団のシートが下から出る → 船団ポイントの形 → 月ごとの船の多さのシートが下から出る（/assets/js/focus-demo.js）。
-           写真：dev-reports/2026-12-03-web-photos/ の web_5a_base・web_5c_sheet、dev-reports/site-3-2-shots/recent/ の recent_a〜c（直近船団の点は開発用の見本） -->
-      <figure class="focus-demo js-focus-demo" style="--step:1.2s; flex-wrap:wrap;">
+      <!-- 演出（12/7 オーナーの指示の順）：① 広い地図（寄っていく）→ ② 船団ポイントの形 → ③ 直近船団の黄色い丸がパッと出る → ④ 船団ポイントのシート（月ごとの船の多さ）が下から出る → ⑤ ここへ行く（線と方位・距離）（/assets/js/focus-demo.js）。
+           写真：① ~/Developer/Claude/dev-reports/2026-12-03-reel31-footage/app/A_first_frame.png（無料の表示。時計の横の黒い部分は塗った）、② assets/img/3.1/fleet-spots.webp（web_5b）、③ assets/img/3.2/recent-spots.webp、④ recent-spots の上半分に fleet-sheet.webp（web_5c）のシートを重ねたもの、⑤ 同じフォルダの R43_2_goto_still.png（直近船団の点は開発用の見本） -->
+      <figure class="focus-demo js-focus-demo" style="--step:1.4s; flex-wrap:wrap;">
         <div class="phone-frame">
-          <div class="focus-demo__screen">
-            <img class="seq-shot" style="--i:0" src="/assets/img/3.1/fleet-base.webp" alt="等深線と航跡の地図" width="644" height="1400" loading="lazy" decoding="async" />
-            <img class="seq-shot seq-shot--abs" style="--i:1" src="/assets/img/3.2/recent-dots.webp" alt="同じ地図に、直近船団の黄色い丸が表示された画面。3日以内は大きく、4〜7日前は小さく表示されます。" width="644" height="1400" loading="lazy" decoding="async" />
-            <img class="seq-shot seq-shot--abs seq-shot--rise" style="--i:2" src="/assets/img/3.2/recent-sheet.webp" alt="直近船団の画面。衛星画像の撮影日と写っていた船の数、「マイポイントに追加」と「ここへ行く」のボタン。" width="644" height="1400" loading="lazy" decoding="async" />
-            <img class="seq-shot seq-shot--abs" style="--i:3" src="/assets/img/3.2/recent-spots.webp" alt="同じ地図に、船団ポイントの範囲も表示された画面。" width="644" height="1400" loading="lazy" decoding="async" />
-            <img class="seq-shot seq-shot--abs seq-shot--rise" style="--i:4" src="/assets/img/3.1/fleet-sheet.webp" alt="船団ポイントの画面。月ごとの船の多さを示す12か月の棒グラフ。" width="644" height="1400" loading="lazy" decoding="async" />
-            <!-- 断りは写っているこまの間だけ出す。直近船団の印：2〜4 こま目。航跡（この 3 枚には焼き込みの断りが無い）：シートで隠れない 2・4 こま目。船団ポイントは本物のデータ -->
-            <span class="share-shot__note seq-note" style="--from:1; --to:4">直近船団の印は架空のデータです</span>
-            <span class="share-shot__note seq-note seq-note--track" style="--from:1; --to:2">航跡は架空のデータです</span>
-            <span class="share-shot__note seq-note seq-note--track" style="--from:3; --to:4">航跡は架空のデータです</span>
+          <div class="focus-demo__screen focus-demo__screen--clip">
+            <img class="seq-shot seq-shot--zoom" style="--i:0" src="/assets/img/3.2/map-wide.webp" alt="船団マップを広く表示した画面。沿岸に、船が集まった場所が点で表示されています。" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs seq-shot--fade" style="--i:1" src="/assets/img/3.1/fleet-spots.webp" alt="地図を拡大した画面。船団ポイントの範囲の形が表示されています。" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs" style="--i:2" src="/assets/img/3.2/recent-spots.webp" alt="同じ地図に、直近船団の黄色い丸が表示された画面。3日以内は大きく、4〜7日前は小さく表示されます。" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs seq-shot--rise" style="--i:3" src="/assets/img/3.2/fleet-sheet-recent.webp" alt="船団ポイントの画面。月ごとの船の多さを示す12か月の棒グラフ。" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs" style="--i:4" src="/assets/img/3.2/goto.webp" alt="ここへ行くの画面。今いる所から目的地までのオレンジの線と、距離と方位（4.1 km／325°）が表示されています。" width="644" height="1400" loading="lazy" decoding="async" />
+            <!-- 断りは写っているこまの間だけ出す。① は架空のデータなし。② は航跡の断りが焼き込み済み。直近船団の印：③〜⑤。航跡：③（左下）・④（シートの上）・⑤（左下）。船団ポイントは本物のデータ -->
+            <span class="share-shot__note seq-note seq-note--stay" style="--from:2">直近船団の印は架空のデータです</span>
+            <span class="share-shot__note seq-note seq-note--track" style="--from:2; --to:3">航跡は架空のデータです</span>
+            <span class="share-shot__note seq-note seq-note--track seq-note--high" style="--from:3; --to:4">航跡は架空のデータです</span>
+            <span class="share-shot__note seq-note seq-note--track seq-note--stay" style="--from:4">航跡は架空のデータです</span>
           </div>
         </div>
         <ol class="focus-list" aria-label="順に出るもの">
           <li style="--i:0">船が集まった場所</li>
-          <li style="--i:1">直近船団</li>
-          <li style="--i:2">マイポイントに追加・ここへ行く</li>
-          <li style="--i:3">正確な位置と形</li>
-          <li style="--i:4">月ごとの船の多さ</li>
+          <li style="--i:1">正確な位置と形</li>
+          <li style="--i:2">直近船団</li>
+          <li style="--i:3">月ごとの船の多さ</li>
+          <li style="--i:4">ここへ行く（方位と距離）</li>
         </ol>
         <figcaption class="price-fine" style="flex-basis:100%; text-align:center; margin:8px 0 0;">船団：Copernicus Sentinel-2 を加工</figcaption>
       </figure>
@@ -419,7 +420,8 @@
   </section>
 
   <!-- ============ 5.5: たまるほど、自分の海になる。 ============ -->
-  <section class="section section--sand" aria-label="たまるほど、自分の海になる。">
+  <!-- 背景：港の夕景の写真（assets/img/footer-bg.jpg。2.0 からフッターに敷いているもの）。12/7 オーナー「前はもっとあったと思う」で、この節にも敷く -->
+  <section class="section section--dark bg-dark section--photo-harbor" aria-label="たまるほど、自分の海になる。">
     <!-- たまるほど、自分の海になる。（2.0 の ZUKAN・SHARE・ANALYSIS・DEPTH・AUTO・VIEWS を畳んだ段。古い飛び先を残す） -->
     <div class="container" id="features">
       <h3 class="sub-heading" style="font-size:var(--text-heading);"><span class="tt-orange"><span class="nw">たまるほど、</span></span><span class="nw">自分の</span><span class="nw">海になる。</span></h3>
@@ -611,14 +613,15 @@
       <!-- ── 質問 1: ポイントマーケット ── -->
       <div class="poll-row" style="margin-bottom:24px;">
         <p class="poll-question">写真の位置情報と魚探の水深で裏付けられた「実際に釣れたポイント」を、釣り人同士で有料でやり取りできる仕組みを検討しています。売り手は匿名とし、1つのポイントを購入できる人数は限定する予定です。ご自身のお考えに最も近いものを選択してください。</p>
+        <p class="poll-hint">1〜4 のうち、当てはまるものを 1 つ押してください。押すと、そのまま回答が送られます。</p>
         <form method="post" action="https://api.margheritaworks.com/poll" class="poll-buttons-vertical">
           <input type="hidden" name="app"    value="choka-log" />
           <input type="hidden" name="q"      value="market-v1" />
           <input type="hidden" name="return" value="https://chokalog.margheritaworks.com/#thanks-point-market" />
-          <button type="submit" name="answer" value="buy-and-sell" class="poll-option">買ってみたい。自分のポイントも、金額次第で出してよい</button>
-          <button type="submit" name="answer" value="buy-only"     class="poll-option">買ってみたい。ただし、自分のポイントは出さない</button>
-          <button type="submit" name="answer" value="sell-only"    class="poll-option">買わないが、自分のポイントは金額次第で出してよい</button>
-          <button type="submit" name="answer" value="none"         class="poll-option">興味がない</button>
+          <button type="submit" name="answer" value="buy-and-sell" class="poll-option"><span class="poll-option__num" aria-hidden="true">1</span><span class="poll-option__text">買ってみたい。自分のポイントも、金額次第で出してよい</span></button>
+          <button type="submit" name="answer" value="buy-only"     class="poll-option"><span class="poll-option__num" aria-hidden="true">2</span><span class="poll-option__text">買ってみたい。ただし、自分のポイントは出さない</span></button>
+          <button type="submit" name="answer" value="sell-only"    class="poll-option"><span class="poll-option__num" aria-hidden="true">3</span><span class="poll-option__text">買わないが、自分のポイントは金額次第で出してよい</span></button>
+          <button type="submit" name="answer" value="none"         class="poll-option"><span class="poll-option__num" aria-hidden="true">4</span><span class="poll-option__text">興味がない</span></button>
         </form>
         <div id="thanks-point-market" style="margin-top:16px; font-size:var(--text-body-sm); color:var(--color-ink-muted);">
           ご回答ありがとうございました。
@@ -628,14 +631,15 @@
       <!-- ── 質問 2: 海底地形の確認方法 ── -->
       <div class="poll-row">
         <p class="poll-question">海底の地形は、現在どのように確認していますか？</p>
+        <p class="poll-hint">1〜4 のうち、当てはまるものを 1 つ押してください。押すと、そのまま回答が送られます。</p>
         <form method="post" action="https://api.margheritaworks.com/poll" class="poll-buttons-vertical">
           <input type="hidden" name="app"    value="choka-log" />
           <input type="hidden" name="q"      value="seabed-chart-v1" />
           <input type="hidden" name="return" value="https://chokalog.margheritaworks.com/#thanks-seabed-chart" />
-          <button type="submit" name="answer" value="app-sub"      class="poll-option">海図アプリを使用している（月額または年額料金を支払っている）</button>
-          <button type="submit" name="answer" value="sonar-card"   class="poll-option">魚探の海図を使用している（別売りの地図カードや更新データを購入した）</button>
-          <button type="submit" name="answer" value="sonar-builtin" class="poll-option">魚探の海図を使用している（本体に入っていたもののみ）</button>
-          <button type="submit" name="answer" value="sonar-only"   class="poll-option">魚探の水深だけを見ており、海図は使用していない</button>
+          <button type="submit" name="answer" value="app-sub"      class="poll-option"><span class="poll-option__num" aria-hidden="true">1</span><span class="poll-option__text">海図アプリを使用している（月額または年額料金を支払っている）</span></button>
+          <button type="submit" name="answer" value="sonar-card"   class="poll-option"><span class="poll-option__num" aria-hidden="true">2</span><span class="poll-option__text">魚探の海図を使用している（別売りの地図カードや更新データを購入した）</span></button>
+          <button type="submit" name="answer" value="sonar-builtin" class="poll-option"><span class="poll-option__num" aria-hidden="true">3</span><span class="poll-option__text">魚探の海図を使用している（本体に入っていたもののみ）</span></button>
+          <button type="submit" name="answer" value="sonar-only"   class="poll-option"><span class="poll-option__num" aria-hidden="true">4</span><span class="poll-option__text">魚探の水深だけを見ており、海図は使用していない</span></button>
         </form>
         <div id="thanks-seabed-chart" style="margin-top:16px; font-size:var(--text-body-sm); color:var(--color-ink-muted);">
           ご回答ありがとうございました。
@@ -713,7 +717,8 @@
 
 
   <!-- ============ L: 最終CTA ============ -->
-  <section class="section section--dark bg-dark" aria-labelledby="cta-heading">
+  <!-- 背景：沖を走る船の引き波の実写（assets/img/sea-wake.jpg。~/Developer/Claude/dev-reports/2026-12-03-reel31-footage/live/R31_live2_wake_IMG0481_1.5s.mp4 の 1 こま。船外機の字とステッカーが写る下の方は切った。人は写らない） -->
+  <section class="section section--dark bg-dark section--photo-cta" aria-labelledby="cta-heading">
     <div style="max-width:var(--col-max); margin:0 auto; text-align:center; display:flex; flex-direction:column; align-items:center; gap:32px;">
       <h2 id="cta-heading" style="margin:0; font-size:var(--text-heading); font-weight:700; line-height:1.35; color:var(--color-paper);">
         <span class="tt-orange"><span class="nw">自分の</span><span class="nw">海の</span><span class="nw">データを、</span></span><span class="nw">自分で</span><span class="nw">育てる。</span>
@@ -947,6 +952,15 @@
     }, { passive: true });
   });
 }());
+// アンケート：押した選択肢に色を付けたまま送る（送り先・集計は変えない）。戻るで戻ったときは外す
+(function () {
+  document.querySelectorAll('.poll-buttons-vertical').forEach(function (f) {
+    f.addEventListener('submit', function (e) { if (e.submitter) e.submitter.classList.add('is-chosen'); });
+  });
+  window.addEventListener('pageshow', function () {
+    document.querySelectorAll('.poll-option.is-chosen').forEach(function (b) { b.classList.remove('is-chosen'); });
+  });
+})();
 </script>
 
 <script defer src="/assets/js/map-anim.js"></script>
