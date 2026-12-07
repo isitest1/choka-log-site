@@ -2559,6 +2559,7 @@ details.more[open] > summary { margin-bottom: 8px; }
   font-weight: 700;
   line-height: 1.7;
 }
+.voice-card__quote p.voice-card__quote-sub { font-size: 15px; font-weight: 700; color: var(--color-ink-muted); }
 .voice-card__by {
   margin-top: 8px;
   font-size: 14px;
