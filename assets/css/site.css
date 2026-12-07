@@ -2658,3 +2658,42 @@ details.more[open] > summary { margin-bottom: 8px; }
   .plus-price__per { margin-left: 0; }
 }
 .pc__shot--placeholder .pc__note { white-space: normal; }
+
+/* ===== スマホの枠（12/7 18:52 オーナーの指摘で作り直し）=====
+   画面の角を iPhone の画面と同じ割合（幅の 15.4%・高さの 7.08%）で丸く切り、
+   枠は画面の外側の黒い縁（box-shadow の広がり）で描く。縁は画面の角に沿うので、枠の角と画面の角が必ず合う。
+   画面の上の島は、画面の高さの割合で置く（上から 1.26%、高さ 4.23%、幅 31%。iPhone 17 の 402×874pt の画面から）。 */
+.phone-frame, .phone-mockup {
+  --pf-p: 7px;
+  --pf-bezel: #111;
+  --pf-r: 15.4% / 7.08%;
+  padding: var(--pf-p) !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.phone-mockup { --pf-p: 8px; --pf-bezel: var(--color-ocean-deep); }
+.phone-frame > img,
+.phone-frame > .focus-demo__screen,
+.phone-mockup > .phone-mockup__screen,
+.phone-mockup > img,
+.phone-mockup > video {
+  border-radius: var(--pf-r) !important;
+  box-shadow: 0 0 0 var(--pf-p) var(--pf-bezel), 0 12px 32px rgba(11, 26, 33, .28) !important;
+}
+.phone-frame .focus-demo__screen { overflow: hidden; }
+.phone-frame .focus-demo__screen img { border-radius: 0 !important; box-shadow: none !important; }
+.phone-frame::before {
+  top: calc(var(--pf-p) + 1.26%) !important;
+  height: 4.23% !important;
+  width: 31% !important;
+  background: var(--pf-bezel) !important;
+}
+@media (max-width: 767px) {
+  .phone-frame { --pf-p: 5px; }
+  .phone-mockup { --pf-p: 5px; }
+  .phone-row--3 .phone-frame { --pf-p: 4px; }
+  .hero__shot .phone-mockup { padding-bottom: 0 !important; }
+}
+.pc__shot--sm.phone-frame { --pf-p: 5px; }

@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.2k" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.2l" />
 
   <!-- Android の端末で開いた場合だけ、最初の画面の Android 版のボタンを先に表示する。判定できない場合は今の並びのまま -->
   <script>if (/Android/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-android');</script>
@@ -97,8 +97,8 @@
       <a href="/#import"  class="nav-link">取り込み</a>
       <a href="/faq/"     class="nav-link">よくある質問</a>
       <a href="/#contact" class="nav-link">お問い合わせ</a>
-      <a href="/android/?src=header" class="nav-link">Android版</a>
       <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary" aria-label="App Store でダウンロード">App Store で見る →</a>
+      <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary" aria-label="Google Play でダウンロード">Google Play で見る →</a>
     </nav>
 
     <!-- モバイルナビ（JS ゼロ） -->
@@ -113,8 +113,8 @@
         <a href="/#import"   class="nav-link">取り込み</a>
         <a href="/faq/"      class="nav-link">よくある質問</a>
         <a href="/#contact"  class="nav-link">お問い合わせ</a>
-        <a href="/android/?src=header" class="nav-link">Android版</a>
         <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store で見る →</a>
+        <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play で見る →</a>
       </nav>
     </details>
   </div>
@@ -135,7 +135,6 @@
       <div class="phone-mockup hero__shot-center"><img src="/assets/img/3.0/hero-chokyo.webp" alt="" class="phone-mockup__screen" width="750" height="1631" decoding="async" /></div>
       <div class="phone-mockup hero__shot-side hero__shot-right"><img src="/assets/img/3.0/hero-review.webp" alt="" class="phone-mockup__screen" width="750" height="1631" decoding="async" /></div>
     </div>
-    <p class="price-fine hero__credit hero__credit--sp">船団：Copernicus Sentinel-2 を加工</p>
 
     <!-- App Store バッジ + Google Play バッジ（スマートフォンの幅では縦に並ぶ。Android の端末では Android版を先に表示） -->
     <div class="hero-cta">
@@ -177,7 +176,6 @@
         <img src="/assets/img/3.0/hero-review.webp" alt="" class="phone-mockup__screen" width="750" height="1631" decoding="async" />
       </div>
     </div>
-    <p class="price-fine hero__credit hero__credit--pc">船団：Copernicus Sentinel-2 を加工</p>
   </section>
 
   <!-- ============ B.5: 版の帯 ============ -->
@@ -252,7 +250,6 @@
           <li style="--i:3">月ごとの船の多さ</li>
           <li style="--i:4">ここへ行く（方位と距離）</li>
         </ol>
-        <figcaption class="price-fine" style="flex-basis:100%; text-align:center; margin:8px 0 0;">船団：Copernicus Sentinel-2 を加工</figcaption>
       </figure>
     </div>
   </section>
@@ -486,7 +483,6 @@
           <div class="pc__shot phone-frame"><img src="/assets/img/3.2/recent-spots.webp" alt="同じ海域の地図に、直近船団の黄色い丸が大小で表示されています。" width="644" height="1400" loading="lazy" decoding="async" /></div>
         </div>
       </div>
-      <p class="price-fine">船団：Copernicus Sentinel-2 を加工</p>
       <div class="trial-band">
         <p>船団マップの詳しい表示と直近船団は、お試しを始めた日から7日間、無料でお試しいただけます。期間終了後に自動で課金されることはありません。</p>
       </div>
@@ -575,18 +571,20 @@
             <tr><th scope="row">まとめた振り返り・月報</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
           </tbody>
         </table>
-        <p class="price-fine plus-table__android">直近船団・マイポイント・ここへ行くは、いまは iPhone 版のみです（Android 版は準備中）。</p>
       </div>
 
-      <div class="plus-price">
-        <p class="plus-price__main"><strong class="plus-price__yen">年額 5,400円</strong><span class="plus-price__per">（月あたり450円）</span><span class="plus-price__month">月額 600円</span></p>
-        <p class="plus-price__tax">税込・自動更新</p>
+      <!-- 12/7 18:52 オーナーの指摘：年額を強調しない。年額と月額を同じ重さで並べる -->
+      <div class="price-boxes">
+        <div class="price-box">
+          <p><strong class="price-box__yen">年額 5,400円</strong>（月あたり 450円）</p>
+        </div>
+        <div class="price-box">
+          <p><strong class="price-box__yen">月額 600円</strong></p>
+        </div>
       </div>
+      <p class="plus-price__tax">税込・自動更新</p>
       <p class="plus-sec__after">解約しても、記録や振り返りは消えません。</p>
       <p class="price-fine">釣果ログ プラスを解約しても、マイポイントは削除されません。ご自身で地図に作成したポイントはそのまま残ります。船団ポイントや直近船団から追加したポイントのみ、位置が半径500mの円での表示に変わります。名前とコメントは残り、再加入すると元の正確な位置に戻ります。</p>
-      <div class="trial-band">
-        <p>船団マップの詳しい表示と直近船団は、お試しを始めた日から7日間、無料でお試しいただけます。期間終了後に自動で課金されることはありません。</p>
-      </div>
       <details class="terms-box" id="plus-terms">
         <summary>購入の前に</summary>
         <div class="plus-words">
