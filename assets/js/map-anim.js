@@ -464,7 +464,7 @@
       value = Math.max(0, Math.min(100, v));
       cmp.style.setProperty('--pos', value + '%');
       handle.setAttribute('aria-valuenow', String(Math.round(value)));
-      handle.setAttribute('aria-valuetext', '左が 1.x、右が 2.0。境目は左から ' + Math.round(value) + '%');
+      handle.setAttribute('aria-valuetext', '左が従来の地図、右が現在の地図です。境目は左から ' + Math.round(value) + '%');
     }
     function fromEvent(e) {
       var r = cmp.getBoundingClientRect();
