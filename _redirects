@@ -1,0 +1,5 @@
+# Android 版のページ（/android/）をなくしたので、トップへ転送する（12/7 18:54 オーナーの指示）。クエリ（?src=…）はそのまま付く。
+# /android/unsubscribed/ は残す（転送しない）。
+/android             /  301
+/android/            /  301
+/android/index.html  /  301

@@ -12,13 +12,13 @@
   <meta property="og:url"         content="https://chokalog.margheritaworks.com/kaichozu/" />
   <meta property="og:title"       content="海釣図V の記録を、釣果ログに移す方法｜釣果ログ" />
   <meta property="og:description" content="海釣図V でバックアップ（zip）を作る所から、釣果ログに航跡と釣果を取り込む所まで。iPhone 版と Android 版の手順と、よくある質問。" />
-  <meta property="og:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png" />
+  <meta property="og:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale"      content="ja_JP" />
   <meta property="og:site_name"   content="釣果ログ" />
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png" />
+  <meta name="twitter:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
 
   <!-- フォント -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,14 +26,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.1j" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.2n" />
 
   <!-- 海釣図V から移すページ専用の小さな追加スタイル（トークンはCSS変数のみ使用） -->
   <style>
     .guide-lead { font-size: var(--text-subheading); line-height: 1.85; color: var(--color-ink-muted); margin: 0 0 24px; }
     .kc-device { font-size: var(--text-subheading); font-weight: 700; margin: 32px 0 12px; }
     .kc-device:first-of-type { margin-top: 8px; }
-    .kc-path { margin: 0 0 16px; padding: 16px 20px; background: var(--color-sand); border-radius: 14px; line-height: 1.9; }
+    .kc-path { margin: 0 0 16px; padding: 16px 20px; background: var(--color-sand); border-radius: var(--radius); line-height: 1.9; }
     .kc-sub { display: flex; align-items: center; gap: 10px; font-size: var(--text-subheading); font-weight: 700; margin: 40px 0 0; }
     .kc-sub__n { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--color-ink); color: #fff; font: 700 15px / 30px var(--font-num); text-align: center; }
     .privacy-body .import-steps { margin-top: 20px; }
@@ -80,10 +80,10 @@
       <a href="/#howto"    class="nav-link">使い方</a>
       <a href="/#features" class="nav-link">機能</a>
       <a href="/analysis/" class="nav-link">分析の見方</a>
-      <a href="/#faq"      class="nav-link">よくある質問</a>
+      <a href="/faq/"      class="nav-link">よくある質問</a>
       <a href="/#contact"  class="nav-link">お問い合わせ</a>
-      <a href="/android/?src=header" class="nav-link">Android版</a>
       <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary" aria-label="App Store でダウンロード">App Store で見る →</a>
+      <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary" aria-label="Google Play でダウンロード">Google Play で見る →</a>
     </nav>
 
     <details class="nav-toggle" aria-label="ナビゲーションを開く">
@@ -93,10 +93,10 @@
         <a href="/#howto"    class="nav-link">使い方</a>
         <a href="/#features" class="nav-link">機能</a>
         <a href="/analysis/" class="nav-link">分析の見方</a>
-        <a href="/#faq"      class="nav-link">よくある質問</a>
+        <a href="/faq/"      class="nav-link">よくある質問</a>
         <a href="/#contact"  class="nav-link">お問い合わせ</a>
-        <a href="/android/?src=header" class="nav-link">Android版</a>
         <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store で見る →</a>
+        <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play で見る →</a>
       </nav>
     </details>
   </div>
@@ -168,7 +168,7 @@
           <h3 class="kc-sub"><span class="kc-sub__n" aria-hidden="true">1</span>バックアップを選ぶ</h3>
           <ol class="import-steps">
         <li class="no-shot"><div><h4>海釣図V のバックアップの機能で zip を作る</h4></div></li>
-        <li><div><h4>釣果ログの 設定 →「釣行の記録」→「海釣図のバックアップから取り込む」で、その zip を選ぶ</h4><p>ファイルのアプリから zip を選ぶと、中に入っている航跡とマイポイントの数が出ます。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-1.webp" alt="設定の「釣行の記録」。GPX から釣行を取り込む、海釣図のバックアップから取り込む" width="750" height="1631" loading="lazy" decoding="async" /><img src="/assets/img/3.0/import-2.webp" alt="海釣図のバックアップの中身。航跡171回（2022年5月〜2026年10月）、マイポイント803か所" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
+        <li><div><h4>釣果ログの 設定 →「釣行の記録」→「海釣図のバックアップから取り込む」で、その zip を選ぶ</h4><p>ファイルのアプリから zip を選ぶと、中に入っている航跡とマイポイントの数が出ます。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-1.webp" alt="設定の「釣行の記録」。GPX から釣行を取り込む、海釣図のバックアップから取り込む" width="750" height="1631" loading="lazy" decoding="async" /><img src="/assets/img/3.0/import-2.webp" alt="海釣図V のバックアップ内容。航跡171回（2022年5月〜2026年10月）、マイポイント803か所。" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
           </ol>
           <h3 class="kc-sub"><span class="kc-sub__n" aria-hidden="true">2</span>釣果にする点を選ぶ</h3>
           <ol class="import-steps">
@@ -179,7 +179,7 @@
           <h3 class="kc-sub"><span class="kc-sub__n" aria-hidden="true">3</span>取り込む</h3>
           <ol class="import-steps">
         <li><div><h4>写真を「iPhone から自動で探す」か「何もしない」を選ぶ</h4><p>自動のときは、釣果の時刻の前後10分以内に撮った写真を、いちばん近い釣果に1枚付けます。写真の位置は使いません。写真ライブラリの許可を求めるのは、写真を探すときだけです。写真はスマートフォンの外へ送りません。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-5.webp" alt="写真の選び方。iPhone から自動で探す、何もしない" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
-        <li><div><h4>件数を確かめて取り込む</h4><p>途中で「やめる」を押すと、その回の分は何も残りません。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-6-confirm.webp" alt="確かめて取り込む画面。航跡171回、釣果27件、写真（数えています）を取り込みます" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
+        <li><div><h4>件数を確かめて取り込む</h4><p>途中で「やめる」を押すと、その回の分は何も残りません。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-6-confirm.webp" alt="取り込み内容の確認画面。航跡171回、釣果27件、写真を取り込みます。" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
           </ol>
         </section>
 
@@ -226,7 +226,7 @@
               <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
               <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
             </summary>
-            <div class="faq-answer">使えます。<a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb">Google Play</a> で公開しています。2026年11月7日に、iPhone版と同じ日に 3.0 になりました。3.0.5 で、iPhone版の 3.0.5 と同じ機能になりました。いまの海（釣況）、魚ごとの旬と釣り方、AI の振り返りと作戦、釣果ログ プラス、海面水温の自動入力、海釣図V の記録の取り込み、写真からの釣果の自動入力も入っています（出港を自動で見つけて記録を始める設定は、Android版にはまだありません）。Android 10 以上の端末でお使いいただけます。詳しくは <a href="/android/?src=kaichozu">Android版のページ</a> をご覧ください。船団マップも、iPhone 版と同じく Android 版で使えます。</div>
+            <div class="faq-answer">使えます。<a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb">Google Play</a> で公開しており、Android 10 以上の端末でお使いいただけます。いまの海（釣況）、魚ごとの旬と釣り方、AI の振り返りと作戦、釣果ログ プラス、海面水温の自動入力、海釣図V の記録の取り込み、写真からの釣果の自動入力、船団マップ・直近船団・マイポイント・ここへ行くは、iPhone版と同じく使えます。出港の自動検知は、Android版にはありません。</div>
           </details>
         </div>
           </div>
@@ -276,7 +276,7 @@
         <a href="/privacy/">PRIVACY</a>
         <a href="/terms/">利用規約</a>
         <a href="/tokushoho/">特定商取引法に基づく表示</a>
-        <a href="/#data-sources">DATA SOURCE</a>
+        <a href="/data-sources/">DATA SOURCE</a>
         <a href="/#contact">CONTACT</a>
         <a href="https://map.margheritaworks.com/" target="_blank" rel="noopener">全国の海底の地図</a>
       </nav>
