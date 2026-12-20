@@ -2688,3 +2688,7 @@ details.more[open] > summary { margin-bottom: 8px; }
   .focus-list__text { display: none; }
   .fleet-feat__head { font-size: 16px; }
 }
+
+/* 3.3（12/20）：地図の節の写真 2 枚、プラスの「今の海」のカード */
+.map-shots { margin-top: 18px; }
+.pc--now { margin-top: 14px; }
