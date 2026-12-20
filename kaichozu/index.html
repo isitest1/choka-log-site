@@ -143,7 +143,10 @@
 
         <section id="intro" aria-labelledby="intro-h">
           <h2 id="intro-h"><span class="nw">はじめに</span></h2>
-          <p class="guide-lead">海釣図V のバックアップ（zip）から、航跡と釣果を釣果ログに取り込めます。海釣図V でバックアップを作り、それを釣果ログで選んで取り込む、の 2 つの段階です。取り込みは無料で、スマートフォンの中だけで行い、外には何も送りません。</p>
+          <!-- 12/20 3.3 の作り直しで書いた文（Gemini の添削に回す。本番に出す前に確かめる）。
+               保留：前の文の「スマートフォンの中だけで行い、外には何も送りません」は外した。プラスの方が取り込んだマイポイントは、ほかのマイポイントと同じく運営者のサーバーに保存されるため（iOS release/3.3 の MyPointSync.swift）。送ることの書き方は iOS の答えが来てから決める -->
+          <p class="guide-lead">海釣図V のバックアップ（zip）から、航跡とマークを釣果ログに取り込めます。マークは、アイコンと色分けを引き継いでマイポイントになります。釣果にすることもできます。取り込んだ釣行の写真も、まとめて探して釣果に追加できます。</p>
+          <p>海釣図V でバックアップを作り、それを釣果ログで選んで取り込む、の 2 つの段階です。取り込みは無料です。</p>
         </section>
 
         <section id="backup" aria-labelledby="backup-h">
@@ -164,22 +167,32 @@
 
         <section id="import" aria-labelledby="import-h">
           <h2 id="import-h"><span class="nw">2. 釣果ログで</span><span class="nw">取り込む</span></h2>
-          <p>作った zip を、釣果ログで選んで取り込みます。</p>
-          <h3 class="kc-sub"><span class="kc-sub__n" aria-hidden="true">1</span>バックアップを選ぶ</h3>
-          <ol class="import-steps">
-        <li class="no-shot"><div><h4>海釣図V のバックアップの機能で zip を作る</h4></div></li>
-        <li><div><h4>釣果ログの 設定 →「釣行の記録」→「海釣図のバックアップから取り込む」で、その zip を選ぶ</h4><p>ファイルのアプリから zip を選ぶと、中に入っている航跡とマイポイントの数が出ます。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-1.webp" alt="設定の「釣行の記録」。GPX から釣行を取り込む、海釣図のバックアップから取り込む" width="750" height="1631" loading="lazy" decoding="async" /><img src="/assets/img/3.0/import-2.webp" alt="海釣図V のバックアップ内容。航跡171回（2022年5月〜2026年10月）、マイポイント803か所。" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
+          <!-- 12/20 3.3 の取り込みの流れに合わせて作り直した（画面の言葉は iOS release/3.3 の KaichozuImportView.swift・KaichozuPhotoRun.swift のとおり）。文は Gemini の添削に回す -->
+          <p>作った zip を、釣果ログで選んで取り込みます。1 画面ずつ、順に説明します。</p>
+          <!-- 仮の画像（12/20）：iOS の写真 ⑥（~/Developer/Claude/dev-reports/2026-12-20-site-3.3-shots-ios/）が届いたら差し替える -->
+          <h3 class="kc-sub"><span class="kc-sub__n" aria-hidden="true">1</span>取り込みの入口</h3>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>設定の「釣行の記録」で「海釣図のバックアップから取り込む」をタップする</h4><p>釣果ログの設定を開き、「釣行の記録」の欄にある「海釣図のバックアップから取り込む」をタップします。前に取り込んだことがある場合は、その下に「海釣図から取り込んだ分」も表示されます。</p></div><div class="import-steps__shots"><img src="/assets/img/3.3/k-1.webp" alt="設定の「釣行の記録」。「海釣図のバックアップから取り込む」のボタン。" width="644" height="1400" loading="lazy" decoding="async" /></div></li>
           </ol>
-          <h3 class="kc-sub"><span class="kc-sub__n" aria-hidden="true">2</span>釣果にする点を選ぶ</h3>
-          <ol class="import-steps">
-        <li><div><h4>取り込む航跡を選ぶ</h4><p>期間で絞れます。すでにアプリにある航跡と時間が重なる回は、「取り込み済み」として最初から外れます。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-3.webp" alt="取り込む航跡の一覧。日時・時間・距離が並び、取り込む航跡171回" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
-        <li><div><h4>釣果にするマイポイントを選ぶ</h4><p>最初は何も選ばれていません。アイコン、色、付けた日、「釣行中に付けた点だけ」、名前のまとまりで絞って選びます。点を選ばず、航跡だけを取り込むこともできます。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-4.webp" alt="釣果にする点を選ぶ画面。アイコンの「魚 27」を選んだところ。色・付けた日・釣行中に付けた点だけの絞り込み" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
-        <li class="no-shot"><div><h4>魚の名前を確かめる</h4><p>点の名前が魚の一覧に合えば、自動で入ります（ひらがなや、カッコ書き、絵文字の付いた名前も見ます）。合わない名前は、まとまりごとに一度に決められます。</p></div></li>
+          <h3 class="kc-sub"><span class="kc-sub__n" aria-hidden="true">2</span>ファイルを選ぶ</h3>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>海釣図V で作った zip を選ぶ</h4><p>ファイルの画面が開くので、海釣図V で作ったバックアップの zip を選びます。選べるのは zip のファイルだけです。</p><p>読み込みが終わると、中に入っている航跡の回数とマイポイントの数が表示されます。「ファイルを読めませんでした。」と表示されたときは、ファイルの App で zip のダウンロードが終わっているか確かめてください。</p></div><div class="import-steps__shots"><img src="/assets/img/3.3/k-2.webp" alt="バックアップの中身の画面。航跡の回数とマイポイントの数が表示されています。" width="644" height="1400" loading="lazy" decoding="async" /></div></li>
           </ol>
-          <h3 class="kc-sub"><span class="kc-sub__n" aria-hidden="true">3</span>取り込む</h3>
-          <ol class="import-steps">
-        <li><div><h4>写真を「iPhone から自動で探す」か「何もしない」を選ぶ</h4><p>自動のときは、釣果の時刻の前後10分以内に撮った写真を、いちばん近い釣果に1枚付けます。写真の位置は使いません。写真ライブラリの許可を求めるのは、写真を探すときだけです。写真はスマートフォンの外へ送りません。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-5.webp" alt="写真の選び方。iPhone から自動で探す、何もしない" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
-        <li><div><h4>件数を確かめて取り込む</h4><p>途中で「やめる」を押すと、その回の分は何も残りません。</p></div><div class="import-steps__shots"><img src="/assets/img/3.0/import-6-confirm.webp" alt="取り込み内容の確認画面。航跡171回、釣果27件、写真を取り込みます。" width="750" height="1631" loading="lazy" decoding="async" /></div></li>
+          <h3 class="kc-sub"><span class="kc-sub__n" aria-hidden="true">3</span>航跡とマークの一覧</h3>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>取り込む航跡と、マークの取り込み方を選ぶ</h4><p>まず、取り込む航跡を選びます。期間で絞ることもできます。アプリにある航跡と時間が重なる回は「取り込み済み」として、最初から外れています。</p><p>次の「点の取り込み方を選ぶ」では、海釣図のマークごとに「釣果にする」「マイポイントにする」「取り込まない」から選びます。マークの種類（色とアイコン）ごとにまとめて選び、その後でマークごとに変えることもできます。最初は、魚のアイコンのマークが「釣果にする」、それ以外のマークが「マイポイントにする」になっています。</p><p>釣果にするマークがあるときは、次に魚の名前を確かめます。点の名前が魚の一覧に合えば、自動で入ります。</p></div><div class="import-steps__shots"><img src="/assets/img/3.3/k-3.webp" alt="点の取り込み方を選ぶ画面。マークの種類ごとに、色付きのアイコンと数が並んでいます。" width="644" height="1400" loading="lazy" decoding="async" /></div></li>
+          </ol>
+          <h3 class="kc-sub"><span class="kc-sub__n" aria-hidden="true">4</span>マイポイントになる</h3>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>件数を確かめて取り込む</h4><p>写真の付け方（「iPhone から自動で探す」か「何もしない」）を選び、件数を確かめて「取り込む」をタップします。</p><p>「マイポイントにする」を選んだマークは、アイコンと色分けを引き継いでマイポイントになります。名前とメモも引き継ぎます。マイポイントは1,000か所まで保存でき、超える分は取り込みません。</p><p>釣果ログ プラスに入っていない方も取り込めます。取り込んだマイポイントは地図に表示でき、編集と「ここへ行く」は釣果ログ プラスで使えます。途中で「やめる」をタップすると、その回の分は何も残りません。</p></div><div class="import-steps__shots"><img src="/assets/img/3.3/k-4.webp" alt="取り込んだマイポイントが、海釣図V のアイコンと色のまま地図に表示されている画面。" width="644" height="1400" loading="lazy" decoding="async" /></div></li>
+          </ol>
+          <h3 class="kc-sub"><span class="kc-sub__n" aria-hidden="true">5</span>写真をまとめて探す</h3>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>取り込んだ釣行の写真を、まとめて探す</h4><p>取り込みが終わると、「取り込んだ釣行の写真を探しますか？」と表示されます。「写真を探す」をタップすると、取り込んだ釣行の時間帯に撮った魚の写真を探し、釣果の写真・魚種・位置を入れます。</p><p>「あとで」を選んだ場合も、設定の「釣行の記録」＞「海釣図から取り込んだ分」から探せます。</p></div><div class="import-steps__shots"><img src="/assets/img/3.3/k-5.webp" alt="「取り込んだ釣行の写真を探しますか？」のカード。「写真を探す」と「あとで」のボタン。" width="644" height="1400" loading="lazy" decoding="async" /></div></li>
+          </ol>
+          <h3 class="kc-sub"><span class="kc-sub__n" aria-hidden="true">6</span>釣果に追加</h3>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>見つかった写真を確かめて、釣果に追加する</h4><p>「見つかった写真の確認」の画面に、見つかった写真が釣行ごとに並びます。内容を確かめて「登録」をタップすると、釣果に追加されます。まとめて登録するときは「すべて登録」をタップします。登録しない釣行は「この釣行は登録しない」を選びます。</p><p>「取り込み済みの釣果に追加」と表示された写真は、取り込んだ釣果に付きます。元の写真は、写真アプリに残ります。</p></div><div class="import-steps__shots"><img src="/assets/img/3.3/k-6.webp" alt="見つかった写真の確認の画面。釣行ごとに写真が並び、「登録」のボタンがあります。" width="644" height="1400" loading="lazy" decoding="async" /></div></li>
           </ol>
         </section>
 

@@ -2692,3 +2692,7 @@ details.more[open] > summary { margin-bottom: 8px; }
 /* 3.3（12/20）：地図の節の写真 2 枚、プラスの「今の海」のカード */
 .map-shots { margin-top: 18px; }
 .pc--now { margin-top: 14px; }
+.import-steps p + p { margin-top: 8px; }
+.import-steps--plain h4::before { content: none; }
+.import-steps--plain { margin-top: 12px; }
+@media (min-width: 768px) { .import-steps--plain p { margin-left: 0; } }
