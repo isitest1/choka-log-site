@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 言語の振り分け（4.0）：人が切り替えで選んだ言語があればそれに、無ければブラウザーの言語（ja なら日本語、それ以外は英語）に合わせて、相手のページへ移る。検索のロボットは振り分けない。日英の組のページだけに置く -->
+  <script>(function(){try{var K='chokalog.lang',P=location.pathname,cur=/^\/en(\/|$)/.test(P)?'en':'ja';function alt(l){return l==='en'?'/en'+P:(P.replace(/^\/en(?=\/|$)/,'')||'/');}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;var l=a.getAttribute('data-lang');try{localStorage.setItem(K,l);}catch(_){}if(location.hash&&a.getAttribute('href').indexOf('#')<0)a.href=alt(l)+location.hash;},true);if(/bot|crawl|spider|slurp|mediapartners|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent||''))return;var w=null;try{w=localStorage.getItem(K);}catch(_){}if(w!=='ja'&&w!=='en'){var L=(navigator.languages&&navigator.languages[0])||navigator.language||'';w=/^ja\b/i.test(L)?'ja':'en';}if(w!==cur)location.replace(alt(w)+location.search+location.hash);}catch(_){}})();</script>
+  <!-- 4.0 の英語のページ（米国の利用者向け）。英文はすべて下書き（Gemini の添削前）。添削前の文で本番に出さない -->
+  <title>Data sources | Fleet Chart</title>
+  <meta name="description" content="Data sources and attributions used in Fleet Chart: NOAA, NWS, USGS, BOEM, BSEE, GEBCO, NASA/JPL MUR SST, Copernicus Sentinel and more." />
+  <link rel="canonical" href="https://chokalog.margheritaworks.com/en/data-sources/" />
+  <link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/data-sources/" />
+  <link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/data-sources/" />
+  <link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/data-sources/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://chokalog.margheritaworks.com/en/data-sources/" />
+  <meta property="og:title" content="Data sources | Fleet Chart" />
+  <meta property="og:description" content="Data sources and attributions used in Fleet Chart: NOAA, NWS, USGS, BOEM, BSEE, GEBCO, NASA/JPL MUR SST, Copernicus Sentinel and more." />
+  <meta property="og:image" content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:site_name" content="Fleet Chart" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=4.0a" />
+</head>
+<body>
+
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+    <a href="/en/" class="brand" aria-label="Fleet Chart home">
+      <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+      <span class="brand__name">Fleet Chart</span>
+    </a>
+    <a href="/data-sources/" class="lang-switch lang-switch--bar" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+    <nav class="site-header__nav" aria-label="Main navigation">
+      <a href="/en/#fleet" class="nav-link">Fleet Map</a>
+      <a href="/en/#outlook" class="nav-link">Outlook</a>
+      <a href="/en/#map" class="nav-link">Map</a>
+      <a href="/en/#review" class="nav-link">Review</a>
+      <a href="/en/#plus" class="nav-link">Plus</a>
+      <a href="/en/#share" class="nav-link">Share</a>
+      <a href="/en/faq/" class="nav-link">FAQ</a>
+      <a href="/en/#contact" class="nav-link">Contact</a>
+      <a href="/data-sources/" class="lang-switch" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+      <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
+      <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
+    </nav>
+    <details class="nav-toggle" aria-label="Open navigation">
+      <summary>☰ Menu</summary>
+      <nav class="nav-toggle__menu" aria-label="Mobile navigation">
+        <a href="/en/#fleet" class="nav-link">Fleet Map</a>
+        <a href="/en/#outlook" class="nav-link">Outlook</a>
+        <a href="/en/#map" class="nav-link">Map</a>
+        <a href="/en/#review" class="nav-link">Review</a>
+        <a href="/en/#plus" class="nav-link">Plus</a>
+        <a href="/en/#share" class="nav-link">Share</a>
+        <a href="/en/faq/" class="nav-link">FAQ</a>
+        <a href="/en/#contact" class="nav-link">Contact</a>
+        <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
+        <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="privacy-page-header" style="padding-top: 48px;">
+      <span class="label label--blue" style="display:block; margin-bottom:16px;">DATA SOURCES</span>
+      <h1 style="margin:0 0 12px; font-size:var(--text-display); font-weight:700; line-height:1.28;">Data sources</h1>
+    </div>
+  </div>
+  <section id="data-sources" class="section" aria-labelledby="data-sources-heading">
+    <div class="container">
+      <h2 id="data-sources-heading" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Data sources</h2>
+      <div class="notice-block">
+        <h3 style="margin:20px 0 6px; font-size:var(--text-body); font-weight:700;">Bathymetry (contours and estimated depth)</h3>
+        <p class="notice-text">NOAA Office of Coast Survey, National Bathymetric Source (BlueTopo), including survey data licensed under CC BY 4.0.</p>
+        <p class="notice-text">NOAA NCEI, Continuously Updated Digital Elevation Model (CUDEM) (doi:10.25921/ds9v-ky35, doi:10.25921/0mpp-h192), and Coastal Relief Models (doi:10.25921/5ZN5-KN44 and earlier volumes).</p>
+        <p class="notice-text">GEBCO Compilation Group (2024) GEBCO 2024 Grid (doi:10.5285/1c44ce99-0a0d-5f4f-e063-7086abc0ea0f).</p>
+        <h3 style="margin:20px 0 6px; font-size:var(--text-body); font-weight:700;">Chart features</h3>
+        <p class="notice-text">Seafloor type, wrecks, obstructions, aids to navigation, restricted and military areas, and cables: derived from NOAA Office of Coast Survey ENC Direct to GIS. This is not a NOAA ENC® product.</p>
+        <p class="notice-text">Seabed samples: USGS usSEABED (Data Series 118, 146, 182).</p>
+        <p class="notice-text">Artificial reefs: NOAA Office for Coastal Management and BOEM, MarineCadastre.gov Artificial Reefs.</p>
+        <p class="notice-text">Oil and gas platforms: Bureau of Safety and Environmental Enforcement (BSEE). State/federal boundary: BOEM. Gulf reef fish 9 nm line: NOAA Fisheries. Boundaries are not official or legal records.</p>
+        <h3 style="margin:20px 0 6px; font-size:var(--text-body); font-weight:700;">Tides, buoys, forecasts and water temp</h3>
+        <p class="notice-text">Tide predictions: NOAA National Ocean Service, CO-OPS.</p>
+        <p class="notice-text">Buoys: NOAA National Data Buoy Center.</p>
+        <p class="notice-text">Marine forecasts and alerts: NOAA National Weather Service.</p>
+        <p class="notice-text">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+        <p class="notice-text">Sea surface temperature: JPL MUR MEaSUREs Project, GHRSST Level 4 MUR SST v4.1 (doi:10.5067/GHGMR-4FJ04), PO.DAAC.</p>
+        <h3 style="margin:20px 0 6px; font-size:var(--text-body); font-weight:700;">Fleet Map and Recent Fleets</h3>
+        <p class="notice-text">Contains modified Copernicus Sentinel data <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[年]</span></p>
+        <h3 style="margin:20px 0 6px; font-size:var(--text-body); font-weight:700;">Species</h3>
+        <p class="notice-text">Species ID: BioCLIP (Imageomics Institute, MIT License).</p>
+        <p class="notice-text">Fish species and seasons: NOAA Fisheries MRIP; ITIS (CC0).</p>
+        <!-- 州の魚礁のデータと RecFIN は、扱いを石川様に確かめ中のため載せない（戦略 14:45） -->
+        <p class="notice-text" style="margin-top:20px;">Processed by Margherita Works. Not for navigation. Not affiliated with or endorsed by NOAA, NWS, USGS, BOEM, BSEE, NASA, ESA or any state agency.</p>
+        <p class="notice-text" style="color:var(--color-ink-muted);">Fleet spots and Recent Fleets are places estimated from satellite images. They show where boats were, not what was caught.</p>
+        <p class="notice-text">Google Play and the Google Play logo are trademarks of Google LLC. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="margin-top: var(--section-gap);" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__row">
+      <a href="/en/" class="brand brand--footer" aria-label="Fleet Chart home">
+        <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+        <span class="brand__name">Fleet Chart</span>
+      </a>
+      <nav class="site-footer__links" aria-label="Footer navigation">
+        <a href="/en/">SUPPORT</a>
+        <a href="/en/privacy/">PRIVACY</a>
+        <a href="/en/terms/">TERMS</a>
+        <a href="/en/data-sources/">DATA SOURCES</a>
+        <a href="/en/#contact">CONTACT</a>
+        <a href="https://margheritaworks.com/">MARGHERITA WORKS</a>
+        <a href="/data-sources/" class="lang-switch" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+      </nav>
+    </div>
+    <p class="site-footer__copy" style="margin:0 0 6px;">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <!-- 下書き（Gemini の添削前）：Apple の商標の一文（戦略 14:35 の答え 14） -->
+    <p class="site-footer__copy" style="margin:0 0 6px;">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+    <div class="site-footer__copy">© 2026 Margherita Works ／ <a href="mailto:support@margheritaworks.com" style="color:inherit;">support@margheritaworks.com</a></div>
+  </div>
+</footer>
+
+<script defer src="/assets/js/store-src.js?v=2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ede13281e7b5473dad0fcfdd10a4c235"}'></script>
+</body>
+</html>

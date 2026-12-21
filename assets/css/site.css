@@ -2707,7 +2707,7 @@ html[lang="en"] {
 }
 .lang-switch { font-size: 13px; font-weight: 700; color: var(--color-ink); text-decoration: none; padding: 4px 10px; border: var(--box-std); border-radius: 999px; white-space: nowrap; }
 .lang-switch:hover { border-color: var(--color-fish-orange); }
-.site-footer .lang-switch { color: inherit; border-color: rgba(255,255,255,.5); }
+.site-footer .site-footer__links .lang-switch { color: var(--color-paper); border-color: rgba(255,255,255,.5); letter-spacing: 0; }
 .site-header__inner .lang-switch--bar { margin-left: auto; margin-right: 8px; }
 @media (min-width: 1200px) { .site-header__inner .lang-switch--bar { display: none; } }
 .en-todo { margin: 16px 0; padding: 20px; border: 2px dashed #b9c0c6; border-radius: var(--radius-sm); background: #eef0f2; color: #5c656d; font-size: 14px; line-height: 1.6; }
