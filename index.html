@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>釣果ログ — 釣れた瞬間に1枚撮るだけで、その1枚を「いまの海」と答え合わせできます</title>
-  <meta name="description" content="衛星画像から船が集まる場所を地図に表示する「船団マップ」に対応しています。釣れた瞬間に1枚撮るだけで、魚種・水深・潮・海面水温が自動で記録され、船宿の釣果をもとにした「いまの海」と答え合わせできます。帰港後は、船宿の釣果とご自身の釣果を並べて振り返れます。地図・航跡・統計分析・いまの海は無料です。" />
+  <title>釣果ログ — 釣れた瞬間に1枚撮るだけで、その1枚を釣況と答え合わせできます</title>
+  <meta name="description" content="衛星画像から船が集まる場所を地図に表示する「船団マップ」に対応しています。釣れた瞬間に1枚撮るだけで、魚種・水深・潮・海面水温が自動で記録され、船宿の釣果をもとにした釣況と答え合わせできます。帰港後は、船宿の釣果とご自身の釣果を並べて振り返れます。地図・航跡・統計分析・釣況は無料です。" />
   <link rel="canonical" href="https://chokalog.margheritaworks.com/" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
@@ -14,8 +14,8 @@
   <!-- OGP -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://chokalog.margheritaworks.com/" />
-  <meta property="og:title"       content="釣果ログ — 釣れた瞬間に1枚撮るだけで、その1枚を「いまの海」と答え合わせできます" />
-  <meta property="og:description" content="衛星画像から船が集まる場所を地図に表示する「船団マップ」に対応しています。釣れた瞬間に1枚撮るだけで、魚種・水深・潮・海面水温が自動で記録され、船宿の釣果をもとにした「いまの海」と答え合わせできます。帰港後は、船宿の釣果とご自身の釣果を並べて振り返れます。地図・航跡・統計分析・いまの海は無料です。" />
+  <meta property="og:title"       content="釣果ログ — 釣れた瞬間に1枚撮るだけで、その1枚を釣況と答え合わせできます" />
+  <meta property="og:description" content="衛星画像から船が集まる場所を地図に表示する「船団マップ」に対応しています。釣れた瞬間に1枚撮るだけで、魚種・水深・潮・海面水温が自動で記録され、船宿の釣果をもとにした釣況と答え合わせできます。帰港後は、船宿の釣果とご自身の釣果を並べて振り返れます。地図・航跡・統計分析・釣況は無料です。" />
   <meta property="og:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
   <meta property="og:image:secure_url" content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
   <meta property="og:image:type"  content="image/png" />
@@ -25,8 +25,8 @@
   <meta property="og:locale"      content="ja_JP" />
   <meta property="og:site_name"   content="釣果ログ" />
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="釣果ログ — 釣れた瞬間に1枚撮るだけで、その1枚を「いまの海」と答え合わせできます" />
-  <meta name="twitter:description" content="衛星画像から船が集まる場所を地図に表示する「船団マップ」に対応しています。釣れた瞬間に1枚撮るだけで、魚種・水深・潮・海面水温が自動で記録され、船宿の釣果をもとにした「いまの海」と答え合わせできます。帰港後は、船宿の釣果とご自身の釣果を並べて振り返れます。地図・航跡・統計分析・いまの海は無料です。" />
+  <meta name="twitter:title"       content="釣果ログ — 釣れた瞬間に1枚撮るだけで、その1枚を釣況と答え合わせできます" />
+  <meta name="twitter:description" content="衛星画像から船が集まる場所を地図に表示する「船団マップ」に対応しています。釣れた瞬間に1枚撮るだけで、魚種・水深・潮・海面水温が自動で記録され、船宿の釣果をもとにした釣況と答え合わせできます。帰港後は、船宿の釣果とご自身の釣果を並べて振り返れます。地図・航跡・統計分析・釣況は無料です。" />
   <meta name="twitter:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
 
   <!-- フォント -->
@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.2n" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=3.3a" />
 
   <!-- Android の端末で開いた場合だけ、最初の画面の Android 版のボタンを先に表示する。判定できない場合は今の並びのまま -->
   <script>if (/Android/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-android');</script>
@@ -180,8 +180,8 @@
 
   <!-- ============ B.5: 版の帯 ============ -->
   <div id="whats-new" class="band-30">
-    <!-- 日付は iPhone 版の公開日（Android 版は 2026年12月8日）。12/9 に本番へ出すときに入れた -->
-    <p><span class="nw">2026年12月9日に</span><span class="nw">「直近船団」を</span><span class="nw">追加しました。</span></p>
+    <!-- 12/20 3.3 の帯（文は本人と Gemini が確かめた確定の文。戦略の Claude より） -->
+    <p>12月18日の更新で、マイポイントや船団ポイントをタップすると、その場所の今の風・波・潮流・潮・水深・水温が分かるようになりました。作戦では、狙う水深に船が集まっている場所を地図に番号付きで表示します。</p>
   </div>
 
   <!-- ============ 3: 地図（MAP）：等深線だけ ============ -->
@@ -197,7 +197,15 @@
           <li><strong>全国の海</strong>を、1 枚の地図で。</li>
           <li>拡大するほど、<strong>等深線が細かく</strong>なります。</li>
           <li><strong>底質</strong>と<strong>沈船</strong>も、同じ地図に表示されます。</li>
+          <li>緯度経度を入力して、その地点を地図に表示できます。音声でも入力できます。</li>
+          <li>各地のマリーナや港のライブカメラを、地図から再生できます。</li>
         </ul>
+        <!-- 12/20 22:25 iOS の写真に差し替え（04_座標の入力・03_ライブカメラ 地図の印（12/21 撮り直し）・03b_ライブカメラ 再生中） -->
+        <div class="small-shots map-shots">
+          <img src="/assets/img/3.3/coord-input.webp" alt="緯度経度を入力する画面。" width="644" height="1400" loading="lazy" decoding="async" />
+          <img src="/assets/img/3.3/live-camera-map.webp" alt="地図に表示されたライブカメラの印。" width="644" height="1400" loading="lazy" decoding="async" />
+          <img src="/assets/img/3.3/live-camera.webp" alt="地図からライブカメラを再生している画面。" width="644" height="1400" loading="lazy" decoding="async" />
+        </div>
         <p class="section-link"><a href="https://map.margheritaworks.com/" target="_blank" rel="noopener">全国の海底の地図を開く →</a></p>
       </div>
       <!-- 写真：dev-reports/2026-12-03-web-photos/web_3_contours_free.png（11:01 の版） -->
@@ -231,11 +239,15 @@
           </div>
           <div class="fleet-feat">
             <h3 class="fleet-feat__head">マイポイント</h3>
-            <p>地図の長押しや、船団ポイント・直近船団から、気になる場所を保存できます。</p>
+            <p>地図の長押しや、船団ポイント・直近船団から、気になる場所を保存できます。アイコンを選択して、1,000か所まで保存できます。</p>
           </div>
           <div class="fleet-feat">
             <h3 class="fleet-feat__head">ここへ行く</h3>
             <p>選択したポイントまでの直線と、方位と距離を表示します。</p>
+          </div>
+          <div class="fleet-feat">
+            <h3 class="fleet-feat__head">今の海</h3>
+            <p>マイポイントや船団ポイント、直近船団をタップすると、その地点の風・波・潮流・潮・水深・水温・底質をまとめて表示します。風は12時間先まで分かります。</p>
           </div>
         </div>
         <p class="section-link"><a href="#plus">料金と使える範囲を見る →</a></p>
@@ -249,6 +261,8 @@
             <img class="seq-shot seq-shot--abs seq-shot--fade" style="--i:1" src="/assets/img/3.1/fleet-spots.webp" alt="地図を拡大した画面。船団ポイントの範囲の形が表示されています。" width="644" height="1400" loading="lazy" decoding="async" />
             <img class="seq-shot seq-shot--abs" style="--i:2" src="/assets/img/3.2/recent-spots.webp" alt="同じ地図に、直近船団の黄色い丸が表示された画面。3日以内は大きく、4〜7日前は小さく表示されます。" width="644" height="1400" loading="lazy" decoding="async" />
             <img class="seq-shot seq-shot--abs seq-shot--rise" style="--i:3" src="/assets/img/3.2/fleet-sheet-recent.webp" alt="船団ポイントの画面。月ごとの船の多さを示す12か月の棒グラフ。" width="644" height="1400" loading="lazy" decoding="async" />
+            <img class="seq-shot seq-shot--abs" style="--i:5" src="/assets/img/3.3/now-sea.webp" alt="今の海の画面。マイポイントの風・波・潮流・水温・水深・底質がまとめて表示されています。" width="644" height="1400" loading="lazy" decoding="async" />
+            <!-- 12/20 22:25 iOS の写真に差し替え（01_今の海）。写真の右下に「マイポイントは架空のデータです」が焼き込まれている（報告済み） -->
             <img class="seq-shot seq-shot--abs" style="--i:4" src="/assets/img/3.2/goto.webp" alt="ここへ行くの画面。今いる所から船団ポイントまでのオレンジの線と、右上の窓に目的地までの距離（28 km）・方位（209°）・残りの時間（約 58 分）が表示されています。" width="644" height="1400" loading="lazy" decoding="async" />
             <!-- 「〇〇は架空のデータです」の断りは、12/7 17:45 のオーナーの指示で外した。② には航跡の断りが焼き込まれている（焼き込む前の画像は無い） -->
           </div>
@@ -259,6 +273,7 @@
           <li style="--i:2"><span class="focus-list__name">直近船団</span><span class="focus-list__text">直近7日間に写った船団を、撮影日ごとの黄色い丸で表示します。</span></li>
           <li style="--i:3"><span class="focus-list__name">月ごとの船の多さ</span><span class="focus-list__text">12か月の棒グラフで、船が多い月が分かります。</span></li>
           <li style="--i:4"><span class="focus-list__name">ここへ行く</span><span class="focus-list__text">選択したポイントまでの方位と距離を表示します。</span></li>
+          <li style="--i:5"><span class="focus-list__name">今の海</span><span class="focus-list__text">地点の風・波・潮流・潮・水温を、まとめて表示します。</span></li>
         </ol>
       </figure>
     </div>
@@ -322,7 +337,7 @@
         </details></li>
         <li><details name="howto-flow" class="flow__item">
           <summary><span class="flow__n" aria-hidden="true">2</span><span>釣れたら、1枚撮る</span></summary>
-          <p class="flow__body">画面下中央のカメラで撮影するだけです。魚種・水深・潮・海面水温が自動で記録され、そのまま「いまの海」と答え合わせできます。異なる項目があれば、該当箇所のみ修正してください。</p>
+          <p class="flow__body">画面下中央のカメラで撮影するだけです。魚種・水深・潮・海面水温が自動で記録され、そのまま釣況と答え合わせできます。異なる項目があれば、該当箇所のみ修正してください。</p>
         </details></li>
         <li><details name="howto-flow" class="flow__item">
           <summary><span class="flow__n" aria-hidden="true">3</span><span>帰ったら、振り返り</span></summary>
@@ -372,6 +387,7 @@
           <li><strong>本命の時間・水深・仕掛け</strong>を、1 画面で。</li>
           <li>プラスでは、<strong>いまの釣況・海底地図・ご自身の記録</strong>を照らし合わせます（無料は最初の1回）。</li>
           <li>プラスでは、<strong>予報が変わった際に</strong>お知らせします。</li>
+          <li>釣果ログ プラスでは、作戦の水深に合う直近船団を「狙い目」として番号付きで地図に表示します。</li>
         </ul>
       </div>
       <!-- 演出：日を選ぶ → 魚を選ぶ → 作戦が出る（/assets/js/focus-demo.js）。写真：dev-reports/2026-12-03-web-photos/ の web_6a_date・web_6b_target・web_6c_plan（6c は 11:46 の撮り直しの版）。「作戦の内容は架空のデータです」は写真の中にある -->
@@ -381,12 +397,15 @@
             <img class="seq-shot" style="--i:0" src="/assets/img/3.1/plan-date.webp" alt="作戦の画面。釣行の日を選ぶところ" width="644" height="1400" loading="lazy" decoding="async" />
             <img class="seq-shot seq-shot--abs" style="--i:1" src="/assets/img/3.1/plan-target.webp" alt="作戦の画面。狙う魚を選ぶところ" width="644" height="1400" loading="lazy" decoding="async" />
             <img class="seq-shot seq-shot--abs" style="--i:2" src="/assets/img/3.1/plan-result.webp" alt="作戦の画面。アマダイの本命の時間・水深帯・仕掛けと、狙う水深帯の海底地図" width="644" height="1400" loading="lazy" decoding="async" />
+            <!-- 12/20 22:25 iOS の写真に差し替え（02_作戦の狙い目）。写真の右下に「直近船団は架空のデータです」が焼き込まれている（報告済み） -->
+            <img class="seq-shot seq-shot--abs" style="--i:3" src="/assets/img/3.3/plan-aim.webp" alt="作戦の狙い目の画面。作戦の水深に合う直近船団が、番号付きで地図に表示されています。" width="644" height="1400" loading="lazy" decoding="async" />
           </div>
         </div>
         <ol class="focus-list" aria-label="順に出るもの">
           <li style="--i:0">釣行の日を選ぶ</li>
           <li style="--i:1">狙う魚を選ぶ</li>
           <li style="--i:2">本命の時間・水深・仕掛け</li>
+          <li style="--i:3">作戦の狙い目</li>
         </ol>
       </figure>
     </div>
@@ -441,7 +460,7 @@
         <figure class="mini-card"><img src="/assets/img/2.0/views-depth-real.webp" alt="記録を水深の深い順に並べた一覧" width="750" height="1625" loading="lazy" decoding="async" /><figcaption>水深の順</figcaption></figure>
         <figure class="mini-card" id="zukan"><img src="/assets/img/3.0/zukan-now.webp" alt="図鑑のワラサの画面の「今の相模湾」。始まった、7日前より上がった船宿5軒中1軒、直近14日の推移" width="750" height="1101" loading="lazy" decoding="async" /><figcaption>図鑑</figcaption></figure>
         <figure class="mini-card"><img src="/assets/img/2.0/zukan-pb-real.webp" alt="図鑑のワラサの自己記録の推移。75cm から 86cm までのグラフと、すべての記録の一覧" width="750" height="1625" loading="lazy" decoding="async" /><figcaption>自己記録の推移</figcaption></figure>
-        <figure class="mini-card" id="share-image"><img src="/assets/img/3.0/share-line.webp" alt="シェア画像。ワラサ 70cm に、いまの海の一行「相模湾 ブリ 始まりの日の1尾」を添えた画像。釣れた場所は表示されません。" width="750" height="1631" loading="lazy" decoding="async" /><figcaption>シェア画像</figcaption></figure>
+        <figure class="mini-card" id="share-image"><img src="/assets/img/3.0/share-line.webp" alt="シェア画像。ワラサ 70cm に、釣況の一行「相模湾 ブリ 始まりの日の1尾」を添えた画像。釣れた場所は表示されません。" width="750" height="1631" loading="lazy" decoding="async" /><figcaption>シェア画像</figcaption></figure>
         <figure class="mini-card"><img src="/assets/img/3.0/bulk-review-top.webp" alt="まとめた振り返り画面。30釣行を4つに分類した図と、傾向の解説。" width="750" height="1631" loading="lazy" decoding="async" /><figcaption>まとめた振り返り<span class="tag tag--plus" style="margin:2px 0 0;">プラス</span></figcaption></figure>
       </div>
       <p class="section-link" style="margin-top:24px;"><a href="/analysis/">分析の見方をくわしく見る →</a></p>
@@ -493,18 +512,28 @@
           <div class="pc__shot phone-frame"><img src="/assets/img/3.2/recent-spots.webp" alt="同じ海域の地図に、直近船団の黄色い丸が大小で表示されています。" width="644" height="1400" loading="lazy" decoding="async" /></div>
         </div>
       </div>
+      <div class="pc pc--big pc--wide pc--shot pc--now">
+        <div class="pc__text">
+          <p class="pc__name">今の海</p>
+          <h4 class="pc__title">その場所の、今の海。</h4>
+          <p>マイポイントや船団ポイント、直近船団をタップすると、その地点の風・波・潮流・潮・水深・水温・底質をまとめて表示します。風は12時間先まで分かります。</p>
+        </div>
+        <!-- 12/20 22:25 iOS の写真に差し替え（01_今の海） -->
+        <div class="pc__shot pc__shot--sm phone-frame"><img src="/assets/img/3.3/now-sea.webp" alt="今の海の画面。マイポイントの風・波・潮流・水温・水深・底質がまとめて表示されています。" width="644" height="1400" loading="lazy" decoding="async" /></div>
+      </div>
       <div class="trial-band">
-        <p>船団マップの詳しい表示と直近船団は、お試しを始めた日から7日間、無料でお試しいただけます。期間終了後に自動で課金されることはありません。</p>
+        <p>船団マップの詳しい表示、直近船団、「ここへ行く」、今の海は、開始日から7日間、無料でお試しいただけます。期間終了後に自動で課金されることはありません。</p>
       </div>
       <div class="pc-grid pc-grid--3">
         <div class="pc pc--shot pc--span2">
           <div class="pc__text">
             <p class="pc__name">マイポイント</p>
             <h4 class="pc__title">自分のポイントを、地図に残す。</h4>
-            <p>地図を長押しして作ります。船団ポイントや直近船団からも追加でき、名前・星・コメントを付けて500か所まで保存できます。アカウント登録は不要で、機種変更後も復元できます。</p>
+            <p>地図を長押しして追加します。船団ポイントや直近船団からも追加でき、名前・星・アイコン・色・コメントを付けて1,000か所まで保存できます。アカウント登録は不要で、機種変更後も復元できます。</p>
           </div>
+          <!-- 12/20 22:25 3.3 のマイポイントの作成の写真（05）に差し替え。alt は新しく書いた文（Gemini の添削待ち） -->
           <!-- 画像：~/Developer/Claude/dev-reports/2026-12-07-site-shots-ios/3_mypoints.png（相模湾の北側にマイポイントを 4 つ。名前は見本。時計の横の黒い部分は周りの色で埋めた） -->
-          <div class="pc__shot pc__shot--sm phone-frame"><img src="/assets/img/3.2/mypoints.webp" alt="相模湾の地図に、名前を付けたマイポイントが4つ表示されています。" width="644" height="1400" loading="lazy" decoding="async" /></div>
+          <div class="pc__shot pc__shot--sm phone-frame"><img src="/assets/img/3.3/mypoint-create.webp" alt="マイポイントの作成の画面。色とアイコンを選んでいます。" width="644" height="1400" loading="lazy" decoding="async" /></div>
         </div>
         <div class="pc">
           <p class="pc__name">ここへ行く</p>
@@ -517,7 +546,7 @@
       <div class="pc pc--big pc--wide">
         <p class="pc__name">作戦</p>
         <h4 class="pc__title">作戦を、釣況と自分の記録に照らす。</h4>
-        <p>作戦（本命の時間・水深帯・仕掛け）は、無料で何度でもご覧いただけます。プラスでは、いまの釣況・海底地図・ご自身の記録と照らし合わせ、近くの船団ポイントを最大3つ添えます。無料の照らし合わせは、最初の1回までです。</p>
+        <p>作戦（本命の時間・水深帯・仕掛け）は、無料で何度でもご覧いただけます。プラスでは、いまの釣況・海底地図・ご自身の記録と照らし合わせ、近くの船団ポイントを最大3つ添えます。無料の照らし合わせは、最初の1回までです。作戦の水深に合う直近船団を「狙い目」として、地図に番号付きで表示します。</p>
       </div>
       <div class="pc-grid pc-grid--3">
         <div class="pc">
@@ -563,7 +592,7 @@
           <colgroup><col class="plus-table__c1"><col class="plus-table__c2"><col class="plus-table__c3"></colgroup>
           <thead><tr><th scope="col">機能</th><th scope="col">無料</th><th scope="col">プラス</th></tr></thead>
           <tbody>
-            <tr><th scope="row">記録・地図・航跡・いまの海・旬と釣り方</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">記録・地図・航跡・釣況・旬と釣り方・ライブカメラ・緯度経度の入力</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
             <tr><th scope="row">分析・図鑑・シェア画像・取り込み・釣行の共有</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
             <tr><th scope="row">作戦（本命の時間・水深帯・仕掛け）</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
             <tr><th scope="row">船団マップ（おおよその位置）</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
@@ -571,7 +600,9 @@
             <tr><th scope="row">直近船団<span class="plus-table__sub">無料は7日間のお試し</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">一部まで使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
             <tr><th scope="row">マイポイント</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
             <tr><th scope="row">ここへ行く<span class="plus-table__sub">無料は7日間のお試し</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">一部まで使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">今の海<span class="plus-table__sub">無料は7日間のお試し</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">一部まで使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
             <tr><th scope="row">作戦の照らし合わせ<span class="plus-table__sub">無料は最初の1回まで</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">一部まで使えます</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
+            <tr><th scope="row">作戦の狙い目</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
             <tr><th scope="row">作戦の近くの船団ポイント</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
             <tr><th scope="row">船宿ごとの直近の一覧</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
             <tr><th scope="row">釣行予定のお知らせ</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">使えません</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">使えます</span></td></tr>
@@ -600,10 +631,10 @@
         <div class="plus-words">
           <p>価格は、App Store・Google Play に表示される価格が優先します。</p>
           <p>AI の振り返りは最初の3回まで、作戦の照らし合わせは最初の1回まで無料でお試しいただけます。</p>
-          <p>釣果ログ プラスに含まれる主な機能は、AI の振り返り、作戦の照らし合わせと釣行予定の通知、海上の通知、船宿ごとの直近釣果一覧、船団マップの正確な位置と月ごとの船の多さ、マイポイント、ここへ行く（方位と距離）です。</p>
+          <p>釣果ログ プラスに含まれる主な機能は、AI の振り返り、作戦の照らし合わせと釣行予定の通知、海上の通知、船宿ごとの直近釣果一覧、船団マップの正確な位置と月ごとの船の多さ、マイポイント、ここへ行く（方位と距離）、今の海、作戦の狙い目です。</p>
         </div>
         <dl>
-          <dt>価格</dt><dd>年額 5,400円（税込）／月額 600円（税込）です。船団マップの詳しい表示と直近船団は、お試しを始めた日から7日間、無料でお試しいただけます。期間終了後に自動で課金されることはありません。</dd>
+          <dt>価格</dt><dd>年額 5,400円（税込）／月額 600円（税込）です。船団マップの詳しい表示、直近船団、「ここへ行く」、今の海は、開始日から7日間、無料でお試しいただけます。期間終了後に自動で課金されることはありません。</dd>
           <dt>期間と自動更新</dt><dd>年額プランは1年ごと、月額プランは1か月ごとに自動更新されます。お支払いは購入確定時に Apple ID（Android版は Google アカウント）へ請求されます。有効期間終了の24時間前までに解約しない限り、同じ料金で自動更新されます。</dd>
           <dt>解約の方法</dt><dd>iPhone の「設定」→ ご自身の名前 →「サブスクリプション」（Android版は Google Play の「定期購入」）から解約できます。アプリ内設定の「プランの管理」からも開けます。</dd>
           <dt>利用規約</dt><dd><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple の標準の利用規約（EULA）</a><br><a href="/terms/">Android 版の利用規約</a></dd>
@@ -618,7 +649,8 @@
     <div class="container small-sec">
       <span class="tag">無料</span>
       <h2 id="import-heading" class="section-heading"><span class="tt-orange"><span class="nw">これまでの</span><span class="nw">記録も、</span></span><span class="nw">いっしょに。</span></h2>
-      <p class="section-lead">海釣図V のバックアップから、航跡と釣果を取り込めます。外部サーバーへデータは送信されません。</p>
+      <!-- 12/21：「外部サーバーへデータは送信されません。」を外した（プラスの方が取り込んだマイポイントは運営者のサーバーに保存されるため。戦略の指示 08:30） -->
+      <p class="section-lead">海釣図V のバックアップから、航跡とマークを取り込めます。マークは、アイコンと色分けを引き継いでマイポイントになります。取り込んだ釣行の写真も、まとめて探して釣果に追加できます。</p>
       <div class="small-shots" id="import-steps">
         <img src="/assets/img/3.0/import-1.webp" alt="設定の「釣行の記録」。GPX から釣行を取り込む、海釣図のバックアップから取り込む" width="750" height="1631" loading="lazy" decoding="async" />
         <img src="/assets/img/3.0/import-2.webp" alt="海釣図V のバックアップ内容。航跡171回（2022年5月〜2026年10月）、マイポイント803か所。" width="750" height="1631" loading="lazy" decoding="async" />
@@ -754,6 +786,7 @@
           <tr><th scope="col">版</th><th scope="col">おもな変更</th></tr>
         </thead>
         <tbody>
+          <tr id="changelog-33"><th scope="row"><span class="nw">3.3</span><br><span class="changelog__date">2026年12月</span></th><td>「今の海」（地点の風・波・潮流・潮・水温など）、作戦の「狙い目」、ライブカメラ、緯度経度の入力（音声も対応）、重量の記録、海釣図のマーク取り込みを追加。マイポイントは1,000か所まで保存でき、アイコンも選択できるように。Android版も同じ日に更新。</td></tr>
           <tr id="changelog-32"><th scope="row"><span class="nw">3.2</span><br><span class="changelog__date">2026年12月</span></th><td>直近船団（直近7日間の衛星画像に写った船団を撮影日ごとに地図へ表示）、マイポイント、ここへ行くを追加（いずれもプラス）。「この場所は釣り場ではない」のお知らせ、作戦画面への周辺船団ポイント表示。</td></tr>
           <tr id="changelog-31"><th scope="row"><span class="nw">3.1</span><br><span class="changelog__date">2026年12月</span></th><td>船団マップを追加。2 年分の衛星画像から、船が繰り返し集まった場所と、網・いかだの区域を地図に表示。</td></tr>
           <tr id="changelog-305"><th scope="row"><span class="nw">3.0.5</span><br><span class="changelog__date">2026年11月</span></th><td>魚ごとの「旬と釣り方」、作戦画面の一新、釣行写真をまとめて探す「写真を探す」、「2026年のまとめ」を追加。</td></tr>
