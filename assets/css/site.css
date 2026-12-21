@@ -2711,3 +2711,5 @@ html[lang="en"] {
 .site-header__inner .lang-switch--bar { margin-left: auto; margin-right: 8px; }
 @media (min-width: 1200px) { .site-header__inner .lang-switch--bar { display: none; } }
 .en-todo { margin: 16px 0; padding: 20px; border: 2px dashed #b9c0c6; border-radius: var(--radius-sm); background: #eef0f2; color: #5c656d; font-size: 14px; line-height: 1.6; }
+/* 4.0（12/21）：プライバシーポリシーの節の中の小見出し（米国の法で要ると言われる項目を、節の番号を変えずに足すため） */
+.privacy-body h3 { font-size: var(--text-body); font-weight: 700; line-height: 1.5; margin: 32px 0 12px; }
