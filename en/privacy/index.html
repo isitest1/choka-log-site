@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 言語の振り分け（4.0）：人が切り替えで選んだ言語があればそれに、無ければブラウザーの言語（ja なら日本語、それ以外は英語）に合わせて、相手のページへ移る。検索のロボットは振り分けない。日英の組のページだけに置く -->
+  <script>(function(){try{var K='chokalog.lang',P=location.pathname,cur=/^\/en(\/|$)/.test(P)?'en':'ja';function alt(l){return l==='en'?'/en'+P:(P.replace(/^\/en(?=\/|$)/,'')||'/');}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;var l=a.getAttribute('data-lang');try{localStorage.setItem(K,l);}catch(_){}if(location.hash&&a.getAttribute('href').indexOf('#')<0)a.href=alt(l)+location.hash;},true);if(/bot|crawl|spider|slurp|mediapartners|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent||''))return;var w=null;try{w=localStorage.getItem(K);}catch(_){}if(w!=='ja'&&w!=='en'){var L=(navigator.languages&&navigator.languages[0])||navigator.language||'';w=/^ja\b/i.test(L)?'ja':'en';}if(w!==cur)location.replace(alt(w)+location.search+location.hash);}catch(_){}})();</script>
+  <!-- 4.0 の英語のページ（米国の利用者向け）。英文は Gemini の添削済み（戦略 17:15）。灰色の点線の枠は iOS の確定で埋める所（本番の前に消す）。州法の 1 文は添削前 -->
+  <title>Privacy Policy | Fleet Chart</title>
+  <meta name="description" content="How the Fleet Chart app handles information: what stays on your device, what is sent and where, My Points, and your choices." />
+  <link rel="canonical" href="https://chokalog.margheritaworks.com/en/privacy/" />
+  <link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/privacy/" />
+  <link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/privacy/" />
+  <link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/privacy/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://chokalog.margheritaworks.com/en/privacy/" />
+  <meta property="og:title" content="Privacy Policy | Fleet Chart" />
+  <meta property="og:description" content="How the Fleet Chart app handles information: what stays on your device, what is sent and where, My Points, and your choices." />
+  <meta property="og:image" content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:site_name" content="Fleet Chart" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=4.0a" />
+</head>
+<body>
+
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+    <a href="/en/" class="brand" aria-label="Fleet Chart home">
+      <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+      <span class="brand__name">Fleet Chart</span>
+    </a>
+    <a href="/privacy/" class="lang-switch lang-switch--bar" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+    <nav class="site-header__nav" aria-label="Main navigation">
+      <a href="/en/#fleet" class="nav-link">Fleet Map</a>
+      <a href="/en/#outlook" class="nav-link">Outlook</a>
+      <a href="/en/#map" class="nav-link">Map</a>
+      <a href="/en/#review" class="nav-link">Review</a>
+      <a href="/en/#plus" class="nav-link">Plus</a>
+      <a href="/en/#share" class="nav-link">Share</a>
+      <a href="/en/faq/" class="nav-link">FAQ</a>
+      <a href="/en/#contact" class="nav-link">Contact</a>
+      <a href="/privacy/" class="lang-switch" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+      <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
+      <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
+    </nav>
+    <details class="nav-toggle" aria-label="Open navigation">
+      <summary>☰ Menu</summary>
+      <nav class="nav-toggle__menu" aria-label="Mobile navigation">
+        <a href="/en/#fleet" class="nav-link">Fleet Map</a>
+        <a href="/en/#outlook" class="nav-link">Outlook</a>
+        <a href="/en/#map" class="nav-link">Map</a>
+        <a href="/en/#review" class="nav-link">Review</a>
+        <a href="/en/#plus" class="nav-link">Plus</a>
+        <a href="/en/#share" class="nav-link">Share</a>
+        <a href="/en/faq/" class="nav-link">FAQ</a>
+        <a href="/en/#contact" class="nav-link">Contact</a>
+        <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
+        <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="privacy-page-header" style="padding-top: 48px;">
+      <span class="label label--blue" style="display:block; margin-bottom:16px;">LEGAL</span>
+      <h1 style="margin:0 0 12px; font-size:var(--text-display); font-weight:700; line-height:1.28;">Privacy Policy</h1>
+      <p style="margin:0; font-size:var(--text-caption); font-weight:500; color:var(--color-ink-muted);">Last updated: <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[Month D, YYYY]</span></p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="privacy-layout">
+      <aside class="privacy-toc" aria-label="Contents">
+        <div class="privacy-toc__header">CONTENTS</div>
+          <a href="#pp-language" class="active">About this translation</a>
+          <a href="#pp-intro">1. Introduction</a>
+          <a href="#pp-overview">2. What information the app handles</a>
+          <a href="#pp-location">3. Location and tracks</a>
+          <a href="#pp-network">4. What we send to get sea conditions</a>
+          <a href="#pp-analysis">5. What we send for Statistics</a>
+          <a href="#pp-map">6. Map display</a>
+          <a href="#pp-place">7. Place names (iPhone)</a>
+          <a href="#pp-ai">8. Fleet Chart Plus and AI features</a>
+          <a href="#pp-sst">9. Filling in water temp automatically</a>
+          <a href="#pp-mypoint">10. Saving My Points</a>
+          <a href="#pp-fleet-report">11. "This isn't a fishing spot" reports</a>
+          <a href="#pp-attest">12. App authenticity checks</a>
+          <a href="#pp-weather">13. Weather, wind, and wave forecasts</a>
+          <a href="#pp-metrics">14. Usage measurement</a>
+          <a href="#pp-permission">15. Why the app asks for permissions</a>
+          <a href="#pp-feedback">16. Sending feedback</a>
+          <a href="#pp-backup">17. Backup and sync</a>
+          <a href="#pp-ads">18. Third parties, ads, and analytics</a>
+          <a href="#pp-https">19. Encryption</a>
+          <a href="#pp-delete">20. Reviewing, changing, and deleting your information</a>
+          <a href="#pp-source">21. Data sources and disclaimer</a>
+          <a href="#pp-changes">22. Changes to this policy</a>
+          <a href="#pp-contact">23. Contact</a>
+      </aside>
+      <details class="privacy-toc-mobile" aria-label="Contents">
+        <summary>Show contents</summary>
+        <nav class="privacy-toc-mobile__links" aria-label="Privacy Policy contents">
+            <a href="#pp-language">About this translation</a>
+            <a href="#pp-intro">1. Introduction</a>
+            <a href="#pp-overview">2. What information the app handles</a>
+            <a href="#pp-location">3. Location and tracks</a>
+            <a href="#pp-network">4. What we send to get sea conditions</a>
+            <a href="#pp-analysis">5. What we send for Statistics</a>
+            <a href="#pp-map">6. Map display</a>
+            <a href="#pp-place">7. Place names (iPhone)</a>
+            <a href="#pp-ai">8. Fleet Chart Plus and AI features</a>
+            <a href="#pp-sst">9. Filling in water temp automatically</a>
+            <a href="#pp-mypoint">10. Saving My Points</a>
+            <a href="#pp-fleet-report">11. "This isn't a fishing spot" reports</a>
+            <a href="#pp-attest">12. App authenticity checks</a>
+            <a href="#pp-weather">13. Weather, wind, and wave forecasts</a>
+            <a href="#pp-metrics">14. Usage measurement</a>
+            <a href="#pp-permission">15. Why the app asks for permissions</a>
+            <a href="#pp-feedback">16. Sending feedback</a>
+            <a href="#pp-backup">17. Backup and sync</a>
+            <a href="#pp-ads">18. Third parties, ads, and analytics</a>
+            <a href="#pp-https">19. Encryption</a>
+            <a href="#pp-delete">20. Reviewing, changing, and deleting your information</a>
+            <a href="#pp-source">21. Data sources and disclaimer</a>
+            <a href="#pp-changes">22. Changes to this policy</a>
+            <a href="#pp-contact">23. Contact</a>
+        </nav>
+      </details>
+      <article class="privacy-body">
+        <section id="pp-language" aria-labelledby="pp-language-heading">
+          <h2 id="pp-language-heading">About this translation</h2>
+          <p>This English version is provided for reference. If there is any difference between the English and Japanese versions, the Japanese version prevails.</p>
+        </section>
+        <section id="pp-intro" aria-labelledby="pp-intro-heading">
+          <h2 id="pp-intro-heading">1. Introduction</h2>
+          <p>This policy explains how the Fleet Chart app (iPhone and Android, the "app") handles information. By using the app, you agree to this policy.</p>
+          <h3 id="pp-children">Children</h3>
+          <p>Fleet Chart is not directed to children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child under 13 has sent us personal information, for example through feedback, please contact us at <a href="mailto:support@margheritaworks.com">support@margheritaworks.com</a> and we will delete it.</p>
+        </section>
+        <section id="pp-overview" aria-labelledby="pp-overview-heading">
+          <h2 id="pp-overview-heading">2. What information the app handles</h2>
+          <p>You can use Fleet Chart without creating an account. Your photos, catch records (species, length, depth, notes, and so on), and trip tracks are stored on your device. We do not store them on our servers. Species ID also runs on your device.</p>
+          <p>However, to get tides, weather, seafloor data, and maps, and for Statistics, the app sends the locations of your catches, or areas that include them, to outside services. It also sends information for AI features and to fill in water temp automatically. My Points are stored on our server. The sections below explain what is sent and where.</p>
+          <h3 id="pp-summary">Summary of information we handle</h3>
+          <table class="def-table">
+            <thead><tr><th scope="col">Information</th><th scope="col">Where it is kept or sent</th></tr></thead>
+            <tbody>
+              <tr><td>Catches, photos, notes, and tracks</td><td>Stored on your device. We do not store them on our servers.</td></tr>
+              <tr><td>Locations of catches and areas around them</td><td>Sent to get tides, weather, seafloor data, and maps, as described in this policy. Some are rounded before sending.</td></tr>
+              <tr><td>My Points</td><td>Stored on our server (Fleet Chart Plus). Not shown to other users.</td></tr>
+              <tr><td>A random user number and key</td><td>Stored on our server to save My Points. We do not ask for your name, email address, or phone number.</td></tr>
+              <tr><td>Feedback you send</td><td>Stored on our server: your message, your email address (only if you enter it), diagnostic information (only if you turn it on), and a non-reversible value made from your IP address.</td></tr>
+              <tr><td>Usage counts</td><td>Daily counts of how features are used, not linked to you.</td></tr>
+            </tbody>
+          </table>
+          <p>We send information only to the services described in this policy: our servers (Cloudflare) and the weather, map, and data providers listed in each section.</p>
+        </section>
+        <section id="pp-location" aria-labelledby="pp-location-heading">
+          <h2 id="pp-location-heading">3. Location and tracks</h2>
+          <p>The app uses your current location only if you allow location access. It uses it to record where you caught a fish when you take a photo, to show your location on the map, and to record your trip track. On Android, the app uses the location features of Google Play services.</p>
+          <p>On iPhone, the app uses location after you close the screen only in the two cases below. On Android, it does so only while recording a trip (Android has no automatic departure detection).</p>
+          <ul>
+            <li><strong>While recording a trip:</strong> From when you tap Start Trip until you tap End (or, if recording started automatically, until it ends automatically), the app keeps using location even if you close the screen or use other apps. During this time, iPhone shows that location is in use. On Android, a notification shows that recording is on (on Android 13 or later, the app asks for notification permission the first time you start recording). The Android app doesn't ask for location access when the app isn't in use ("Allow all the time"), and recording starts only with the Start Trip button. Recording ends automatically 12 hours after it starts (iPhone and Android).</li>
+            <li><strong>When automatic departure detection is on (iPhone only, off by default):</strong> iPhone watches for you entering or leaving the area around your registered departure port (300 m, about 1,000 ft, radius). When you leave it, the app starts, gets your location, and checks whether you've left port (it stops after 20 minutes if it can't tell). It also uses location to check when you return. The app asks for "Always" location access and notification permission only when you turn this setting on.</li>
+          </ul>
+          <p>When you aren't recording a trip (and automatic departure detection is off), the app stops getting your location when it goes to the background.</p>
+          <p>Your track (time, latitude and longitude, location accuracy, speed, heading, and whether you were moving or fishing) is stored only on your device. It isn't sent to our servers or anywhere else. A track leaves your device only if you export it yourself, for example in a backup. Sending one point of a track to get weather for a trip with no catches is described in section 4. Sending rough areas around a track for Statistics is described in section 5.</p>
+          <p>While recording a trip, the app keeps a log of how it's running on your device every minute (battery level, device temperature state, location accuracy statistics, and so on; no latitude or longitude). This log leaves your device only if you share it yourself from Settings. Your current location itself isn't sent anywhere, but the location where you take a photo becomes the catch location and is used to get sea conditions as described in section 4.</p>
+        </section>
+        <section id="pp-network" aria-labelledby="pp-network-heading">
+          <h2 id="pp-network-heading">4. What we send to get sea conditions</h2>
+          <p>To add tide, weather, seafloor type, and other information to a catch, the app sends the catch location and date and time as follows.</p>
+          <ul>
+            <li><strong>Weather (temperature, weather, wind, and waves):</strong> The app sends the catch location (latitude and longitude) and date to Open-Meteo. The location isn't rounded and is sent to 5 decimal places (about 1 m, or 3 ft). To get the weather for a whole trip, it also sends the latitude and longitude of a point in the trip's area in the same way. For a trip with no catches, that point is one point of the track (where you first fished, or the first point). We don't store this information. To get forecasts for your home port and your next trip, the app also sends the latitude and longitude of your home port, recent catch locations, and your current location (rounded to about 1 km and stored on your device) to Open-Meteo.</li>
+            <li><strong>Tides, currents, and seafloor data:</strong> Tide predictions come from NOAA CO-OPS tables and are calculated on your device. For seafloor type, reefs, and wrecks, the app sends an area centered on the catch location (±0.1° of latitude and longitude) to a server we manage (Cloudflare Workers). Because the area is centered on the catch, the catch location can be worked out from it. The server saves results in grid squares of about 25 km (0.25°) and deletes them within 90 days, to reuse them for the same place. It doesn't record which user asked.</li>
+          </ul>
+          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): what is sent for weather and tide tables, and the U.S. server and retention</p>
+          <p>Catches without a confirmed location aren't sent.</p>
+          <p>When Fleet Chart Plus members, or people in their free trial, open Sea Now for a My Point, fleet spot, or Recent Fleets spot, the app sends the following for that spot.</p>
+          <ul>
+            <li>Wind and waves: the latitude and longitude, to 5 decimal places (about 1 m, or 3 ft), to Open-Meteo.</li>
+            <li>Water temp: the latitude and longitude rounded to 2 decimal places (about 1 km), to a server we manage (Cloudflare Workers), handled as in section 9.</li>
+            <li>Seafloor type: an area centered on the spot (±0.1°), to a server we manage, handled as described above.</li>
+            <li>Depth: worked out from data in the app, so nothing is sent.</li>
+          </ul>
+          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): tide for Sea Now; whether Sea Now is in the free trial</p>
+          <p>Results for the same spot are kept on your device for 30 minutes.</p>
+        </section>
+        <section id="pp-analysis" aria-labelledby="pp-analysis-heading">
+          <h2 id="pp-analysis-heading">5. What we send for Statistics</h2>
+          <p>To count conditions like depth, seafloor type, and reefs by the time you were actually fishing, the app looks up seafloor type, reefs, and wrecks near where you fished after you finish recording a track. It sends areas around the track to a server we manage (Cloudflare Workers).</p>
+          <ul>
+            <li>For each 0.2° grid square (about 20 km, or 12 miles, across) that contains a point where you were fishing, it sends only an area of ±0.12° around the center of that square.</li>
+            <li>The track points themselves, times, and catch information aren't sent. Because the areas follow the grid, they show only which grid square you fished in.</li>
+            <li>This is sent when you finish recording a track, and also when you open or return to the app if there are trips not yet checked. It's also sent when you import a track (GPX). On Android, it's also sent after you restore from a backup.</li>
+            <li>Depth is worked out from data in the app, so it isn't sent.</li>
+          </ul>
+          <p>The server saves results as described in section 4 and doesn't record which user asked.</p>
+          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4)</p>
+        </section>
+        <section id="pp-map" aria-labelledby="pp-map-heading">
+          <h2 id="pp-map-heading">6. Map display</h2>
+          <ul>
+            <li>On iPhone, the app uses Apple Maps.</li>
+            <li>On Android, it uses Google Maps (Google Maps SDK for Android). When the map is shown, Google collects device information, error logs, map interaction logs, map identifiers, and so on. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for details.</li>
+          </ul>
+          <p>To draw contours and depth shading, the app downloads map data files from a server we manage (data.margheritaworks.com). The files are divided into 1° squares of latitude and longitude (about 100 km, or 60 miles, across). The app sends only the square's ID and the data version. It doesn't send latitude, longitude, your current location, or any device identifier. The square ID shows only roughly which area (about 100 km across) you downloaded a map for. The app connects when you move the map, when you open the app (to check for a new version, once every 24 hours), and when you download areas from Map Data. As with any connection, information about the connection itself, such as your IP address, reaches the server.</p>
+          <p>To show seafloor type, reefs, wrecks, and other sea information on the map, the app sends the area you're viewing (0.25° squares) to a server we manage (Cloudflare Workers) when you view or move the map. On Android, it also gets nearby squares in advance. Results are saved to reuse for the same square, but the server doesn't record which user asked. If you turn off all sea information layers, nothing is sent.</p>
+          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): U.S. map files and sea information layers</p>
+          <p>To get detailed Fleet Map and Recent Fleets data, the app sends the name of the area. During your free trial, it also sends the date your trial started. For Fleet Chart Plus members, to check your subscription, the app sends a device ID the app creates and your purchase record (the App Store purchase record on iPhone, or the Google Play purchase token on Android), as with AI features (see section 8). Location (latitude and longitude) isn't sent.</p>
+        </section>
+        <section id="pp-place" aria-labelledby="pp-place-heading">
+          <h2 id="pp-place-heading">7. Place names (iPhone)</h2>
+          <p>To show a place name on a catch, the app sends the catch location (latitude and longitude) to Apple through Apple's place lookup (part of iOS location services). Apple handles this information under its own privacy policy.</p>
+        </section>
+        <section id="pp-ai" aria-labelledby="pp-ai-heading">
+          <h2 id="pp-ai-heading">8. Fleet Chart Plus and AI features</h2>
+          <p>Reviews and Game Plans are written by AI. The app calculates the numbers and categories, and the AI only turns them into text.</p>
+          <p>To write the text, the app sends the area, date, time, depth, tide, seafloor type, species, size, and count to our server (Cloudflare). For a Review, it also sends the area name you gave and a grid square about 10 km (about 6 miles) across. The latitude and longitude of your catches, your tracks, and photos aren't sent. What's sent is used only to write the text and isn't kept on the server. The text is written with Cloudflare Workers AI.</p>
+          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): what the U.S. AI receives</p>
+          <p>To count free Reviews and Fleet Chart Plus use, the server stores only non-reversible (hashed) values of a device ID the app creates and your purchase ID (the App Store purchase ID on iPhone, or the Google Play purchase token on Android), with the counts. It doesn't store the content of your catches. We don't use these for ads or tracking. The device ID is a number the app creates. It isn't an advertising ID or a hardware ID.</p>
+          <p>On Android, the app also sends the device ID to the server when it starts, to keep free counts in sync. When a Fleet Chart Plus member uses AI features, the server asks Google Play about the purchase token to check the subscription. Purchases are linked to an ID the app creates (it doesn't include your name or email address).</p>
+          <p>Fleet Chart Plus is purchased through Apple's App Store (or Google Play on Android). We don't receive your payment information.</p>
+          <h3 id="pp-season">In season and how-to information</h3>
+          <p>To show In season and how-to information on Outlook and Catch Book species screens, the app sends species and coastal region identifiers to our server and loads the information. The request also carries a device ID the app creates. Your location (latitude and longitude), photos, and catches aren't sent. Requests aren't stored in a database.</p>
+          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4)</p>
+        </section>
+        <section id="pp-sst" aria-labelledby="pp-sst-heading">
+          <h2 id="pp-sst-heading">9. Filling in water temp automatically</h2>
+          <p>To add satellite-measured sea surface temperature to catches where you didn't enter water temp by hand, the app sends the catch location rounded to 2 decimal places (about 1 km) and the date to our server (Cloudflare Workers). The server doesn't store the location. From the server, only the name of a 1° square of latitude and longitude and the date are passed to the sea surface temperature data provider. Nothing is sent for catches where you entered water temp by hand.</p>
+          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4)</p>
+        </section>
+        <section id="pp-mypoint" aria-labelledby="pp-mypoint-heading">
+          <h2 id="pp-mypoint-heading">10. Saving My Points</h2>
+          <ul>
+            <li><strong>What we store:</strong> each My Point's name, location (latitude and longitude), stars, icon, color, note, created and updated times, and where it came from (created by you, copied from a fleet spot, or copied from Recent Fleets).</li>
+            <li><strong>User number:</strong> The first time you save, the app registers a user number and a key created on your device with our server. The key isn't stored as is. It's stored in a non-reversible form. We don't ask for your name, email address, phone number, or similar.</li>
+            <li>On iPhone, the user number and key are stored in iCloud Keychain. If you use iCloud Keychain, they carry over to devices on the same Apple Account, so you can restore your My Points with the same user number after switching phones or reinstalling.</li>
+            <li>On Android, the user number and key are stored only on your device. They aren't included in automatic backups to your Google Account or in transfers to a new phone. After reinstalling or switching phones, you get a new user number, and you restore My Points from a backup (JSON or zip) exported from Data in Settings. Restored My Points are saved again on the server under the new user number.</li>
+            <li><strong>How we use it:</strong> On iPhone, to restore My Points when you switch phones or reinstall, and to use the same My Points on several devices on the same Apple Account. On Android, only to save My Points on the server (they can't be restored from the server to another device). On both, we don't use it for ads or tracking, and we don't give it to third parties.</li>
+            <li><strong>What we can see:</strong> My Points aren't shown to other users. But because they're stored on our server, we can technically see them. We look only when necessary, for example to investigate a problem.</li>
+            <li><strong>How to delete:</strong> Use Delete All Server Data in the app's Settings to delete all My Points on the server and all data linked to your user number. This can't be undone. On Android, after reinstalling, you can no longer delete the previous user number's data from the app (it's deleted automatically as described below). To delete it before reinstalling, use Delete All Server Data first.</li>
+            <li><strong>How long we keep it:</strong> Data for a user number that hasn't been used for 24 months is deleted automatically. A "deleted" marker for a deleted My Point is kept for 90 days to tell your other devices it was deleted, and then removed.</li>
+          </ul>
+          <p class="en-todo">To confirm: The in-app name of Delete All Server Data; U.S. data flows (iOS stage 4): U.S. server and retention</p>
+        </section>
+        <section id="pp-fleet-report" aria-labelledby="pp-fleet-report-heading">
+          <h2 id="pp-fleet-report-heading">11. "This isn't a fishing spot" reports</h2>
+          <ul>
+            <li><strong>What we send:</strong> the area, the spot ID, the ID of a square about 1 km across that contains the spot, the data version, the image date, the reason you chose, your comment, and your user number. For Fleet Chart Plus members, a non-reversible form of the purchase record is also stored to prevent repeated reports from the same person.</li>
+            <li><strong>How we use it:</strong> only to correct fleet data.</li>
+          </ul>
+        </section>
+        <section id="pp-attest" aria-labelledby="pp-attest-heading">
+          <h2 id="pp-attest-heading">12. App authenticity checks</h2>
+          <ul>
+            <li>On iPhone, to prevent unauthorized requests, the app uses Apple's App Attest to confirm that requests come from an authentic version of the app. No information that identifies your device reaches us.</li>
+            <li>On Android, the app doesn't use Google's Play Integrity or similar checks. To get a pass for talking to our server, it sends only your user number and the time.</li>
+          </ul>
+        </section>
+        <section id="pp-weather" aria-labelledby="pp-weather-heading">
+          <h2 id="pp-weather-heading">13. Weather, wind, and wave forecasts</h2>
+          <p>Forecasts are first fetched from Open-Meteo. If that fails, the app fetches forecasts from the Norwegian Meteorological Institute (MET Norway) through our server (Cloudflare Workers). The location sent is rounded to 1 decimal place (roughly 10 km squares). Our server keeps forecasts briefly to reuse them for the same place, but doesn't record which user asked.</p>
+          <p>When you create a Game Plan, the app also sends a reference point (your home port, latest catch location, and so on) rounded to 1 decimal place, used only to choose the region for how-to information. No location is given to the AI. Planned trips and trip alerts are handled only on your device.</p>
+          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): NWS alerts and forecasts, NDBC buoys, and the water temp map in Outlook</p>
+        </section>
+        <section id="pp-metrics" aria-labelledby="pp-metrics-heading">
+          <h2 id="pp-metrics-heading">14. Usage measurement</h2>
+          <p>To improve the app, we send counts of how often features are used (creating a Game Plan, adding catches from photos, seeing new-feature notices, and so on) to our server in a form that doesn't identify you. We also send counts for Game Plans (opened, created, set as a planned trip, removed from plans, started a trip from a plan, viewed Game Plan Check) and notices (seen, tapped). All are daily counts and aren't linked to you. Catch content, locations, and photos aren't sent. We don't use this information for ads or for any analytics service other than our own.</p>
+        </section>
+        <section id="pp-permission" aria-labelledby="pp-permission-heading">
+          <h2 id="pp-permission-heading">15. Why the app asks for permissions</h2>
+          <table class="def-table">
+            <thead><tr><th scope="col">Permission</th><th scope="col">Why</th></tr></thead>
+            <tbody>
+              <tr><td>Photo library (iPhone)</td><td>Needed to choose photos when you log a catch. The photo's date, time, and location (Exif) are used as starting values. Also used to save catch photos you take to your photo library. The app asks to read your photo library when you use Find Photos on the trip screen. Photo data isn't sent to our servers.</td></tr>
+              <tr><td>Photo picker (Android)</td><td>The Android app doesn't use permission to read photos on your device. It uses Android's photo picker, and the app receives only the photos you choose. Photo locations don't reach the app this way, so when you log a catch from a chosen photo, you set where you caught it on the map. Photo data isn't sent to our servers.</td></tr>
+              <tr><td>Camera (iPhone and Android)</td><td>Needed to take a photo and log a catch right away. Photos you take are stored only on your device.</td></tr>
+              <tr><td>Location, while using the app (iPhone and Android)</td><td>Needed to record catch locations accurately on the map, show your location on the map, and record trip tracks. The app uses location after you close the screen only while recording a trip (see "Location and tracks"). The location where you take a photo becomes the catch location and is used as described in "What we send to get sea conditions." On Android, the app asks for precise and approximate location. You can log catches without allowing location.</td></tr>
+              <tr><td>Location, always (iPhone)</td><td>Used to detect departures and start recording automatically. The app asks only when you turn on automatic departure detection in Settings (off by default). The Android app doesn't ask for location access when the app isn't in use.</td></tr>
+              <tr><td>Notifications (iPhone and Android)</td><td>Used for trip alerts, Go / No-go changes for a planned trip, and on-the-water alerts (Fleet Chart Plus). On iPhone, also used to tell you when automatic departure detection starts or ends a recording. On Android, also used to show that a trip is being recorded (asked the first time you record on Android 13 or later; you can record without allowing it). Notifications are created on your device and aren't sent from our servers.</td></tr>
+              <tr><td>Microphone and speech recognition (iPhone and Android)</td><td>Used to enter latitude and longitude by voice. Recognition runs only on your device. Neither your voice nor the recognized text is sent to Apple, Google, or our servers. On devices that can't recognize speech on the device, the microphone button isn't shown. On Android, available on Android 12 or later, and the app asks the first time you tap the microphone button.</td></tr>
+            </tbody>
+          </table>
+          <p class="en-todo">To confirm: Notification types in the U.S. version</p>
+        </section>
+        <section id="pp-feedback" aria-labelledby="pp-feedback-heading">
+          <h2 id="pp-feedback-heading">16. Sending feedback</h2>
+          <p>If you send feedback from Send Feedback in the app, the following is sent to our server:</p>
+          <ul>
+            <li>Your message and its type</li>
+            <li>Your reply email address (only if you enter it)</li>
+            <li>Diagnostic information (only if you turn on Include Diagnostics: app version, OS version, device model, and number of records)</li>
+          </ul>
+          <p>What you send is stored on our server and emailed to us. We use it only to reply and to improve the app. To prevent excessive sending from the same device, we also store a non-reversible value made from your IP address. We don't store the IP address itself.</p>
+        </section>
+        <section id="pp-backup" aria-labelledby="pp-backup-heading">
+          <h2 id="pp-backup-heading">17. Backup and sync</h2>
+          <ul>
+            <li>On iPhone, the app doesn't sync with iCloud. Your records stay on your device (My Points are stored on our server and can be used on several devices; see "Saving My Points"). You can export a backup (JSON, or a zip with photos and tracks) from Data in Settings. You pass the exported file on with the iOS share sheet and choose where to save it yourself. The app doesn't send it anywhere.</li>
+            <li>On Android, Android's automatic backup backs up your records and settings to your Google Account (My Points are stored on our server; see "Saving My Points"). Photos and track lines aren't included (if you restore from an automatic backup, trip distance and fishing time remain, but track lines don't appear on the map). You can export a backup (JSON, or a zip with photos and tracks) from Data in Settings and pass it on with the Android share sheet. The app doesn't send it anywhere.</li>
+          </ul>
+          <p>In both cases, nothing reaches us (except saved My Points).</p>
+        </section>
+        <section id="pp-ads" aria-labelledby="pp-ads-heading">
+          <h2 id="pp-ads-heading">18. Third parties, ads, and analytics</h2>
+          <p>The app doesn't show ads and doesn't include outside analytics services. Usage counts are sent only to our server, as described in "Usage measurement." However, for the Android app installed from Google Play, Google Play may collect crash logs and app performance statistics and provide them to developers (this is part of how Google Play works; see <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>).</p>
+          <p>We don't sell or provide catch data or personal information to third parties, except for the sending described in "What we send to get sea conditions," "What we send for Statistics," "Map display," "Place names," "Fleet Chart Plus and AI features," "In season and how-to information," "Filling in water temp automatically," "App authenticity checks," and "Weather, wind, and wave forecasts."</p>
+          <p>We do not sell your personal information. We do not share it for targeted advertising based on your activity across other companies' websites or apps.</p>
+          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): add the Outlook data flows to this list</p>
+          <h3 id="pp-dnt">Do Not Track</h3>
+          <p>Fleet Chart does not track you across other companies' websites or apps, and it does not show ads. Because of this, the app and this website work the same way whether or not your browser or device sends a Do Not Track signal.</p>
+          <p>This website counts page views with Cloudflare Web Analytics, which does not use cookies. It also saves the language you choose (English or Japanese) in your browser, so the site opens in that language next time. This website loads fonts from Google Fonts to display text. When it does, your IP address is sent to Google.</p>
+        </section>
+        <section id="pp-https" aria-labelledby="pp-https-heading">
+          <h2 id="pp-https-heading">19. Encryption</h2>
+          <p>All communication with outside services is encrypted (HTTPS).</p>
+        </section>
+        <section id="pp-delete" aria-labelledby="pp-delete-heading">
+          <h2 id="pp-delete-heading">20. Reviewing, changing, and deleting your information</h2>
+          <p>Your catches, photos, and tracks are stored on your device. You can view, edit, and delete them in the app. Deleting the app also deletes these records from your device.</p>
+          <p>You can view, edit, and delete your My Points in the app. To delete all My Points and other data linked to your user number on our server, use Delete All Server Data in the app's Settings. This cannot be undone. Deleting the app does not delete data on our server.</p>
+          <p>To delete feedback you sent, please email <a href="mailto:support@margheritaworks.com">support@margheritaworks.com</a>.</p>
+          <!-- 州法の 1 文（戦略 17:15。Gemini を通す前の新しい文） -->
+          <p>We will not treat you differently for asking to know or delete your information. We will respond to your request within 45 days.</p>
+        </section>
+        <section id="pp-source" aria-labelledby="pp-source-heading">
+          <h2 id="pp-source-heading">21. Data sources and disclaimer</h2>
+          <p>The app uses data from NOAA, NWS, USGS, BOEM, BSEE, NASA/JPL, Copernicus Sentinel, and other sources. See <a href="/en/data-sources/">Data sources</a> for the full list and attributions.</p>
+          <p>The app is not for navigation, safety, commercial fishing, or other professional decisions.</p>
+        </section>
+        <section id="pp-changes" aria-labelledby="pp-changes-heading">
+          <h2 id="pp-changes-heading">22. Changes to this policy</h2>
+          <p>If we change this policy, we will update the "Last updated" date on this page. If the change is significant, we will also let you know in the app.</p>
+          <p>The latest version is always available on this page. The updated policy applies from the "Last updated" date.</p>
+        </section>
+        <section id="pp-contact" aria-labelledby="pp-contact-heading">
+          <h2 id="pp-contact-heading">23. Contact</h2>
+          <p>If you have questions about this policy or the app, please contact us:</p>
+          <p>Margherita Works<br /><a href="mailto:support@margheritaworks.com">support@margheritaworks.com</a></p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" style="margin-top: var(--section-gap);" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__row">
+      <a href="/en/" class="brand brand--footer" aria-label="Fleet Chart home">
+        <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+        <span class="brand__name">Fleet Chart</span>
+      </a>
+      <nav class="site-footer__links" aria-label="Footer navigation">
+        <a href="/en/">SUPPORT</a>
+        <a href="/en/privacy/">PRIVACY</a>
+        <a href="/en/terms/">TERMS</a>
+        <a href="/en/data-sources/">DATA SOURCES</a>
+        <a href="/en/#contact">CONTACT</a>
+        <a href="https://margheritaworks.com/">MARGHERITA WORKS</a>
+        <a href="/privacy/" class="lang-switch" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+      </nav>
+    </div>
+    <p class="site-footer__copy" style="margin:0 0 6px;">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <!-- 下書き（Gemini の添削前）：Apple の商標の一文（戦略 14:35 の答え 14） -->
+    <p class="site-footer__copy" style="margin:0 0 6px;">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+    <div class="site-footer__copy">© 2026 Margherita Works ／ <a href="mailto:support@margheritaworks.com" style="color:inherit;">support@margheritaworks.com</a></div>
+  </div>
+</footer>
+
+<script defer src="/assets/js/store-src.js?v=2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ede13281e7b5473dad0fcfdd10a4c235"}'></script>
+</body>
+</html>

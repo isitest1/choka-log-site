@@ -25,6 +25,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/faq/" />
   </url>
   <url>
+    <loc>https://chokalog.margheritaworks.com/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://chokalog.margheritaworks.com/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://chokalog.margheritaworks.com/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/terms/" />
+  </url>
+  <url>
+    <loc>https://chokalog.margheritaworks.com/en/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/terms/" />
+  </url>
+  <url>
     <loc>https://chokalog.margheritaworks.com/data-sources/</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/data-sources/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/data-sources/" />
@@ -38,7 +62,5 @@
   </url>
   <url><loc>https://chokalog.margheritaworks.com/analysis/</loc></url>
   <url><loc>https://chokalog.margheritaworks.com/kaichozu/</loc></url>
-  <url><loc>https://chokalog.margheritaworks.com/privacy/</loc></url>
-  <url><loc>https://chokalog.margheritaworks.com/terms/</loc></url>
   <url><loc>https://chokalog.margheritaworks.com/tokushoho/</loc></url>
 </urlset>
