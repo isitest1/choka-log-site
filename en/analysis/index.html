@@ -93,6 +93,53 @@
     .badge-legend li { display: flex; gap: 10px; align-items: baseline; font-size: var(--text-body); line-height: 1.8; }
     .badge-legend .b { font-weight: 700; color: var(--color-deep-orange); flex: 0 0 auto; }
   </style>
+  <!-- JSON-LD（en_jsonld.py が作る。手で直さない） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://margheritaworks.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Fleet Chart",
+            "item": "https://chokalog.margheritaworks.com/en/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "How to read Statistics",
+            "item": "https://chokalog.margheritaworks.com/en/analysis/"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "How to read Statistics — As your log grows, you start to see your own winning patterns.",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "Margherita Works"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Margherita Works",
+          "url": "https://margheritaworks.com/"
+        },
+        "mainEntityOfPage": "https://chokalog.margheritaworks.com/en/analysis/"
+      }
+    ]
+  }
+  </script>
+  <!-- /JSON-LD -->
 </head>
 <body>
 

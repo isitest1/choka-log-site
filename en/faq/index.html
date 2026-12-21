@@ -28,6 +28,436 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/site.css?v=4.0a" />
+  <!-- JSON-LD（en_jsonld.py が作る。手で直さない） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://margheritaworks.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Fleet Chart",
+            "item": "https://chokalog.margheritaworks.com/en/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "FAQ",
+            "item": "https://chokalog.margheritaworks.com/en/faq/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Fleet Chart free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fleet Chart is free to start. The map, tracks, Statistics, Catch Book, Outlook and the basic Game Plan are free with no limits. AI Reviews are free for your first 3, and Game Plan Check is free for your first 1. After that, more Reviews and Game Plan Checks, plus Bulk Reviews, monthly reports, trip alerts, on-the-water alerts, the detailed Fleet Map (exact spots and monthly boat activity), Recent Fleets, My Points, Go Here, and Sea Now come with Fleet Chart Plus ($59.99/year or $7.99/month, auto-renewing). Your 7-day free trial starts automatically when you install the app."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What's free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The map, tracks, Statistics, Catch Book, Outlook, water temp filled in automatically, In season, catches filled in from photos, and areas on the Fleet Map (approximate areas and boat activity) are free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Plus add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With Plus, you can create an AI Review for every trip and use Game Plan Check. You also get trip alerts before a planned trip, Bulk Reviews of several trips, monthly reports, and on-the-water alerts. On the map, you get Recent Fleets (boats seen in satellite images from recent clear days, by image date), My Points saved from a long press or from fleet spots, Go Here (a straight line with bearing and distance), and Sea Now (wind, waves, tide, depth, water temp and seafloor type at a spot)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a free trial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Your 7-day free trial of the detailed Fleet Map and Recent Fleets starts automatically when you install the app. You won't be charged when it ends. Your first 3 AI Reviews and your first Game Plan Check are also free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are free uses counted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An AI Review counts only when it's created successfully. Failed attempts and re-creating a Review don't count. You can see the basic Game Plan (best times, depth range, rig and technique) with no limits. Only the detailed check is limited to your first one. Deleting and reinstalling the app doesn't reset your free uses."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel? Will I lose my log or Reviews?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On iPhone, go to Settings > your name > Subscriptions. On Android, go to Subscriptions in Google Play. You can also open it from Manage Plan in the app's Settings. If you cancel, your catches, trips, tracks, photos, Catch Book and Statistics stay. Reviews, Bulk Reviews and monthly reports you already have stay, and you can still read them. You can't create new ones, except within any free uses you have left."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Plus the same on iPhone and Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Features, free access, and prices are the same on iPhone and Android. You pay through the App Store or Google Play separately, and each manages its own subscription."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there ads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There are no ads, and no one-time or consumable in-app purchases."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the Fleet Map?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Fleet Map finds places where boats were seen again and again in two years of images from Sentinel-2, a European Earth-observation satellite, and shows them on the map. Recent Fleets shows boats seen in satellite images from recent clear days, by image date. These are places estimated from satellite images. They show where boats were, not what was caught. Not for navigation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which waters does the Fleet Map cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "U.S. coastal waters, in 29 areas. When an area is ready, it appears in the app without an update."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the Fleet Map work on Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The Fleet Map works on Android the same as on iPhone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How often are Recent Fleets updated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Recent Fleets shows boats seen in satellite images from recent clear days, by image date. Cloudy days don't show boats, so updates don't come at regular intervals. How far back it looks depends on the waters, 14 to 30 days. The newer the image, the larger the dot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Did someone share these spots?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. No one shared these spots. The satellites just saw them. Fleet Chart doesn't show other users' catches or locations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Outlook decide Go / No-go?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Go / No-go compares the forecast for your home port with your own limits for wind and seas. You can set your limits in the app. The decision to go out is always yours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do alerts and forecasts come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Marine alerts and the marine forecast come from the NOAA National Weather Service (NWS). When an alert is in effect, it's pinned to the top of Outlook. The forecast is shown in its original wording. Buoy readings come from the NOAA National Data Buoy Center."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Outlook show what's biting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Fleet Chart doesn't collect catch reports. In season shows what's typical for the month in your waters. It's not a catch report."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I check fishing rules?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fleet Chart doesn't show fishing rules. Outlook links to the official state and federal pages for your waters. Always check the official rules before you go."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I log a photo that has no location?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. If a photo has no location, drag the map to set where you caught it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is depth filled in automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It comes from seafloor depth data at the place you caught the fish. If you change it to the depth you read on your fish finder, your value is saved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is species ID?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In most cases, you can use it as is. Similar-looking species can be mixed up. If it's wrong, tap a suggestion to choose again. You can also let us know from the catch screen when it's wrong. Your photo isn't sent. We use your feedback to improve species ID."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my photos sent anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Species ID, finding fish photos taken during your trip, and making share images all happen on your phone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I skip the species?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If species ID is confident, the species is filled in with an \"estimated\" mark. If not, it's left blank. The mark goes away when you choose a species yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What goes into the Catch Book?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only species you've actually caught. There are no empty slots for fish you haven't caught. For each species, you can see your personal best history, the months you caught it, size distribution, where you caught it and the conditions when you did. You can also see In season and how to fish for it in your waters (depth, technique and rig). Some species don't have how-to information yet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does the how-to information come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It comes from our own database of how to fish for each species in each coastal region. If there's little information for your waters, the app says so. If a species isn't in the database, the app says there's no information for it yet. AI doesn't write how-to information on the spot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to catches with no species?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They show at the top of the Catch Book as catches with no species yet. Choose from the suggestions there to name them all at once."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I delete a catch, or just remove its photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use Delete This Catch on the catch screen to delete it. Use Remove Photo to keep the catch and remove only the photo. Either way, the original photo in your phone's photo library isn't deleted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add past trips?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The date and time are set from the photo, and you can change them later. You can also enter a catch by hand without a photo, or add a photo taken outside the trip time to a trip by choosing the date and place."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add photos in bulk after a trip?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Tap Find Photos on the trip screen to find fish photos taken during the trip and list them as catches. Up to 50 are shown at a time, in the order they were taken. Tap Find Photos again after adding them to see the rest. None are selected at first, so select only the ones you want to add. Photos are analyzed on your phone and aren't sent anywhere."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I change units?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Depth is shown in feet, weight in pounds, temperature in °F, wind in knots and fish length in inches. Distance is shown in nautical miles by default, and you can switch to statute miles in Settings. Coordinates can be shown in degrees and minutes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I enter coordinates by voice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. On the map, enter a latitude and longitude to jump to that point. You can say it in English, too."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is sent to the AI? Is my spot sent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The latitude and longitude of your catches, your tracks, photos and note text are not sent. We send only facts calculated on your phone, such as the area, date, time, depth, tide, seafloor type, species, size and count. For a trip Review, we also send the area name you gave and a grid square about 10 km (about 6 miles) across. These are used only to write the text and aren't saved on our server. See the Privacy Policy for details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my track sent anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your track is saved only on your device and isn't sent anywhere, except in two cases. For a trip with no catches, one point of the track (where you first fished, or the first point) is sent to a weather service (Open-Meteo) to get that day's weather. When Statistics looks up seafloor type, reefs and wrecks, the track points themselves aren't sent. Only the rough areas the track passed through (grid squares about 20 km, or about 12 miles, across) are sent to our server. See the Privacy Policy for details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to allow location \"Always\"?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. \"While Using the App\" is enough to record. Your track keeps recording with the screen off. \"Always\" is needed only for the setting that detects when you leave port and starts recording automatically (off by default)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much battery does it use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Recording uses location the whole time, so it uses battery. You can record your track with the screen off. On long trips, we recommend bringing a spare battery."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the app closes while recording?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The next time you open the app, it continues recording the same trip. Recording ends automatically 12 hours after it starts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to My Points if I cancel Plus?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your My Points aren't deleted. You can still view and delete them. Points saved from the Fleet Map are shown at an approximate location."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I keep My Points when I get a new phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On iPhone, yes. My Points are also saved on our server, and with iCloud Keychain you can restore them on a new iPhone or after reinstalling. On Android, restore them from a backup you exported from Data in Settings. No account is needed, and we don't ask for your name or email address. To delete all My Points saved on our server, use Delete All Server Data in the app's Settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You can use the app without signing up or giving an email address or personal information. You buy Fleet Chart Plus through the App Store or Google Play."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I move my log to a new phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. On iPhone, export Back Up with Photos (zip) from Data in Settings, then choose Restore from Backup on the new iPhone. Photos and tracks move too. Restoring only adds records you don't have yet, so it doesn't overwrite what's there. The iPhone app doesn't sync with iCloud, so export a backup before you switch phones. On Android, Back Up with Photos (zip) works the same way. Android's automatic backup also carries over your records and settings (but not photos or track lines)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I move records between iPhone and Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Export Back Up with Photos (zip) from Data in Settings and open it in the app on the new phone. Photos and tracks come along. To move everything, use a full backup. To send just one trip, share the trip."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Logging and viewing catches, recording tracks and species ID work offshore with no signal. Maps you've viewed before, and areas you downloaded in advance from Map Data in Settings, also work offline. You can read Reviews and Game Plans you already have. Getting tide, wind and seafloor data, updating Outlook, creating Reviews and Game Plans, and loading In season and how-to information need an internet connection. Water temp is filled in automatically when you're back online."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it show nautical charts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Fleet Chart doesn't show nautical charts for navigation. It shows contours and estimated depth, and you can add seafloor type, reefs, wrecks and obstructions, lights and buoys, danger zones, military areas, submarine cables, offshore platforms, state and federal boundaries, and fleet spots. Small features may not be shown exactly. Not for navigation. Always use official charts and your own instruments for navigation and safety."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does the seafloor and reef data come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Seafloor type, wrecks and obstructions are derived from NOAA Office of Coast Survey ENC Direct to GIS. Artificial reefs come from NOAA, BOEM and state agencies. See Data sources for the full list."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a share image show where I caught it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A share image shows the species, size, depth, water temp, tide and so on, but not where you caught it. Share images are made on your phone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I see or share other people's catches?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There's no way to see other people's catches. You can share the day's trip as a file with people on the same boat. See Share the day with your crew."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I can't open a trip file I received.",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On iPhone, don't tap the file. Open the share menu and choose Import to Fleet Chart. In Messages, long-press the file and choose Share to find it. Then open Fleet Chart to confirm the import. If you can't find it, save the file to the Files app, then choose it from Settings > Import Shared Trip File in Fleet Chart."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What's in a trip file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The day's catches, photos, track and notes. It also includes where you caught them, so choose who you send it to carefully. AI Reviews aren't included."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Statistics doesn't show any trends.",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Trends appear once you have at least 5 catches and 2 trips. They may also not appear until tide and wind data have been fetched. You can check the status in Settings > Data. See How to read Statistics for details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many notifications will I get? Can I turn them off?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If the Go / No-go for a planned trip gets worse, you're told once for the same change. With Plus, on-the-water alerts come at most once a week for days that match your best conditions, and at most twice per trip when you move out of the Game Plan's depth range. With Plus, if the forecast changes a lot for a day you planned a trip, you're told once, after 6 PM the day before. You can turn each of these on or off in Outlook, the Game Plan screen or the app's Settings. You can also turn off all notifications from the app in your phone's settings."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <!-- /JSON-LD -->
 </head>
 <body>
 
