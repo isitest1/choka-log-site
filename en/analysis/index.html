@@ -6,7 +6,7 @@
   <!-- 言語の振り分け（4.0）：人が切り替えで選んだ言語があればそれに、無ければブラウザーの言語（ja なら日本語、それ以外は英語）に合わせて、相手のページへ移る。検索のロボットは振り分けない。日英の組のページだけに置く -->
   <script>(function(){try{var K='chokalog.lang',P=location.pathname,cur=/^\/en(\/|$)/.test(P)?'en':'ja';function alt(l){return l==='en'?'/en'+P:(P.replace(/^\/en(?=\/|$)/,'')||'/');}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;var l=a.getAttribute('data-lang');try{localStorage.setItem(K,l);}catch(_){}if(location.hash&&a.getAttribute('href').indexOf('#')<0)a.href=alt(l)+location.hash;},true);if(/bot|crawl|spider|slurp|mediapartners|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent||''))return;var w=null;try{w=localStorage.getItem(K);}catch(_){}if(w!=='ja'&&w!=='en'){var L=(navigator.languages&&navigator.languages[0])||navigator.language||'';w=/^ja\b/i.test(L)?'ja':'en';}if(w!==cur)location.replace(alt(w)+location.search+location.hash);}catch(_){}})();</script>
   <!-- 4.0 の英語のページ（米国の利用者向け）。英文は下書き（Gemini の添削前）。灰色の点線の枠は段階 5・iOS の確定で埋める所（本番の前に消す）。添削前の文で本番に出さない -->
-  <title>How to read Statistics | Fleet Chart</title>
+  <title>How to Read Statistics | Fleet Chart</title>
   <meta name="description" content="How to read Statistics in Fleet Chart. As your log grows, your own patterns, like tide stage, time of day, and depth with seafloor type, appear as per-hour multipliers." />
   <link rel="canonical" href="https://chokalog.margheritaworks.com/en/analysis/" />
   <link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/analysis/" />
@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://chokalog.margheritaworks.com/en/analysis/" />
-  <meta property="og:title" content="How to read Statistics | Fleet Chart" />
+  <meta property="og:title" content="How to Read Statistics | Fleet Chart" />
   <meta property="og:description" content="How to read Statistics in Fleet Chart. As your log grows, your own patterns, like tide stage, time of day, and depth with seafloor type, appear as per-hour multipliers." />
   <meta property="og:image" content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
   <meta property="og:locale" content="en_US" />
@@ -258,7 +258,7 @@
           <p>See whether your catches cluster at <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[dawn, morning, midday, afternoon, or dusk]</span>. Even if you're sure mornings are best, you may find you actually catch more at midday.</p>
           <h3 style="font-size:var(--text-subheading); font-weight:700; margin:32px 0 12px;">Depth and seafloor together</h3>
           <div class="insight-quote"><strong><span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[Falling tide]</span> plus <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[depth range, ft]</span> is even more productive than <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[falling tide]</span> alone</strong><span class="meta">×2.4 per hour · 8 catches</span></div>
-          <p>By combining depth and seafloor type (sand, rock, mud, and so on, filled in automatically from public data), you can see which depths and bottoms you catch fish in. It also finds combinations that work especially well when two conditions overlap.</p>
+          <p>By combining depth and seafloor type (sand, rock, mud, and so on, filled in automatically from public data), you can see which depths and seafloor types you catch fish on. It also finds combinations that work especially well when two conditions overlap.</p>
           <h3 style="font-size:var(--text-subheading); font-weight:700; margin:32px 0 12px;">Best conditions by species</h3>
           <div class="insight-quote"><strong><span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[Species A]</span> is productive on a <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[rising tide]</span></strong></div>
           <div class="insight-quote"><strong><span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[Species B]</span> is productive at <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[dawn]</span></strong></div>
@@ -300,10 +300,9 @@
           <h3 style="font-size:var(--text-subheading); font-weight:700; margin:32px 0 12px;">Evidence screen</h3>
           <p>This is the part we most want you to read.</p>
           <div class="insight-quote">
-            <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[Falling tide]</span> was 33% of your time on the water, but 42% of your catches came on <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[a falling tide]</span>. That's ×1.8 per hour.
-            <span class="meta">Allowing for variation, ×1.3 to ×2.2</span>
+            <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[Falling tide]</span> was 33% of your time on the water, but 42% of your catches came on <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[a falling tide]</span>. That's ×1.3 per hour.
+            <span class="meta">Allowing for variation, ×0.9 to ×1.7</span>
           </div>
-          <p class="en-todo">To confirm: Numbers in this example: 42% ÷ 33% is about ×1.3, not ×1.8 (the Japanese page has the same numbers)</p>
           <p>This one sentence is the whole idea behind Statistics. The matching catches are listed below it. Tap View on map to see where each catch came from.</p>
           <figure class="shot">
             <img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" loading="lazy" width="300" />
@@ -345,9 +344,9 @@
           <p><strong>Tap Start Trip when you leave port.</strong> Tap the button at the <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[top left]</span> of the map, and the app records your track until you return. With a track, spot conditions are counted by the time you were actually fishing. If you forget, you can still log catches as usual.</p>
           <p><strong>Log catches on the spot.</strong> Just take a photo with the camera at the bottom center of the screen, and the location, time, species, depth, and the tide, wind, waves, and seafloor type at the time are filled in automatically. If you log later, the location will be off, so taking the photo on the boat is best.</p>
           <p><strong>Fix the depth if you have your fish finder's reading.</strong> Depth is filled in automatically from seafloor elevation data, but if you saw a reading on your fish finder, enter it. It makes Statistics more accurate.</p>
-          <p><strong>Log skunked days as trips too.</strong> In the Log tab, use Add past trip to log days you didn't catch anything. Knowing when you didn't catch fish makes the productive conditions more accurate.</p>
+          <p><strong>Log skunked days as trips too.</strong> In the Log tab, use Add Past Trip to log days you didn't catch anything. Knowing when you didn't catch fish makes the productive conditions more accurate.</p>
           <p><strong>Name areas the way you call them.</strong> Areas are created automatically, but you can rename them in Settings under Manage Areas. A name you recognize, like "my usual reef," makes the lines in Statistics easier to read.</p>
-          <p><strong>Confirm the species from the suggestions.</strong> Catches without a species can't be used for species trends. You can name unconfirmed catches all at once from <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[Confirm species]</span> in the Catch Book.</p>
+          <p><strong>Confirm the species from the suggestions.</strong> Catches without a species can't be used for species trends. You can name unconfirmed catches all at once from <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[Confirm Species]</span> in the Catch Book.</p>
           <figure class="shot">
             <img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" loading="lazy" width="300" />
             <figcaption>The trip screen: distance, fishing time, drift speed, a map with your track, and a timeline from leaving port to returning.</figcaption>
