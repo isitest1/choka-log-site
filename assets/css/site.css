@@ -2696,3 +2696,6 @@ details.more[open] > summary { margin-bottom: 8px; }
 .import-steps--plain h4::before { content: none; }
 .import-steps--plain { margin-top: 12px; }
 @media (min-width: 768px) { .import-steps--plain p { margin-left: 0; } }
+
+/* 12/21：トップの取り込みの写真 4 枚を、スマホの幅でも 1 段に並べる（72px×4＋間 8px×3 が 2px はみ出して 2 段になっていた） */
+@media (max-width: 767px) { #import-steps { gap: 6px; } }
