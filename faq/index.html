@@ -3,9 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 言語の振り分け（4.0）：人が切り替えで選んだ言語があればそれに、無ければブラウザーの言語（ja なら日本語、それ以外は英語）に合わせて、相手のページへ移る。検索のロボットは振り分けない。日英の組のページだけに置く -->
+  <script>(function(){try{var K='chokalog.lang',P=location.pathname,cur=/^\/en(\/|$)/.test(P)?'en':'ja';function alt(l){return l==='en'?'/en'+P:(P.replace(/^\/en(?=\/|$)/,'')||'/');}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;var l=a.getAttribute('data-lang');try{localStorage.setItem(K,l);}catch(_){}if(location.hash&&a.getAttribute('href').indexOf('#')<0)a.href=alt(l)+location.hash;},true);if(/bot|crawl|spider|slurp|mediapartners|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent||''))return;var w=null;try{w=localStorage.getItem(K);}catch(_){}if(w!=='ja'&&w!=='en'){var L=(navigator.languages&&navigator.languages[0])||navigator.language||'';w=/^ja\b/i.test(L)?'ja':'en';}if(w!==cur)location.replace(alt(w)+location.search+location.hash);}catch(_){}})();</script>
   <title>よくある質問｜釣果ログ</title>
   <meta name="description" content="釣果ログ（iPhone版・Android版）のよくある質問。料金と釣果ログ プラス、釣況、船団マップ、マイポイント、記録と写真、位置情報、機種変更など。" />
   <link rel="canonical" href="https://chokalog.margheritaworks.com/faq/" />
+  <link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/faq/" />
+  <link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/faq/" />
+  <link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/faq/" />
 
   <!-- OGP -->
   <meta property="og:type"        content="article" />
@@ -482,6 +487,7 @@
       <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
       <span class="brand__name">釣果ログ</span>
     </a>
+    <a href="/en/faq/" class="lang-switch lang-switch--bar" data-lang="en" hreflang="en" lang="en">English</a>
 
     <nav class="site-header__nav" aria-label="メインナビゲーション">
       <a href="/#map"      class="nav-link">地図</a>
@@ -489,6 +495,7 @@
       <a href="/#features" class="nav-link">機能</a>
       <a href="/faq/"      class="nav-link">よくある質問</a>
       <a href="/#contact"  class="nav-link">お問い合わせ</a>
+      <a href="/en/faq/" class="lang-switch" data-lang="en" hreflang="en" lang="en">English</a>
       <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary" aria-label="App Store でダウンロード">App Store で見る →</a>
       <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary" aria-label="Google Play でダウンロード">Google Play で見る →</a>
     </nav>
@@ -1118,6 +1125,7 @@
         <a href="/data-sources/">DATA SOURCE</a>
         <a href="/#contact">CONTACT</a>
         <a href="https://map.margheritaworks.com/" target="_blank" rel="noopener">全国の海底の地図</a>
+        <a href="/en/faq/" class="lang-switch" data-lang="en" hreflang="en" lang="en">English</a>
       </nav>
     </div>
     <div class="site-footer__copy">

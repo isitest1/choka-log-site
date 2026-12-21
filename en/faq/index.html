@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 言語の振り分け（4.0）：人が切り替えで選んだ言語があればそれに、無ければブラウザーの言語（ja なら日本語、それ以外は英語）に合わせて、相手のページへ移る。検索のロボットは振り分けない。日英の組のページだけに置く -->
+  <script>(function(){try{var K='chokalog.lang',P=location.pathname,cur=/^\/en(\/|$)/.test(P)?'en':'ja';function alt(l){return l==='en'?'/en'+P:(P.replace(/^\/en(?=\/|$)/,'')||'/');}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;var l=a.getAttribute('data-lang');try{localStorage.setItem(K,l);}catch(_){}if(location.hash&&a.getAttribute('href').indexOf('#')<0)a.href=alt(l)+location.hash;},true);if(/bot|crawl|spider|slurp|mediapartners|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent||''))return;var w=null;try{w=localStorage.getItem(K);}catch(_){}if(w!=='ja'&&w!=='en'){var L=(navigator.languages&&navigator.languages[0])||navigator.language||'';w=/^ja\b/i.test(L)?'ja':'en';}if(w!==cur)location.replace(alt(w)+location.search+location.hash);}catch(_){}})();</script>
+  <!-- 4.0 の英語のページ（米国の利用者向け）。英文は Gemini の添削済み（17:05）。FAQPage の構造化データは、仮の枠が埋まってから足す -->
+  <title>FAQ | Fleet Chart</title>
+  <meta name="description" content="Answers about Fleet Chart: pricing and Fleet Chart Plus, the Fleet Map and Recent Fleets, Outlook, logging catches, units, privacy and more." />
+  <link rel="canonical" href="https://chokalog.margheritaworks.com/en/faq/" />
+  <link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/faq/" />
+  <link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/faq/" />
+  <link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/faq/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://chokalog.margheritaworks.com/en/faq/" />
+  <meta property="og:title" content="FAQ | Fleet Chart" />
+  <meta property="og:description" content="Answers about Fleet Chart: pricing and Fleet Chart Plus, the Fleet Map and Recent Fleets, Outlook, logging catches, units, privacy and more." />
+  <meta property="og:image" content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:site_name" content="Fleet Chart" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=4.0a" />
+</head>
+<body>
+
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+    <a href="/en/" class="brand" aria-label="Fleet Chart home">
+      <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+      <span class="brand__name">Fleet Chart</span>
+    </a>
+    <a href="/faq/" class="lang-switch lang-switch--bar" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+    <nav class="site-header__nav" aria-label="Main navigation">
+      <a href="/en/#fleet" class="nav-link">Fleet Map</a>
+      <a href="/en/#outlook" class="nav-link">Outlook</a>
+      <a href="/en/#map" class="nav-link">Map</a>
+      <a href="/en/#review" class="nav-link">Review</a>
+      <a href="/en/#plus" class="nav-link">Plus</a>
+      <a href="/en/#share" class="nav-link">Share</a>
+      <a href="/en/faq/" class="nav-link">FAQ</a>
+      <a href="/en/#contact" class="nav-link">Contact</a>
+      <a href="/faq/" class="lang-switch" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+      <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
+      <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
+    </nav>
+    <details class="nav-toggle" aria-label="Open navigation">
+      <summary>☰ Menu</summary>
+      <nav class="nav-toggle__menu" aria-label="Mobile navigation">
+        <a href="/en/#fleet" class="nav-link">Fleet Map</a>
+        <a href="/en/#outlook" class="nav-link">Outlook</a>
+        <a href="/en/#map" class="nav-link">Map</a>
+        <a href="/en/#review" class="nav-link">Review</a>
+        <a href="/en/#plus" class="nav-link">Plus</a>
+        <a href="/en/#share" class="nav-link">Share</a>
+        <a href="/en/faq/" class="nav-link">FAQ</a>
+        <a href="/en/#contact" class="nav-link">Contact</a>
+        <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
+        <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="privacy-page-header" style="padding-top: 48px;">
+      <span class="label label--blue" style="display:block; margin-bottom:16px;">FAQ</span>
+      <h1 style="margin:0 0 12px; font-size:var(--text-display); font-weight:700; line-height:1.28;">Frequently asked questions</h1>
+    </div>
+  </div>
+  <section id="faq" class="section" aria-labelledby="faq-heading">
+    <div class="col-narrow">
+      <h2 id="faq-heading" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Frequently asked questions</h2>
+      <!-- 英文は Gemini の添削済み（戦略 2026-12-21 17:05。Q1・Q2・Q3・Q7 を直した）。灰色の点線の枠は、iOS の確定で埋める所（本番の前に消す） -->
+      <h3 class="faq-cat" style="margin:0 0 8px; font-size:var(--text-heading-sm); font-weight:700;">Pricing and Plus</h3>
+      <div class="faq-list">
+        <div class="faq-item" id="q1">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Is Fleet Chart free?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Fleet Chart is free to start. The map, tracks, Statistics, Catch Book, Outlook and the basic Game Plan are free with no limits. AI Reviews are free for your first 3, and Game Plan Check is free for your first 1. After that, more Reviews and Game Plan Checks, plus Bulk Reviews, monthly reports, trip alerts, on-the-water alerts, the detailed Fleet Map (exact spots and monthly boat activity), Recent Fleets, My Points, Go Here, and Sea Now come with Fleet Chart Plus ($59.99/year or $7.99/month, auto-renewing). Your 7-day free trial starts automatically when you install the app.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: Free and Plus features for the U.S. version; whether Go Here and Sea Now are in the trial</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q2">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">What's free?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">The map, tracks, Statistics, Catch Book, Outlook, water temp filled in automatically, In season, catches filled in from photos, and areas on the Fleet Map (approximate areas and boat activity) are free.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: Free and Plus features for the U.S. version</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q3">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">What does Plus add?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">With Plus, you can create an AI Review for every trip and use Game Plan Check. You also get trip alerts before a planned trip, Bulk Reviews of several trips, monthly reports, and on-the-water alerts. On the map, you get Recent Fleets (boats seen in satellite images from recent clear days, by image date), My Points saved from a long press or from fleet spots, Go Here (a straight line with bearing and distance), and Sea Now (wind, waves, tide, depth, water temp and seafloor type at a spot).<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: Game Plan Check daily limit; nearby fleet spots and target spots in the U.S. version</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q4">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Is there a free trial?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Yes. Your 7-day free trial of the detailed Fleet Map and Recent Fleets starts automatically when you install the app. You won't be charged when it ends. Your first 3 AI Reviews and your first Game Plan Check are also free.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: Whether Go Here and Sea Now are in the trial</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q5">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">How are free uses counted?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">An AI Review counts only when it's created successfully. Failed attempts and re-creating a Review don't count. You can see the basic Game Plan (best times, depth range, rig and technique) with no limits. Only the detailed check is limited to your first one. Deleting and reinstalling the app doesn't reset your free uses.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: What the basic Game Plan includes in the U.S. version</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q6">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">How do I cancel? Will I lose my log or Reviews?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">On iPhone, go to Settings &gt; your name &gt; Subscriptions. On Android, go to Subscriptions in Google Play. You can also open it from Manage Plan in the app's Settings. If you cancel, your catches, trips, tracks, photos, Catch Book and Statistics stay. Reviews, Bulk Reviews and monthly reports you already have stay, and you can still read them. You can't create new ones, except within any free uses you have left.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: Game Plan free range in the U.S. version</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q7">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Is Plus the same on iPhone and Android?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Yes. Features, free access, and prices are the same on iPhone and Android. You pay through the App Store or Google Play separately, and each manages its own subscription.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q8">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Are there ads?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">No. There are no ads, and no one-time or consumable in-app purchases.</div>
+          </details>
+        </div>
+      </div>
+      <h3 class="faq-cat" style="margin:48px 0 8px; font-size:var(--text-heading-sm); font-weight:700;">Fleet Map and Recent Fleets</h3>
+      <div class="faq-list">
+        <div class="faq-item" id="q9">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">What is the Fleet Map?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">The Fleet Map finds places where boats were seen again and again in two years of images from Sentinel-2, a European Earth-observation satellite, and shows them on the map. Recent Fleets shows boats seen in satellite images from recent clear days, by image date. These are places estimated from satellite images. They show where boats were, not what was caught. Not for navigation.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q10">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Which waters does the Fleet Map cover?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">U.S. coastal waters, in 29 areas. When an area is ready, it appears in the app without an update.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: Whether all 29 areas are ready at launch</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q11">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Does the Fleet Map work on Android?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Yes. The Fleet Map works on Android the same as on iPhone.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q12">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">How often are Recent Fleets updated?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Recent Fleets shows boats seen in satellite images from recent clear days, by image date. Cloudy days don't show boats, so updates don't come at regular intervals. How far back it looks depends on the waters, 14 to 30 days. The newer the image, the larger the dot.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: Last clear day heading</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q13">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Did someone share these spots?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">No. No one shared these spots. The satellites just saw them. Fleet Chart doesn't show other users' catches or locations.</div>
+          </details>
+        </div>
+      </div>
+      <h3 class="faq-cat" style="margin:48px 0 8px; font-size:var(--text-heading-sm); font-weight:700;">Outlook</h3>
+      <div class="faq-list">
+        <div class="faq-item" id="q14">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">How does Outlook decide Go / No-go?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Go / No-go compares the forecast for your home port with your own limits for wind and seas. You can set your limits in the app. The decision to go out is always yours.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: Values used for Go / No-go and the setting name</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q15">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Where do alerts and forecasts come from?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Marine alerts and the marine forecast come from the NOAA National Weather Service (NWS). When an alert is in effect, it's pinned to the top of Outlook. The forecast is shown in its original wording. Buoy readings come from the NOAA National Data Buoy Center.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q16">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Does Outlook show what's biting?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">No. Fleet Chart doesn't collect catch reports. In season shows what's typical for the month in your waters. It's not a catch report.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q17">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Where can I check fishing rules?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Fleet Chart doesn't show fishing rules. Outlook links to the official state and federal pages for your waters. Always check the official rules before you go.</div>
+          </details>
+        </div>
+      </div>
+      <h3 class="faq-cat" style="margin:48px 0 8px; font-size:var(--text-heading-sm); font-weight:700;">Logging catches</h3>
+      <div class="faq-list">
+        <div class="faq-item" id="q18">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Can I log a photo that has no location?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Yes. If a photo has no location, drag the map to set where you caught it.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q19">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Is depth filled in automatically?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Yes. It comes from seafloor depth data at the place you caught the fish. If you change it to the depth you read on your fish finder, your value is saved.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q20">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">How accurate is species ID?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">In most cases, you can use it as is. Similar-looking species can be mixed up. If it's wrong, tap a suggestion to choose again. You can also let us know from the catch screen when it's wrong. Your photo isn't sent. We use your feedback to improve species ID.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: In-app wording of the feedback button</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q21">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Are my photos sent anywhere?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">No. Species ID, finding fish photos taken during your trip, and making share images all happen on your phone.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q22">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">What happens if I skip the species?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">If species ID is confident, the species is filled in with an "estimated" mark. If not, it's left blank. The mark goes away when you choose a species yourself.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: In-app wording of the estimated mark</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q23">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">What goes into the Catch Book?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Only species you've actually caught. There are no empty slots for fish you haven't caught. For each species, you can see your personal best history, the months you caught it, size distribution, where you caught it and the conditions when you did. You can also see In season and how to fish for it in your waters (depth, technique and rig). Some species don't have how-to information yet.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: U.S. names and items for In season and how-to</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q24">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Where does the how-to information come from?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">It comes from our own database of how to fish for each species in each coastal region. If there's little information for your waters, the app says so. If a species isn't in the database, the app says there's no information for it yet. AI doesn't write how-to information on the spot.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: How the U.S. version shows little information</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q25">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">What happens to catches with no species?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">They show at the top of the Catch Book as catches with no species yet. Choose from the suggestions there to name them all at once.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: In-app wording</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q26">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Can I delete a catch, or just remove its photo?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Yes. Use Delete This Catch on the catch screen to delete it. Use Remove Photo to keep the catch and remove only the photo. Either way, the original photo in your phone's photo library isn't deleted.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: In-app button names</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q27">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Can I add past trips?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Yes. The date and time are set from the photo, and you can change them later. You can also enter a catch by hand without a photo, or add a photo taken outside the trip time to a trip by choosing the date and place.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q28">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Can I add photos in bulk after a trip?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Yes. Tap Find Photos on the trip screen to find fish photos taken during the trip and list them as catches. Up to 50 are shown at a time, in the order they were taken. Tap Find Photos again after adding them to see the rest. None are selected at first, so select only the ones you want to add. Photos are analyzed on your phone and aren't sent anywhere.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: In-app button name</span></div>
+          </details>
+        </div>
+      </div>
+      <h3 class="faq-cat" style="margin:48px 0 8px; font-size:var(--text-heading-sm); font-weight:700;">Units and coordinates</h3>
+      <div class="faq-list">
+        <div class="faq-item" id="q29">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Can I change units?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Yes. Depth is shown in feet, weight in pounds, temperature in °F, wind in knots and fish length in inches. Distance is shown in nautical miles by default, and you can switch to statute miles in Settings. Coordinates can be shown in degrees and minutes.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: Whether meters, kilograms and °C are available; setting name</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q30">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Can I enter coordinates by voice?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Yes. On the map, enter a latitude and longitude to jump to that point. You can say it in English, too.</div>
+          </details>
+        </div>
+      </div>
+      <h3 class="faq-cat" style="margin:48px 0 8px; font-size:var(--text-heading-sm); font-weight:700;">AI</h3>
+      <div class="faq-list">
+        <div class="faq-item" id="q31">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">What is sent to the AI? Is my spot sent?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">The latitude and longitude of your catches, your tracks, photos and note text are not sent. We send only facts calculated on your phone, such as the area, date, time, depth, tide, seafloor type, species, size and count. For a trip Review, we also send the area name you gave and a grid square about 10 km (about 6 miles) across. These are used only to write the text and aren't saved on our server. See the <a href="/en/privacy/">Privacy Policy</a> for details.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: What the U.S. AI receives; water temp rounding</span></div>
+          </details>
+        </div>
+      </div>
+      <h3 class="faq-cat" style="margin:48px 0 8px; font-size:var(--text-heading-sm); font-weight:700;">Tracks and location</h3>
+      <div class="faq-list">
+        <div class="faq-item" id="q32">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Is my track sent anywhere?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Your track is saved only on your device and isn't sent anywhere, except in two cases. For a trip with no catches, one point of the track (where you first fished, or the first point) is sent to a weather service (Open-Meteo) to get that day's weather. When Statistics looks up seafloor type, reefs and wrecks, the track points themselves aren't sent. Only the rough areas the track passed through (grid squares about 20 km, or about 12 miles, across) are sent to our server. See the <a href="/en/privacy/">Privacy Policy</a> for details.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: Whether the U.S. version sends the same</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q33">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Do I need to allow location "Always"?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">No. "While Using the App" is enough to record. Your track keeps recording with the screen off. "Always" is needed only for the setting that detects when you leave port and starts recording automatically (off by default).<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: iPhone-only note for departure detection</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q34">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">How much battery does it use?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Recording uses location the whole time, so it uses battery. You can record your track with the screen off. On long trips, we recommend bringing a spare battery.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q35">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">What if the app closes while recording?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">The next time you open the app, it continues recording the same trip. Recording ends automatically 12 hours after it starts.</div>
+          </details>
+        </div>
+      </div>
+      <h3 class="faq-cat" style="margin:48px 0 8px; font-size:var(--text-heading-sm); font-weight:700;">My Points</h3>
+      <div class="faq-list">
+        <div class="faq-item" id="q36">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">What happens to My Points if I cancel Plus?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Your My Points aren't deleted. You can still view and delete them. Points saved from the Fleet Map are shown at an approximate location.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q37">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Can I keep My Points when I get a new phone?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">On iPhone, yes. My Points are also saved on our server, and with iCloud Keychain you can restore them on a new iPhone or after reinstalling. On Android, restore them from a backup you exported from Data in Settings. No account is needed, and we don't ask for your name or email address. To delete all My Points saved on our server, use Delete All Server Data in the app's Settings.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: Delete All Server Data is a placeholder name</span></div>
+          </details>
+        </div>
+      </div>
+      <h3 class="faq-cat" style="margin:48px 0 8px; font-size:var(--text-heading-sm); font-weight:700;">Data and devices</h3>
+      <div class="faq-list">
+        <div class="faq-item" id="q38">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Do I need an account?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">No. You can use the app without signing up or giving an email address or personal information. You buy Fleet Chart Plus through the App Store or Google Play.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q39">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Can I move my log to a new phone?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Yes. On iPhone, export Back Up with Photos (zip) from Data in Settings, then choose Restore from Backup on the new iPhone. Photos and tracks move too. Restoring only adds records you don't have yet, so it doesn't overwrite what's there. The iPhone app doesn't sync with iCloud, so export a backup before you switch phones. On Android, Back Up with Photos (zip) works the same way. Android's automatic backup also carries over your records and settings (but not photos or track lines).<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: In-app button names</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q40">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Can I move records between iPhone and Android?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Yes. Export Back Up with Photos (zip) from Data in Settings and open it in the app on the new phone. Photos and tracks come along. To move everything, use a full backup. To send just one trip, share the trip.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q41">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Does it work offline?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Logging and viewing catches, recording tracks and species ID work offshore with no signal. Maps you've viewed before, and areas you downloaded in advance from Map Data in Settings, also work offline. You can read Reviews and Game Plans you already have. Getting tide, wind and seafloor data, updating Outlook, creating Reviews and Game Plans, and loading In season and how-to information need an internet connection. Water temp is filled in automatically when you're back online.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: How tides and Outlook work offline</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q42">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Can it show nautical charts?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">No. Fleet Chart doesn't show nautical charts for navigation. It shows contours and estimated depth, and you can add seafloor type, reefs, wrecks and obstructions, lights and buoys, danger zones, military areas, submarine cables, offshore platforms, state and federal boundaries, and fleet spots. Small features may not be shown exactly. Not for navigation. Always use official charts and your own instruments for navigation and safety.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q43">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Where does the seafloor and reef data come from?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Seafloor type, wrecks and obstructions are derived from NOAA Office of Coast Survey ENC Direct to GIS. Artificial reefs come from NOAA, BOEM and state agencies. See <a href="/en/data-sources/">Data sources</a> for the full list.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: Whether data is fetched through our servers</span></div>
+          </details>
+        </div>
+      </div>
+      <h3 class="faq-cat" style="margin:48px 0 8px; font-size:var(--text-heading-sm); font-weight:700;">Sharing</h3>
+      <div class="faq-list">
+        <div class="faq-item" id="q44">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Does a share image show where I caught it?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">No. A share image shows the species, size, depth, water temp, tide and so on, but not where you caught it. Share images are made on your phone.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q45">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Can I see or share other people's catches?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">There's no way to see other people's catches. You can share the day's trip as a file with people on the same boat. See <a href="/en/#share">Share the day with your crew</a>.</div>
+          </details>
+        </div>
+        <div class="faq-item" id="q46">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">I can't open a trip file I received.</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">On iPhone, don't tap the file. Open the share menu and choose Import to Fleet Chart. In Messages, long-press the file and choose Share to find it. Then open Fleet Chart to confirm the import. If you can't find it, save the file to the Files app, then choose it from Settings &gt; Import Shared Trip File in Fleet Chart.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: In-app wording</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q47">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">What's in a trip file?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">The day's catches, photos, track and notes. It also includes where you caught them, so choose who you send it to carefully. AI Reviews aren't included.</div>
+          </details>
+        </div>
+      </div>
+      <h3 class="faq-cat" style="margin:48px 0 8px; font-size:var(--text-heading-sm); font-weight:700;">Statistics and notifications</h3>
+      <div class="faq-list">
+        <div class="faq-item" id="q48">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">Statistics doesn't show any trends.</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">Trends appear once you have at least 5 catches and 2 trips. They may also not appear until tide and wind data have been fetched. You can check the status in Settings &gt; Data. See How to read Statistics for details.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: How to read Statistics page (not yet published)</span></div>
+          </details>
+        </div>
+        <div class="faq-item" id="q49">
+          <details>
+            <summary>
+              <h4 style="margin:0; font-size:inherit; font-weight:inherit;">How many notifications will I get? Can I turn them off?</h4>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">If the Go / No-go for a planned trip gets worse, you're told once for the same change. With Plus, on-the-water alerts come at most once a week for days that match your best conditions, and at most twice per trip when you move out of the Game Plan's depth range. With Plus, if the forecast changes a lot for a day you planned a trip, you're told once, after 6 PM the day before. You can turn each of these on or off in Outlook, the Game Plan screen or the app's Settings. You can also turn off all notifications from the app in your phone's settings.<span class="en-todo" style="display:block; margin:12px 0 0;">To confirm: NWS alert notifications; 6 PM in each time zone</span></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="margin-top: var(--section-gap);" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__row">
+      <a href="/en/" class="brand brand--footer" aria-label="Fleet Chart home">
+        <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+        <span class="brand__name">Fleet Chart</span>
+      </a>
+      <nav class="site-footer__links" aria-label="Footer navigation">
+        <a href="/en/">SUPPORT</a>
+        <a href="/en/privacy/">PRIVACY</a>
+        <a href="/en/terms/">TERMS</a>
+        <a href="/en/data-sources/">DATA SOURCES</a>
+        <a href="/en/#contact">CONTACT</a>
+        <a href="https://margheritaworks.com/">MARGHERITA WORKS</a>
+        <a href="/faq/" class="lang-switch" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+      </nav>
+    </div>
+    <p class="site-footer__copy" style="margin:0 0 6px;">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <!-- 下書き（Gemini の添削前）：Apple の商標の一文（戦略 14:35 の答え 14） -->
+    <p class="site-footer__copy" style="margin:0 0 6px;">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+    <div class="site-footer__copy">© 2026 Margherita Works ／ <a href="mailto:support@margheritaworks.com" style="color:inherit;">support@margheritaworks.com</a></div>
+  </div>
+</footer>
+
+<script defer src="/assets/js/store-src.js?v=2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ede13281e7b5473dad0fcfdd10a4c235"}'></script>
+</body>
+</html>
