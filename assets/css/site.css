@@ -2699,3 +2699,15 @@ details.more[open] > summary { margin-bottom: 8px; }
 
 /* 12/21：トップの取り込みの写真 4 枚を、スマホの幅でも 1 段に並べる（72px×4＋間 8px×3 が 2px はみ出して 2 段になっていた） */
 @media (max-width: 767px) { #import-steps { gap: 6px; } }
+
+/* 4.0（12/21）：英語のページ。字は DM Sans を先に使う。言語の切り替えのリンク。写真が届くまでの灰色の仮の枠 */
+html[lang="en"] {
+  --font-display: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-body:    'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+.lang-switch { font-size: 13px; font-weight: 700; color: var(--color-ink); text-decoration: none; padding: 4px 10px; border: var(--box-std); border-radius: 999px; white-space: nowrap; }
+.lang-switch:hover { border-color: var(--color-fish-orange); }
+.site-footer .lang-switch { color: inherit; border-color: rgba(255,255,255,.5); }
+.site-header__inner .lang-switch--bar { margin-left: auto; margin-right: 8px; }
+@media (min-width: 1200px) { .site-header__inner .lang-switch--bar { display: none; } }
+.en-todo { margin: 16px 0; padding: 20px; border: 2px dashed #b9c0c6; border-radius: var(--radius-sm); background: #eef0f2; color: #5c656d; font-size: 14px; line-height: 1.6; }

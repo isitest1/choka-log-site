@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 言語の振り分け（4.0）：人が切り替えで選んだ言語があればそれに、無ければブラウザーの言語（ja なら日本語、それ以外は英語）に合わせて、相手のページへ移る。検索のロボットは振り分けない。日英の組のページだけに置く -->
+  <script>(function(){try{var K='chokalog.lang',P=location.pathname,cur=/^\/en(\/|$)/.test(P)?'en':'ja';function alt(l){return l==='en'?'/en'+P:(P.replace(/^\/en(?=\/|$)/,'')||'/');}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;var l=a.getAttribute('data-lang');try{localStorage.setItem(K,l);}catch(_){}if(location.hash&&a.getAttribute('href').indexOf('#')<0)a.href=alt(l)+location.hash;},true);if(/bot|crawl|spider|slurp|mediapartners|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent||''))return;var w=null;try{w=localStorage.getItem(K);}catch(_){}if(w!=='ja'&&w!=='en'){var L=(navigator.languages&&navigator.languages[0])||navigator.language||'';w=/^ja\b/i.test(L)?'ja':'en';}if(w!==cur)location.replace(alt(w)+location.search+location.hash);}catch(_){}})();</script>
+  <!-- 4.0 の英語のページ（米国の利用者向け）。英文はすべて下書き（Gemini の添削前。dev-reports/2026-12-21-site-4.0-en-text-top.md）。添削前の文で本番に出さない -->
+  <title>Fleet Chart — One photo when it bites. See where boats gathered.</title>
+  <meta name="description" content="A fishing log for boat anglers. Take one photo when it bites, and species, depth, tide and water temp are logged automatically. Fleet Map shows where boats gathered in satellite images. Outlook brings NWS alerts, buoys, tides and your Go/No-go together." />
+  <link rel="canonical" href="https://chokalog.margheritaworks.com/en/" />
+  <link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/" />
+  <link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+
+  <!-- OGP（og:image は英語の画像が届くまで日本語のものを仮に使う） -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://chokalog.margheritaworks.com/en/" />
+  <meta property="og:title"       content="Fleet Chart — One photo when it bites. See where boats gathered." />
+  <meta property="og:description" content="A fishing log for boat anglers. Take one photo when it bites, and species, depth, tide and water temp are logged automatically. Fleet Map shows where boats gathered in satellite images. Outlook brings NWS alerts, buoys, tides and your Go/No-go together." />
+  <meta property="og:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale"      content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:site_name"   content="Fleet Chart" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Fleet Chart — One photo when it bites. See where boats gathered." />
+  <meta name="twitter:description" content="A fishing log for boat anglers. Take one photo when it bites, and species, depth, tide and water temp are logged automatically. Fleet Map shows where boats gathered in satellite images. Outlook brings NWS alerts, buoys, tides and your Go/No-go together." />
+  <meta name="twitter:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=4.0a" />
+  <script>if (/Android/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-android');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "url": "https://chokalog.margheritaworks.com/en/", "inLanguage": "en" },
+      { "@type": "Organization", "name": "Margherita Works", "url": "https://margheritaworks.com/",
+        "contactPoint": { "@type": "ContactPoint", "email": "support@margheritaworks.com", "contactType": "customer support" } },
+      { "@type": "SoftwareApplication", "name": "Fleet Chart", "operatingSystem": "iOS, Android", "applicationCategory": "SportsApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+    <a href="/en/" class="brand" aria-label="Fleet Chart home">
+      <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+      <span class="brand__name">Fleet Chart</span>
+    </a>
+    <a href="/" class="lang-switch lang-switch--bar" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+    <nav class="site-header__nav" aria-label="Main navigation">
+      <a href="/en/#fleet" class="nav-link">Fleet Map</a>
+      <a href="/en/#outlook" class="nav-link">Outlook</a>
+      <a href="/en/#map" class="nav-link">Map</a>
+      <a href="/en/#review" class="nav-link">Review</a>
+      <a href="/en/#plus" class="nav-link">Plus</a>
+      <a href="/en/#share" class="nav-link">Share</a>
+      <a href="/en/faq/" class="nav-link">FAQ</a>
+      <a href="/en/#contact" class="nav-link">Contact</a>
+      <a href="/" class="lang-switch" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+      <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
+      <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
+    </nav>
+    <details class="nav-toggle" aria-label="Open navigation">
+      <summary>☰ Menu</summary>
+      <nav class="nav-toggle__menu" aria-label="Mobile navigation">
+        <a href="/en/#fleet" class="nav-link">Fleet Map</a>
+        <a href="/en/#outlook" class="nav-link">Outlook</a>
+        <a href="/en/#map" class="nav-link">Map</a>
+        <a href="/en/#review" class="nav-link">Review</a>
+        <a href="/en/#plus" class="nav-link">Plus</a>
+        <a href="/en/#share" class="nav-link">Share</a>
+        <a href="/en/faq/" class="nav-link">FAQ</a>
+        <a href="/en/#contact" class="nav-link">Contact</a>
+        <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
+        <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-headline">
+    <h1 class="hero__headline" id="hero-headline"><span class="tt-orange"><span class="nw">One photo</span></span> <span class="nw">when it bites.</span></h1>
+    <p class="hero__sub hero__sub--lead">A fishing log for boat anglers.</p>
+    <!-- 写真：米国・英語の画面の写真（iOS が撮る）が届くまで灰色の仮の枠 -->
+    <div class="hero__shot" aria-hidden="true">
+      <div class="phone-mockup hero__shot-side hero__shot-left"><img src="/assets/img/en/placeholder.webp" alt="" class="phone-mockup__screen" width="644" height="1400" loading="lazy" decoding="async" /></div>
+      <div class="phone-mockup hero__shot-center"><img src="/assets/img/en/placeholder.webp" alt="" class="phone-mockup__screen" width="644" height="1400" loading="lazy" decoding="async" /></div>
+      <div class="phone-mockup hero__shot-side hero__shot-right"><img src="/assets/img/en/placeholder.webp" alt="" class="phone-mockup__screen" width="644" height="1400" loading="lazy" decoding="async" /></div>
+    </div>
+    <div class="hero-cta">
+      <div class="hero-cta__item hero-cta__ios">
+        <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" aria-label="Download on the App Store">
+          <img src="/assets/img/appstore-badge-en.svg" alt="Download on the App Store" class="appstore-badge" width="120" height="40" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <span class="btn-primary" style="display:none" aria-hidden="true">Download on the App Store</span>
+        </a>
+      </div>
+      <div class="hero-cta__item hero-cta__android">
+        <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="gp-badge" aria-label="Get it on Google Play">
+          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="180" height="70" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex'" />
+          <span class="btn-primary btn-android gp-badge__fallback" style="display:none">Get it on Google Play</span>
+        </a>
+      </div>
+    </div>
+    <p class="hero__fine">iPhone &amp; Android · Free to start · No ads</p>
+    <div class="hero__phones hero__phones--fan" aria-hidden="true">
+      <div class="phone-mockup phone-left"><img src="/assets/img/en/placeholder.webp" alt="" class="phone-mockup__screen" width="644" height="1400" loading="lazy" decoding="async" /></div>
+      <div class="phone-mockup phone-center"><img src="/assets/img/en/placeholder.webp" alt="" class="phone-mockup__screen" width="644" height="1400" loading="lazy" decoding="async" /></div>
+      <div class="phone-mockup phone-right"><img src="/assets/img/en/placeholder.webp" alt="" class="phone-mockup__screen" width="644" height="1400" loading="lazy" decoding="async" /></div>
+    </div>
+  </section>
+
+  <section id="fleet" class="section" aria-labelledby="fleet-heading">
+    <div class="split">
+      <div class="split__text">
+        <h2 id="fleet-heading" class="section-heading"><span class="tt-orange"><span class="nw">Fleet Map:</span></span> <span class="nw">what the</span> <span class="nw">satellites saw</span></h2>
+        <p class="section-lead">Fleet Map shows where boats gathered, as seen in satellite images. No one shared these spots. The satellites just saw them.</p>
+        <div class="fleet-feats">
+          <div class="fleet-feat">
+            <h3 class="fleet-feat__head">Two years of satellite images</h3>
+            <p>Shows the places and areas where boats were seen again and again.</p>
+          </div>
+          <div class="fleet-feat">
+            <h3 class="fleet-feat__head">Monthly boat activity</h3>
+            <p>Tap a Fleet Spot to see its busiest months on a 12-month bar chart.</p>
+          </div>
+          <div class="fleet-feat">
+            <h3 class="fleet-feat__head">Recent Fleets</h3>
+            <p>Shows boats seen in satellite images from recent clear days, by image date. How far back it looks depends on the waters, up to 30 days. The newer the image, the larger the dot.</p>
+          </div>
+          <div class="fleet-feat">
+            <h3 class="fleet-feat__head">My Points</h3>
+            <p>Save a place with a long press on the map, or from Fleet Spots and Recent Fleets. Choose an icon and save up to 1,000 points.</p>
+          </div>
+          <div class="fleet-feat">
+            <h3 class="fleet-feat__head">Go Here</h3>
+            <p>Shows a straight line to the point you choose, with its bearing and distance.</p>
+          </div>
+          <div class="fleet-feat">
+            <h3 class="fleet-feat__head">Sea Now</h3>
+            <p>Tap a My Point, Fleet Spot or Recent Fleet to see wind, waves, tide, depth, water temp and bottom type for that spot. Wind is shown up to 12 hours ahead.</p>
+          </div>
+        </div>
+        <p class="section-link"><a href="#plus">See pricing and what's included →</a></p>
+      </div>
+      <figure class="phone-one">
+        <div class="phone-frame"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="outlook" class="section section--sand" aria-labelledby="outlook-heading">
+    <div class="split split--flip">
+      <div class="split__text">
+        <!-- 札（無料・プラスの範囲）は iOS の米国の表を待つ -->
+        <h2 id="outlook-heading" class="section-heading"><span class="tt-orange"><span class="nw">Outlook:</span></span> <span class="nw">can you go,</span> <span class="nw">and where?</span></h2>
+        <p class="section-lead">The day's call and where to head, on one screen.</p>
+        <ul class="lead-list">
+          <li><strong>NWS marine alerts</strong>, pinned to the top when one is in effect.</li>
+          <li><strong>Go/No-go</strong> for your home port, based on your own limits for wind and seas.</li>
+          <li>The <strong>nearest buoy</strong>'s latest readings, and the <strong>NWS marine forecast</strong> in its original wording.</li>
+          <li><strong>Tides</strong>, sunrise and sunset, and the moon.</li>
+          <li><strong>Sea surface temperature</strong> and temperature breaks on a map.</li>
+          <li><strong>Recent Fleets</strong> near your home port.</li>
+          <li>Species <strong>in season</strong>: what's typical for the month. Not a catch report.</li>
+          <li>How the forecast has changed for <strong>your next trip</strong>.</li>
+          <li>Links to official <strong>state and federal rules</strong>.</li>
+        </ul>
+      </div>
+      <figure class="phone-one">
+        <div class="phone-frame"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
+        <figcaption>The decision to go out is always yours.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="map" class="section" aria-labelledby="map-heading">
+    <div class="split">
+      <div class="split__text">
+        <!-- 札（無料の範囲）は iOS の米国の表を待つ -->
+        <h2 id="map-heading" class="section-heading"><span class="tt-orange"><span class="nw">A map</span></span> <span class="nw">made for</span> <span class="nw">the water.</span></h2>
+        <p class="section-lead">Contours get finer as you zoom in.</p>
+        <ul class="lead-list">
+          <li><strong>Contours</strong> and <strong>estimated depth</strong>.</li>
+          <li><strong>Bottom type</strong>, <strong>reefs</strong>, and <strong>wrecks and obstructions</strong>.</li>
+          <li>Lights and buoys, danger zones, military areas, submarine cables, and offshore platforms.</li>
+          <li>State and federal boundaries.</li>
+          <li>Enter a latitude and longitude to jump to that point. You can say it, too.</li>
+        </ul>
+        <p class="price-fine">Not for navigation.</p>
+      </div>
+      <figure class="phone-one">
+        <div class="phone-frame"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="howto" class="section section--dark bg-dark section--photo-f" aria-labelledby="howto-heading">
+    <div class="split split--flip">
+      <div class="split__text">
+        <span class="tag">Free</span>
+        <h2 id="howto-heading" class="section-heading"><span class="tt-orange"><span class="nw">No time</span></span> <span class="nw">to type</span> <span class="nw">on a boat.</span></h2>
+        <p class="section-lead">Just take one photo when you catch. Species, depth and tide are logged automatically.</p>
+        <ul class="lead-list">
+          <li>Species</li>
+          <li>Depth</li>
+          <li>Tide and tide chart</li>
+          <li>Water temp</li>
+          <li>Bottom type and wrecks</li>
+          <li>Wind, weather and waves</li>
+          <li>Where you caught it</li>
+        </ul>
+      </div>
+      <figure class="phone-one">
+        <div class="phone-frame"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
+      </figure>
+    </div>
+    <div class="container">
+      <ol class="flow flow--open">
+        <li><details name="howto-flow" class="flow__item">
+          <summary><span class="flow__n" aria-hidden="true">1</span><span>Start a trip when you head out</span></summary>
+          <p class="flow__body">Tap Start Trip at the top left of the map to start recording your track. Tap End when you're back. If you forget, you can still log catches as usual.</p>
+        </details></li>
+        <li><details name="howto-flow" class="flow__item">
+          <summary><span class="flow__n" aria-hidden="true">2</span><span>Take one photo when you catch</span></summary>
+          <p class="flow__body">Just shoot with the camera button at the bottom center. Species, depth, tide and water temp are filled in automatically. Fix only what's wrong.</p>
+        </details></li>
+        <li><details name="howto-flow" class="flow__item">
+          <summary><span class="flow__n" aria-hidden="true">3</span><span>Review when you're back</span></summary>
+          <p class="flow__body">Tap the button on the trip screen to create a Review of the day.</p>
+        </details></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plan" class="section section--sand" aria-labelledby="plan-heading">
+    <div class="split">
+      <div class="split__text">
+        <!-- 中身（何が出るか・無料の範囲）は段階 6（米国の AI）を待つ -->
+        <h2 id="plan-heading" class="section-heading"><span class="tt-orange"><span class="nw">Plan</span></span> <span class="nw">your next trip.</span></h2>
+        <p class="section-lead">Pick a date and a target species to get a Game Plan.</p>
+        <div class="en-todo">（仮の枠：米国の Game Plan の中身と無料の範囲は、段階 6 の後に書く）</div>
+      </div>
+      <figure class="phone-one">
+        <div class="phone-frame"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="review" class="section" aria-labelledby="review-heading">
+    <div class="split split--flip">
+      <div class="split__text">
+        <h2 id="review-heading" class="section-heading"><span class="tt-orange"><span class="nw">An AI Review</span></span> <span class="nw">after every trip.</span></h2>
+        <p class="section-lead">Your Review compares the day with your past trips, the day's conditions and the fleets, and sums up what went well and what to try next.</p>
+      </div>
+      <figure class="phone-one">
+        <div class="phone-frame"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--dark bg-dark section--photo-harbor" aria-label="The more you log, the more you learn your waters.">
+    <div class="container" id="features">
+      <h3 class="sub-heading" style="font-size:var(--text-heading);"><span class="tt-orange"><span class="nw">The more you log,</span></span> <span class="nw">the more you learn</span> <span class="nw">your waters.</span></h3>
+      <p class="section-lead">Every trip adds to your Analysis and your Species Book.</p>
+      <div class="mini-grid mini-grid--many">
+        <figure class="mini-card"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Trip tracks</figcaption></figure>
+        <figure class="mini-card"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Catch details</figcaption></figure>
+        <figure class="mini-card"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Trip timeline</figcaption></figure>
+        <figure class="mini-card"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Analysis</figcaption></figure>
+        <figure class="mini-card"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Depth × tide</figcaption></figure>
+        <figure class="mini-card"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Gallery</figcaption></figure>
+        <figure class="mini-card"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>By species</figcaption></figure>
+        <figure class="mini-card"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>By depth</figcaption></figure>
+        <figure class="mini-card"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Species Book</figcaption></figure>
+        <figure class="mini-card"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Personal best history</figcaption></figure>
+        <figure class="mini-card"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Share image</figcaption></figure>
+        <figure class="mini-card"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Bulk Reviews<span class="tag tag--plus" style="margin:2px 0 0;">Plus</span></figcaption></figure>
+      </div>
+      <p class="section-link" style="margin-top:24px;"><a href="/en/analysis/">How to read the Analysis →</a></p>
+    </div>
+  </section>
+
+  <section id="plus" class="section" aria-labelledby="plus-heading">
+    <div class="container plus-sec">
+      <h2 id="plus-heading" class="section-heading">Fleet Chart Plus</h2>
+      <p class="plus-sec__lead">Where to fish. When to go. What to change when you're back.<br>Fleet Chart Plus is a tool for your next trip.</p>
+      <p class="plus-sec__table-link"><a href="#plus-table">Compare Free and Plus →</a></p>
+
+      <h3 class="plus-group-head">Where to fish</h3>
+      <div class="pc-grid pc-grid--2">
+        <div class="pc pc--big">
+          <p class="pc__name">Fleet Map</p>
+          <h4 class="pc__title">Where fleets form, in exact position and shape.</h4>
+          <p>Fleet Spots found in two years of satellite images, on the map. See monthly boat activity, too.</p>
+          <div class="pc__shot phone-frame"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
+        </div>
+        <div class="pc pc--big">
+          <p class="pc__name">Recent Fleets</p>
+          <h4 class="pc__title">Where boats were on recent clear days.</h4>
+          <p>Shows boats seen in satellite images from recent clear days, by image date. How far back it looks depends on the waters, up to 30 days. The newer the image, the larger the dot.</p>
+          <div class="pc__shot phone-frame"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+      <div class="pc pc--big pc--wide pc--shot pc--now">
+        <div class="pc__text">
+          <p class="pc__name">Sea Now</p>
+          <h4 class="pc__title">The sea right now, at that spot.</h4>
+          <p>Tap a My Point, Fleet Spot or Recent Fleet to see wind, waves, tide, depth, water temp and bottom type for that spot. Wind is shown up to 12 hours ahead.</p>
+        </div>
+        <div class="pc__shot pc__shot--sm phone-frame"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
+      </div>
+      <div class="trial-band">
+        <p>Your 7-day free trial starts automatically when you install the app. You won't be charged when it ends.</p>
+      </div>
+      <div class="pc-grid pc-grid--3">
+        <div class="pc pc--shot pc--span2">
+          <div class="pc__text">
+            <p class="pc__name">My Points</p>
+            <h4 class="pc__title">Keep your own spots on the map.</h4>
+            <p>Long-press the map to add one, or add from Fleet Spots and Recent Fleets. Give each a name, stars, an icon, a color and a note, and save up to 1,000. No account needed, and you can restore them on a new phone.</p>
+          </div>
+          <div class="pc__shot pc__shot--sm phone-frame"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
+        </div>
+        <div class="pc">
+          <p class="pc__name">Go Here</p>
+          <h4 class="pc__title">Bearing and distance to get there.</h4>
+          <p>Choose a My Point or Fleet Spot to see a straight line, bearing and distance on the map.</p>
+        </div>
+      </div>
+
+      <h3 class="plus-group-head">When to go</h3>
+      <div class="en-todo">（仮の枠：Game Plan・釣行予定のお知らせ・Alerts on the Water のカードは、段階 6 と米国の無料とプラスの表の後に書く）</div>
+
+      <h3 class="plus-group-head">What to change when you're back</h3>
+      <div class="pc-grid pc-grid--3">
+        <div class="pc">
+          <p class="pc__name">AI Review</p>
+          <h4 class="pc__title">Look back on the day.</h4>
+          <p>Your AI Review compares the day with your past trips, the day's conditions and the fleets.</p>
+        </div>
+        <div class="pc">
+          <p class="pc__name">Game Plan Check</p>
+          <h4 class="pc__title">Did the plan work?</h4>
+          <p>After your trip, compare the day's Game Plan with what you actually caught.</p>
+        </div>
+        <div class="pc">
+          <p class="pc__name">Bulk Reviews and Monthly Reports</p>
+          <h4 class="pc__title">See your trips together.</h4>
+          <p>Review several trips at once, and get a monthly report.</p>
+        </div>
+      </div>
+
+      <div class="plus-table-wrap" id="plus-table">
+        <h3 class="plus-group-head">Free vs Plus</h3>
+        <div class="en-todo">（仮の枠：米国の無料とプラスの表は、iOS の表が届いてから）</div>
+      </div>
+
+      <div class="price-boxes">
+        <div class="price-box"><p><strong class="price-box__yen">$59.99 / year</strong></p></div>
+        <div class="price-box"><p><strong class="price-box__yen">$7.99 / month</strong></p></div>
+      </div>
+      <p class="plus-price__tax">Auto-renewing</p>
+      <p class="plus-sec__after">If you cancel, your log and Reviews stay.</p>
+      <details class="terms-box" id="plus-terms">
+        <summary>Before you buy</summary>
+        <div class="plus-words">
+          <p>Prices shown in the App Store and Google Play take precedence.</p>
+        </div>
+        <dl>
+          <dt>Price</dt><dd>$59.99 a year or $7.99 a month. Your 7-day free trial starts automatically when you install the app. You won't be charged when it ends.</dd>
+          <dt>Period and auto-renewal</dt><dd>The yearly plan renews every year and the monthly plan renews every month. Payment is charged to your Apple ID (or your Google account on Android) when you confirm the purchase. Your subscription renews automatically at the same price unless you cancel at least 24 hours before the end of the current period.</dd>
+          <dt>How to cancel</dt><dd>On iPhone, go to Settings &gt; your name &gt; Subscriptions. On Android, go to Subscriptions in Google Play. You can also open it from Manage Plan in the app's Settings.</dd>
+          <dt>Terms</dt><dd><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple's Standard License Agreement (EULA)</a><br><a href="/en/terms/">Terms of Use for Android</a></dd>
+          <dt>Privacy</dt><dd><a href="/en/privacy/">Privacy Policy</a></dd>
+        </dl>
+      </details>
+    </div>
+  </section>
+
+  <section id="share" class="section section--small section--sand" aria-labelledby="share-heading">
+    <div class="container small-sec">
+      <span class="tag">Free</span>
+      <h2 id="share-heading" class="section-heading"><span class="tt-orange"><span class="nw">Share the day</span></span> <span class="nw">with your crew.</span></h2>
+      <p class="section-lead">Send catches, photos, track and notes in a single file. Works between iPhone and Android, too.</p>
+      <div class="small-shots">
+        <div class="share-shot__frame"><img src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section section--small" aria-labelledby="faq-heading">
+    <div class="col-narrow">
+      <h2 id="faq-heading" style="margin:0 0 16px; font-size:var(--text-heading); font-weight:700; line-height:1.35;">FAQ</h2>
+      <p class="section-link"><a href="/en/faq/">See the FAQ →</a></p>
+    </div>
+  </section>
+
+  <section id="contact" class="section section--sand" aria-labelledby="contact-heading">
+    <div class="col-narrow">
+      <div>
+        <h2 id="contact-heading" style="margin:0 0 8px; font-size:var(--text-heading); font-weight:700; line-height:1.35;">Feedback &amp; requests</h2>
+        <p style="margin:0; font-size:var(--text-body-sm); color:var(--color-ink-muted);">Your feedback helps us improve the app.</p>
+        <form id="feedback-form" class="feedback-card" novalidate>
+          <fieldset class="fb-type-group">
+            <legend class="fb-type-legend">Type</legend>
+            <div class="fb-type-pills">
+              <input type="radio" name="type" id="fb-bug"      value="bug"      /><label for="fb-bug">Bug</label>
+              <input type="radio" name="type" id="fb-request"  value="request"  checked /><label for="fb-request">Request</label>
+              <input type="radio" name="type" id="fb-question" value="question" /><label for="fb-question">Question</label>
+              <input type="radio" name="type" id="fb-other"    value="other"    /><label for="fb-other">Other</label>
+            </div>
+          </fieldset>
+          <div class="fb-field">
+            <label class="fb-field-label" for="fb-msg"><span id="fb-msg-label">MESSAGE</span></label>
+            <textarea id="fb-msg" name="message" class="fb-textarea" maxlength="2000" placeholder="Features you'd like, or things we could improve"></textarea>
+            <span class="fb-count"><span id="fb-count">0</span> / 2000</span>
+          </div>
+          <div class="fb-field">
+            <label class="fb-field-label" for="fb-email">REPLY TO <span style="font-weight:400; text-transform:none; letter-spacing:0;">(optional)</span></label>
+            <input type="email" id="fb-email" name="email" class="fb-input" placeholder="example@mail.com" autocomplete="email" />
+            <p class="fb-hint">Only if you'd like a reply</p>
+          </div>
+          <button type="submit" id="fb-submit" class="btn-primary fb-submit">Send</button>
+        </form>
+        <div id="feedback-thanks" style="display:none; margin-top:24px; padding:32px; background:var(--color-paper); border-radius:var(--radius); text-align:center; color:var(--color-ink-muted);">
+          Thank you for your feedback.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark bg-dark section--photo-cta" aria-labelledby="cta-heading">
+    <div style="max-width:var(--col-max); margin:0 auto; text-align:center; display:flex; flex-direction:column; align-items:center; gap:32px;">
+      <h2 id="cta-heading" style="margin:0; font-size:var(--text-heading); font-weight:700; line-height:1.35; color:var(--color-paper);"><span class="tt-orange"><span class="nw">Build your own</span></span> <span class="nw">sea data.</span></h2>
+      <p style="margin:-16px 0 0; font-size:var(--text-subheading); font-weight:500; color:rgba(255,255,255,.86);">Start with today's photo.</p>
+      <div class="cta-buttons">
+      <div class="hero-cta__item hero-cta__ios">
+        <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" aria-label="Download on the App Store">
+          <img src="/assets/img/appstore-badge-en.svg" alt="Download on the App Store" class="appstore-badge" width="120" height="40" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <span class="btn-primary" style="display:none" aria-hidden="true">Download on the App Store</span>
+        </a>
+      </div>
+      <div class="hero-cta__item hero-cta__android">
+        <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="gp-badge" aria-label="Get it on Google Play">
+          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="180" height="70" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex'" />
+          <span class="btn-primary btn-android gp-badge__fallback" style="display:none">Get it on Google Play</span>
+        </a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer site-footer--photo" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__row">
+      <a href="/en/" class="brand brand--footer" aria-label="Fleet Chart home">
+        <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+        <span class="brand__name">Fleet Chart</span>
+      </a>
+      <nav class="site-footer__links" aria-label="Footer navigation">
+        <a href="/en/">SUPPORT</a>
+        <a href="/en/privacy/">PRIVACY</a>
+        <a href="/en/terms/">TERMS</a>
+        <a href="/en/data-sources/">DATA SOURCES</a>
+        <a href="/en/#contact">CONTACT</a>
+        <a href="https://margheritaworks.com/">MARGHERITA WORKS</a>
+        <a href="/" class="lang-switch" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+      </nav>
+    </div>
+    <p class="site-footer__copy" style="margin:0 0 6px;">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <div class="site-footer__copy">© 2026 Margherita Works ／ <a href="mailto:support@margheritaworks.com" style="color:inherit;">support@margheritaworks.com</a></div>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  /* ── ページ内リンクのときだけスムーススクロールを有効化 ──
+     外部（アプリ等）から /#contact のようなハッシュ付きURLを直接開いた場合、
+     初期スクロール完了後にWebフォントのswapでレイアウトが伸び、
+     目的セクションの手前で止まって見える不具合があった。
+     初期表示時は html.is-smooth-scroll を付けないことでこれを回避し、
+     ページ内リンクをクリックした後にだけ有効化する。 */
+  window.addEventListener('load', function () {
+    document.documentElement.classList.add('is-smooth-scroll');
+  });
+
+  /* ── フィードバックフォーム ── */
+  var feedbackForm = document.getElementById('feedback-form');
+  if (feedbackForm) {
+    var placeholders = {
+      bug:      'Which screen, what you did, and what happened',
+      request:  'Features you\'d like, or things we could improve',
+      question: 'What\'s unclear',
+      other:    'Anything you\'d like to tell us',
+    };
+    var msgLabels = {
+      bug: 'MESSAGE', request: 'MESSAGE',
+      question: 'MESSAGE', other: 'MESSAGE  <span style="font-weight:400; text-transform:none; letter-spacing:0;">(optional)</span>',
+    };
+    var textarea  = document.getElementById('fb-msg');
+    var countEl   = document.getElementById('fb-count');
+    var labelEl   = document.getElementById('fb-msg-label');
+    var submitBtn = document.getElementById('fb-submit');
+
+    function getType() {
+      var r = feedbackForm.querySelector('input[name="type"]:checked');
+      return r ? r.value : 'request';
+    }
+    function updateType() {
+      var t = getType();
+      textarea.placeholder = placeholders[t] || '';
+      if (labelEl) labelEl.innerHTML = msgLabels[t] || 'MESSAGE';
+    }
+    feedbackForm.querySelectorAll('input[name="type"]').forEach(function (r) {
+      r.addEventListener('change', updateType);
+    });
+    updateType();
+
+    textarea.addEventListener('input', function () {
+      if (countEl) countEl.textContent = textarea.value.length;
+    });
+
+    feedbackForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var type = getType();
+      var message = textarea.value;
+      var email   = (document.getElementById('fb-email').value || '').trim();
+
+      if (type !== 'other' && !message.trim()) {
+        textarea.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      var payload = { app: 'choka-log', type: type, message: message, source: 'web', diag: { lang: 'en' } };
+      if (email) payload.email = email;
+
+      try {
+        var resp = await fetch('https://api.margheritaworks.com/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (resp.ok || resp.status === 204) {
+          feedbackForm.style.display = 'none';
+          var thanks = document.getElementById('feedback-thanks');
+          if (thanks) thanks.style.display = 'block';
+        } else {
+          var data = await resp.json().catch(function () { return {}; });
+          alert(data.message || 'Couldn\'t send. Please try again later.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send';
+        }
+      } catch (_) {
+        alert('Couldn\'t connect to the network.\nPlease email support@margheritaworks.com directly.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send';
+      }
+    });
+  }
+
+  /* ── 節の動画：画面に入ったら再生し、外れたら止める ──
+     動きを減らす設定のときは自動では再生せず、ポスターと再生のボタンを出す */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('video.js-section-video').forEach(function (v) {
+    var fig = v.closest('.loop-video');
+    var btn = fig && fig.querySelector('.loop-video__play');
+    v.muted = true;
+    /* data-rate があれば、その速さで流す（画面の切り替わりを早くする） */
+    var rate = parseFloat(v.getAttribute('data-rate'));
+    if (rate > 0) {
+      v.defaultPlaybackRate = rate;
+      v.playbackRate = rate;
+      v.addEventListener('play', function () { if (v.playbackRate !== rate) v.playbackRate = rate; });
+    }
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      v.removeAttribute('autoplay');
+      v.controls = false;
+      if (fig) fig.classList.add('is-manual');
+      if (btn) btn.addEventListener('click', function () {
+        v.preload = 'auto';
+        v.controls = true;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+        fig.classList.add('is-playing');
+      });
+      return;
+    }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (v.preload === 'none') { v.preload = 'auto'; }
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.5 }).observe(v);
+  });
+
+  /* ── 撮るだけの 1・2・3：1 つ開いたら、ほかを閉じる（details の name が効かないブラウザのため） ── */
+  document.querySelectorAll('.flow--open').forEach(function (list) {
+    var items = list.querySelectorAll('details');
+    items.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        items.forEach(function (o) { if (o !== d) o.open = false; });
+      });
+    });
+  });
+
+  /* ── カルーセル ── */
+  document.querySelectorAll('.phone-carousel').forEach(function (car) {
+    var track = car.querySelector('.phone-carousel__track');
+    var dots  = Array.from(car.querySelectorAll('.phone-carousel__dots .dot'));
+    var prev  = car.querySelector('.carousel-prev');
+    var next  = car.querySelector('.carousel-next');
+    var n = dots.length;
+    if (!track || n === 0) return;
+    var cur = 0;
+
+    function goTo(idx) {
+      cur = (idx + n) % n;
+      var w = track.clientWidth;
+      track.scrollTo({ left: w * cur, behavior: 'smooth' });
+      dots.forEach(function (d, i) { d.classList.toggle('dot--active', i === cur); });
+    }
+
+    if (prev) prev.addEventListener('click', function () { goTo(cur - 1); });
+    if (next) next.addEventListener('click', function () { goTo(cur + 1); });
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { goTo(i); }); });
+
+    var scrollTimer;
+    track.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        var w = track.clientWidth;
+        if (!w) return;
+        var idx = Math.round(track.scrollLeft / w);
+        if (idx !== cur && idx >= 0 && idx < n) {
+          cur = idx;
+          dots.forEach(function (d, i) { d.classList.toggle('dot--active', i === cur); });
+        }
+      }, 50);
+    }, { passive: true });
+  });
+}());
+</script>
+
+<script defer src="/assets/js/store-src.js?v=2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ede13281e7b5473dad0fcfdd10a4c235"}'></script>
+</body>
+</html>
