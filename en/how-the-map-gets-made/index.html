@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem('chokalog.lang',a.getAttribute('data-lang'));}catch(_){}},true);</script>
+  <!-- 4.0 の英語のページ（米国の利用者向け）。米国だけのページ（日本語の相手は無い）。【 】の数は、検出を直し終えてから入れる -->
+  <title>How the Map Gets Made | Fleet Chart</title>
+  <meta name="description" content="How the Fleet Map in Fleet Chart is made from satellite pictures: the steps, what we leave off, and what we can't tell. No user pins." />
+  <link rel="canonical" href="https://chokalog.margheritaworks.com/en/how-the-map-gets-made/" />
+  <!-- 本番に出すと決まるまで検索に載せない。出すときに外し、sitemap.xml に足す -->
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://chokalog.margheritaworks.com/en/how-the-map-gets-made/" />
+  <meta property="og:title" content="How the Map Gets Made | Fleet Chart" />
+  <meta property="og:description" content="How the Fleet Map in Fleet Chart is made from satellite pictures: the steps, what we leave off, and what we can't tell. No user pins." />
+  <meta property="og:image" content="https://chokalog.margheritaworks.com/assets/img/en/map/og.jpg" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Fleet Chart" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=4.0a" />
+  <style>
+    .mm { max-width: 760px; padding-top: 48px; }
+    .mm section { margin: 0 0 72px; }
+    .mm h2 { margin: 0 0 16px; font-size: var(--text-heading-sm); font-weight: 700; line-height: 1.35; }
+    .mm p { margin: 0 0 20px; line-height: 1.75; }
+    .mm-lead { max-width: 760px; margin: 0; font-size: var(--text-subheading); line-height: 1.6; color: var(--color-ink-muted); }
+    .mm figure { margin: 28px 0; }
+    .mm img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .mm figcaption, .mm .mm-note { margin-top: 10px; font-size: var(--text-body-sm); line-height: 1.6; color: var(--color-ink-muted); }
+    .mm-days { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px; margin: 28px 0; }
+    .mm-days figure { margin: 0; }
+    .mm-days figure:last-child { grid-column: 1 / -1; }
+    .mm-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; padding: 0; list-style: none; font-size: var(--text-body-sm); }
+    .mm-key li { display: flex; align-items: center; gap: 8px; }
+    .mm-key i { width: 16px; height: 16px; border-radius: 50%; background: #0b3a4c; box-shadow: inset 0 0 0 3px var(--k), 0 0 0 1px #0b3a4c; }
+    .mm-list { margin: 0; padding: 0; list-style: none; }
+    .mm-list li { padding: 18px 0; border-top: 1px solid var(--color-hairline); line-height: 1.7; }
+    .mm-list li:last-child { border-bottom: 1px solid var(--color-hairline); }
+    .mm-list strong, .mm-list span { display: block; }
+    .mm-list span { color: var(--color-ink-muted); }
+  </style>
+</head>
+<body>
+
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+    <a href="/en/" class="brand" aria-label="Fleet Chart home">
+      <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+      <span class="brand__name">Fleet Chart</span>
+    </a>
+    <a href="/" class="lang-switch lang-switch--bar" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+    <nav class="site-header__nav" aria-label="Main navigation">
+      <a href="/en/#fleet" class="nav-link">Fleet Map</a>
+      <a href="/en/#outlook" class="nav-link">Outlook</a>
+      <a href="/en/#map" class="nav-link">Map</a>
+      <a href="/en/#review" class="nav-link">Review</a>
+      <a href="/en/#plus" class="nav-link">Plus</a>
+      <a href="/en/#share" class="nav-link">Share</a>
+      <a href="/en/faq/" class="nav-link">FAQ</a>
+      <a href="/en/#contact" class="nav-link">Contact</a>
+      <a href="/" class="lang-switch" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+      <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
+      <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
+    </nav>
+    <details class="nav-toggle" aria-label="Open navigation">
+      <summary>☰ Menu</summary>
+      <nav class="nav-toggle__menu" aria-label="Mobile navigation">
+        <a href="/en/#fleet" class="nav-link">Fleet Map</a>
+        <a href="/en/#outlook" class="nav-link">Outlook</a>
+        <a href="/en/#map" class="nav-link">Map</a>
+        <a href="/en/#review" class="nav-link">Review</a>
+        <a href="/en/#plus" class="nav-link">Plus</a>
+        <a href="/en/#share" class="nav-link">Share</a>
+        <a href="/en/faq/" class="nav-link">FAQ</a>
+        <a href="/en/#contact" class="nav-link">Contact</a>
+        <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
+        <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="privacy-page-header" style="padding-top: 48px;">
+      <span class="label label--blue" style="display:block; margin-bottom:16px;">FLEET MAP</span>
+      <h1 style="margin:0 0 12px; font-size:var(--text-display); font-weight:700; line-height:1.28;">How the map gets made</h1>
+      <p class="mm-lead">Nobody drops a pin. The Fleet Map comes from satellite pictures that are open to everyone. Here are the steps, what we leave off, and what we can&#39;t tell.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="mm">
+      <section id="picture" aria-labelledby="picture-h">
+        <h2 id="picture-h">1. A satellite takes a picture</h2>
+        <p>See those white specks? They&#39;re boats. The long streaks are wakes behind boats under way.</p>
+        <figure><img src="/assets/img/en/map/jul12.webp" alt="Satellite picture of open water with dozens of small white specks and a few long wakes" width="1050" height="1050" decoding="async" /><figcaption>Off New York. Sunday, July 12, 2026.</figcaption></figure>
+        <p>This is a real picture from Sentinel-2, a European satellite. One pixel covers about 33 feet of water, so most boats are just a speck. You can&#39;t read a name or tell whose boat it is.</p>
+      </section>
+      <section id="days" aria-labelledby="days-h">
+        <h2 id="days-h">2. We check the same water on other days</h2>
+        <p>One picture is one moment. So we go back to the same piece of water on other clear days. We added the circles.</p>
+        <div class="mm-days">
+        <figure><img src="/assets/img/en/map/sep13.webp" alt="Satellite picture of open water with boats circled" width="840" height="840" loading="lazy" decoding="async" /><figcaption>Sep 13, 2025</figcaption></figure>
+        <figure><img src="/assets/img/en/map/sep28.webp" alt="The same water on another day, with boats circled" width="840" height="840" loading="lazy" decoding="async" /><figcaption>Sep 28, 2025</figcaption></figure>
+        <figure><img src="/assets/img/en/map/oct26.webp" alt="The same water on a third day, with boats circled" width="840" height="840" loading="lazy" decoding="async" /><figcaption>Oct 26, 2025</figcaption></figure>
+        <figure><img src="/assets/img/en/map/nov02.webp" alt="The same water on a fourth day, with boats circled" width="840" height="840" loading="lazy" decoding="async" /><figcaption>Nov 2, 2025</figcaption></figure>
+        <figure><img src="/assets/img/en/map/jan04.webp" alt="The middle of the same water in January, with no boats" width="1050" height="525" loading="lazy" decoding="async" /><figcaption>Jan 4, 2026. The middle of the same water. Nobody.</figcaption></figure>
+        </div>
+      </section>
+      <section id="map" aria-labelledby="map-h">
+        <h2 id="map-h">3. Only places boats keep coming back to go on the map</h2>
+        <p>A place goes on the Fleet Map only if we saw boats there on at least <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">【four】</span> different days in <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">【two】</span> years of pictures.</p>
+        <figure><img src="/assets/img/en/map/overlay.svg" alt="Circles from four days laid over each other. Most of them fall in the same band of water" width="420" height="420" loading="lazy" decoding="async" /><ul class="mm-key" aria-label="Color for each day"><li><i style="--k:#ffffff"></i>Sep 13</li><li><i style="--k:#ffd84d"></i>Sep 28</li><li><i style="--k:#ff9a3d"></i>Oct 26</li><li><i style="--k:#7fd3ff"></i>Nov 2</li></ul><figcaption>The first four days above, laid on top of each other. This is a drawing, not a screen from the app.</figcaption></figure>
+        <p>Recent Fleets is different. It shows groups of boats from single recent clear days, each with the date of its picture.</p>
+      </section>
+      <section id="left-off" aria-labelledby="left-off-h">
+        <h2 id="left-off-h">What we leave off</h2>
+        <ul class="mm-list">
+        <li><strong>Anything from people who use the app</strong><span>Your catches, tracks and saved points don&#39;t go into this map.</span></li>
+        <li><strong>One boat on one day</strong><span>Someone stopping once doesn&#39;t put a place on the map.</span></li>
+        <li><strong>Boats inside harbors</strong><span>A full marina isn&#39;t a fishing spot.</span></li>
+        </ul>
+      </section>
+      <section id="cant-tell" aria-labelledby="cant-tell-h">
+        <h2 id="cant-tell-h">What we can&#39;t tell</h2>
+        <ul class="mm-list">
+        <li><strong>If they caught anything</strong><span>We see where boats were, not what they caught.</span></li>
+        <li><strong>If they were fishing</strong><span>Some of these boats may have been diving, sailing or working.</span></li>
+        <li><strong>What happened on cloudy days</strong><span>The satellite can&#39;t see boats through clouds. Some waters have fewer clear days than others.</span></li>
+        <li><strong>Where boats are now</strong><span>Every picture is from a day that has passed. The map isn&#39;t live.</span></li>
+        </ul>
+      </section>
+      <section id="burning" aria-labelledby="burning-h" style="margin-bottom:40px;">
+        <h2 id="burning-h">So, is this spot burning?</h2>
+        <p>Fair question. On that Sunday in July, everyone out there could see each other, and nobody&#39;s pin is on the map. If you think it still puts pressure on a spot, <a href="/en/#contact">tell us why</a>.</p>
+        <p class="section-link"><a href="/en/#fleet">See the Fleet Map →</a></p>
+      </section>
+      <p class="mm-note">Contains modified Copernicus Sentinel data (2025–2026). We cropped the pictures and brought out the colors. Not for navigation. <a href="/en/data-sources/">Data sources</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" style="margin-top: var(--section-gap);" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__row">
+      <a href="/en/" class="brand brand--footer" aria-label="Fleet Chart home">
+        <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+        <span class="brand__name">Fleet Chart</span>
+      </a>
+      <nav class="site-footer__links" aria-label="Footer navigation">
+        <a href="/en/">SUPPORT</a>
+        <a href="/en/privacy/">PRIVACY</a>
+        <a href="/en/terms/">TERMS</a>
+        <a href="/en/data-sources/">DATA SOURCES</a>
+        <a href="/en/#contact">CONTACT</a>
+        <a href="https://margheritaworks.com/">MARGHERITA WORKS</a>
+        <a href="/" class="lang-switch" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
+      </nav>
+    </div>
+    <p class="site-footer__copy" style="margin:0 0 6px;">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <!-- 下書き（Gemini の添削前）：Apple の商標の一文（戦略 14:35 の答え 14） -->
+    <p class="site-footer__copy" style="margin:0 0 6px;">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+    <div class="site-footer__copy">© 2026 Margherita Works ／ <a href="mailto:support@margheritaworks.com" style="color:inherit;">support@margheritaworks.com</a></div>
+  </div>
+</footer>
+
+<script defer src="/assets/js/store-src.js?v=2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ede13281e7b5473dad0fcfdd10a4c235"}'></script>
+</body>
+</html>
