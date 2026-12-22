@@ -180,7 +180,7 @@
           <h2 id="pp-network-heading">4. What we send to get sea conditions</h2>
           <p>To add tide, weather, seafloor type, and other information to a catch, the app sends the catch location and date and time as follows.</p>
           <ul>
-            <li><strong>Weather (temperature, weather, wind, and waves):</strong> The app sends the catch location (latitude and longitude) and date to Open-Meteo. The location isn't rounded and is sent to 5 decimal places (about 1 m, or 3 ft). To get the weather for a whole trip, it also sends the latitude and longitude of a point in the trip's area in the same way. For a trip with no catches, that point is one point of the track (where you first fished, or the first point). We don't store this information. To get forecasts for your home port and your next trip, the app also sends the latitude and longitude of your home port, recent catch locations, and your current location (rounded to about 1 km and stored on your device) to Open-Meteo.</li>
+            <li><strong>Weather (temperature, weather, wind, and waves):</strong> The app sends the catch location (latitude and longitude) and date to Open-Meteo. The location isn't rounded and is sent to 5 decimal places (about 1 m, or 3 ft). To get the weather for a whole trip, it also sends the latitude and longitude of a point in the trip's area in the same way. For a trip with no catches, that point is one point of the track (where you first fished, or the first point). We don't store this information. What is sent for forecasts is described in section 13.</li>
             <li><strong>Tides, currents, and seafloor data:</strong> Tide predictions come from NOAA CO-OPS tables and are calculated on your device. For seafloor type, reefs, and wrecks, the app sends an area centered on the catch location (±0.1° of latitude and longitude) to a server we manage (Cloudflare Workers). Because the area is centered on the catch, the catch location can be worked out from it. The server saves results in grid squares of about 25 km (0.25°) and deletes them within 90 days, to reuse them for the same place. It doesn't record which user asked.</li>
           </ul>
           <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): what is sent for weather and tide tables, and the U.S. server and retention</p>
@@ -188,7 +188,7 @@
           <p>When Fleet Chart Plus members, or people in their free trial, open Sea Now for a My Point, fleet spot, or Recent Fleets spot, the app sends the following for that spot.</p>
           <ul>
             <li>Wind and waves: the latitude and longitude, to 5 decimal places (about 1 m, or 3 ft), to Open-Meteo.</li>
-            <li>Water temp: the latitude and longitude rounded to 2 decimal places (about 1 km), to a server we manage (Cloudflare Workers), handled as in section 9.</li>
+            <li>Water temp: the latitude and longitude rounded to 2 decimal places (about 1 km), directly from your iPhone to NOAA CoastWatch.</li>
             <li>Seafloor type: an area centered on the spot (±0.1°), to a server we manage, handled as described above.</li>
             <li>Depth: worked out from data in the app, so nothing is sent.</li>
           </ul>
@@ -225,8 +225,9 @@
         <section id="pp-ai" aria-labelledby="pp-ai-heading">
           <h2 id="pp-ai-heading">8. Fleet Chart Plus and AI features</h2>
           <p>Reviews and Game Plans are written by AI. The app calculates the numbers and categories, and the AI only turns them into text.</p>
-          <p>To write the text, the app sends the area, date, time, depth, tide, seafloor type, species, size, and count to our server (Cloudflare). For a Review, it also sends the area name you gave and a grid square about 10 km (about 6 miles) across. The latitude and longitude of your catches, your tracks, and photos aren't sent. What's sent is used only to write the text and isn't kept on the server. The text is written with Cloudflare Workers AI.</p>
-          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): what the U.S. AI receives</p>
+          <h3 id="pp-ai-us">AI features (United States)</h3>
+          <p>Trip Reviews, Game Plans, and Monthly Reports send facts from your log to our server, where they are processed with Cloudflare Workers AI. These facts include species, sizes, times, depths, tides, weather, and the names you gave your areas. Coordinates, tracks, photos, and notes are never sent. What's sent is used only to write the text and isn't kept on the server.</p>
+          <h3 id="pp-ai-count">Free uses and purchases</h3>
           <p>To count free Reviews and Fleet Chart Plus use, the server stores only non-reversible (hashed) values of a device ID the app creates and your purchase ID (the App Store purchase ID on iPhone, or the Google Play purchase token on Android), with the counts. It doesn't store the content of your catches. We don't use these for ads or tracking. The device ID is a number the app creates. It isn't an advertising ID or a hardware ID.</p>
           <p>On Android, the app also sends the device ID to the server when it starts, to keep free counts in sync. When a Fleet Chart Plus member uses AI features, the server asks Google Play about the purchase token to check the subscription. Purchases are linked to an ID the app creates (it doesn't include your name or email address).</p>
           <p>Fleet Chart Plus is purchased through Apple's App Store (or Google Play on Android). We don't receive your payment information.</p>
@@ -236,8 +237,7 @@
         </section>
         <section id="pp-sst" aria-labelledby="pp-sst-heading">
           <h2 id="pp-sst-heading">9. Filling in water temp automatically</h2>
-          <p>To add satellite-measured sea surface temperature to catches where you didn't enter water temp by hand, the app sends the catch location rounded to 2 decimal places (about 1 km) and the date to our server (Cloudflare Workers). The server doesn't store the location. From the server, only the name of a 1° square of latitude and longitude and the date are passed to the sea surface temperature data provider. Nothing is sent for catches where you entered water temp by hand.</p>
-          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4)</p>
+          <p>To add satellite-measured sea surface temperature to catches where you didn't enter water temp by hand, the app sends the catch location rounded to 2 decimal places (about 1 km) and the date directly from your iPhone to NOAA CoastWatch. We don't receive or store it. Nothing is sent for catches where you entered water temp by hand.</p>
         </section>
         <section id="pp-mypoint" aria-labelledby="pp-mypoint-heading">
           <h2 id="pp-mypoint-heading">10. Saving My Points</h2>
@@ -269,9 +269,14 @@
         </section>
         <section id="pp-weather" aria-labelledby="pp-weather-heading">
           <h2 id="pp-weather-heading">13. Weather, wind, and wave forecasts</h2>
-          <p>Forecasts are first fetched from Open-Meteo. If that fails, the app fetches forecasts from the Norwegian Meteorological Institute (MET Norway) through our server (Cloudflare Workers). The location sent is rounded to 1 decimal place (roughly 10 km squares). Our server keeps forecasts briefly to reuse them for the same place, but doesn't record which user asked.</p>
-          <p>When you create a Game Plan, the app also sends a reference point (your home port, latest catch location, and so on) rounded to 1 decimal place, used only to choose the region for how-to information. No location is given to the AI. Planned trips and trip alerts are handled only on your device.</p>
-          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): NWS alerts and forecasts, NDBC buoys, and the water temp map in Outlook</p>
+          <h3 id="pp-weather-us">Forecasts and ocean data (United States)</h3>
+          <p>To show conditions for your area, the app sends an approximate location directly from your iPhone to the services below. The location is your home port, your latest catch, or your device's location. We don't receive or store it, and it isn't linked to your name.</p>
+          <ul>
+            <li><strong>Open-Meteo</strong> (wind and waves): latitude and longitude rounded to 3 decimal places (about 100 m).</li>
+            <li><strong>NOAA CoastWatch</strong> (sea surface temperature): latitude and longitude rounded to 2 decimal places (about 1 km).</li>
+          </ul>
+          <p>For National Weather Service forecasts and alerts and NOAA buoy readings, the app picks the nearest marine zone and buoy on your iPhone and sends only the zone or station ID to our server.</p>
+          <p>No location is given to the AI. Planned trips and trip alerts are handled only on your device.</p>
         </section>
         <section id="pp-metrics" aria-labelledby="pp-metrics-heading">
           <h2 id="pp-metrics-heading">14. Usage measurement</h2>
@@ -316,7 +321,6 @@
           <p>The app doesn't show ads and doesn't include outside analytics services. Usage counts are sent only to our server, as described in "Usage measurement." However, for the Android app installed from Google Play, Google Play may collect crash logs and app performance statistics and provide them to developers (this is part of how Google Play works; see <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>).</p>
           <p>We don't sell or provide catch data or personal information to third parties, except for the sending described in "What we send to get sea conditions," "What we send for Statistics," "Map display," "Place names," "Fleet Chart Plus and AI features," "In season and how-to information," "Filling in water temp automatically," "App authenticity checks," and "Weather, wind, and wave forecasts."</p>
           <p>We do not sell your personal information. We do not share it for targeted advertising based on your activity across other companies' websites or apps.</p>
-          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): add the Outlook data flows to this list</p>
           <h3 id="pp-dnt">Do Not Track</h3>
           <p>Fleet Chart does not track you across other companies' websites or apps, and it does not show ads. Because of this, the app and this website work the same way whether or not your browser or device sends a Do Not Track signal.</p>
           <p>This website counts page views with Cloudflare Web Analytics, which does not use cookies. It also saves the language you choose (English or Japanese) in your browser, so the site opens in that language next time. This website loads fonts from Google Fonts to display text. When it does, your IP address is sent to Google.</p>
