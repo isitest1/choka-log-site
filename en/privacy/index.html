@@ -138,7 +138,7 @@
       <article class="privacy-body">
         <section id="pp-language" aria-labelledby="pp-language-heading">
           <h2 id="pp-language-heading">About this translation</h2>
-          <p>This English version is provided for reference. If there is any difference between the English and Japanese versions, the Japanese version prevails.</p>
+          <p>For users in the United States, this English version prevails if there is any difference between the English and Japanese versions. For all other users, this English version is provided for reference, and the Japanese version prevails.</p>
         </section>
         <section id="pp-intro" aria-labelledby="pp-intro-heading">
           <h2 id="pp-intro-heading">1. Introduction</h2>
@@ -178,34 +178,29 @@
         </section>
         <section id="pp-network" aria-labelledby="pp-network-heading">
           <h2 id="pp-network-heading">4. What we send to get sea conditions</h2>
-          <p>To add tide, weather, seafloor type, and other information to a catch, the app sends the catch location and date and time as follows.</p>
+          <p>To add tide, weather, seafloor type, and other information to a catch, the app does the following.</p>
           <ul>
             <li><strong>Weather (temperature, weather, wind, and waves):</strong> The app sends the catch location (latitude and longitude) and date to Open-Meteo. The location isn't rounded and is sent to 5 decimal places (about 1 m, or 3 ft). To get the weather for a whole trip, it also sends the latitude and longitude of a point in the trip's area in the same way. For a trip with no catches, that point is one point of the track (where you first fished, or the first point). We don't store this information. What is sent for forecasts is described in section 13.</li>
-            <li><strong>Tides, currents, and seafloor data:</strong> Tide predictions come from NOAA CO-OPS tables and are calculated on your device. For seafloor type, reefs, and wrecks, the app sends an area centered on the catch location (±0.1° of latitude and longitude) to a server we manage (Cloudflare Workers). Because the area is centered on the catch, the catch location can be worked out from it. The server saves results in grid squares of about 25 km (0.25°) and deletes them within 90 days, to reuse them for the same place. It doesn't record which user asked.</li>
+            <li><strong>Tides and seafloor data:</strong> For tide predictions (NOAA CO-OPS), seafloor type, reefs, and wrecks, the app downloads data files from a server we manage (data.margheritaworks.com) and looks up the catch location on your device. The files are divided into 1° squares of latitude and longitude (about 100 km, or 60 miles, across). The app sends only the square's ID, not the catch location. The square ID shows only roughly which area you downloaded data for.</li>
           </ul>
-          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): what is sent for weather and tide tables, and the U.S. server and retention</p>
           <p>Catches without a confirmed location aren't sent.</p>
           <p>When Fleet Chart Plus members, or people in their free trial, open Sea Now for a My Point, fleet spot, or Recent Fleets spot, the app sends the following for that spot.</p>
           <ul>
-            <li>Wind and waves: the latitude and longitude, to 5 decimal places (about 1 m, or 3 ft), to Open-Meteo.</li>
+            <li>Wind, waves, and currents: the latitude and longitude rounded to 2 decimal places (about 1 km), directly from your iPhone to Open-Meteo.</li>
             <li>Water temp: the latitude and longitude rounded to 2 decimal places (about 1 km), directly from your iPhone to NOAA CoastWatch.</li>
-            <li>Seafloor type: an area centered on the spot (±0.1°), to a server we manage, handled as described above.</li>
-            <li>Depth: worked out from data in the app, so nothing is sent.</li>
+            <li>Tide: only the ID of the 1° square, to download the tide file as described above.</li>
           </ul>
-          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): tide for Sea Now</p>
           <p>Results for the same spot are kept on your device for 30 minutes.</p>
         </section>
         <section id="pp-analysis" aria-labelledby="pp-analysis-heading">
           <h2 id="pp-analysis-heading">5. What we send for Statistics</h2>
-          <p>To count conditions like depth, seafloor type, and reefs by the time you were actually fishing, the app looks up seafloor type, reefs, and wrecks near where you fished after you finish recording a track. It sends areas around the track to a server we manage (Cloudflare Workers).</p>
+          <p>To count conditions like depth, seafloor type, and reefs by the time you were actually fishing, the app looks up seafloor type, reefs, and wrecks near where you fished after you finish recording a track. It does this on your device, using the data files described in section 4.</p>
           <ul>
-            <li>For each 0.2° grid square (about 20 km, or 12 miles, across) that contains a point where you were fishing, it sends only an area of ±0.12° around the center of that square.</li>
-            <li>The track points themselves, times, and catch information aren't sent. Because the areas follow the grid, they show only which grid square you fished in.</li>
-            <li>This is sent when you finish recording a track, and also when you open or return to the app if there are trips not yet checked. It's also sent when you import a track (GPX). On Android, it's also sent after you restore from a backup.</li>
+            <li>To download the files, the app sends only the IDs of the 1° squares (about 100 km, or 60 miles, across) around where you were fishing.</li>
+            <li>The track points themselves, times, and catch information aren't sent.</li>
+            <li>This happens when you finish recording a track, and also when you open or return to the app if there are trips not yet checked. It also happens when you import a track (GPX). Files already on your device aren't downloaded again unless there is a new version.</li>
             <li>Depth is worked out from data in the app, so it isn't sent.</li>
           </ul>
-          <p>The server saves results as described in section 4 and doesn't record which user asked.</p>
-          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4)</p>
         </section>
         <section id="pp-map" aria-labelledby="pp-map-heading">
           <h2 id="pp-map-heading">6. Map display</h2>
@@ -214,8 +209,7 @@
             <li>On Android, it uses Google Maps (Google Maps SDK for Android). When the map is shown, Google collects device information, error logs, map interaction logs, map identifiers, and so on. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> for details.</li>
           </ul>
           <p>To draw contours and depth shading, the app downloads map data files from a server we manage (data.margheritaworks.com). The files are divided into 1° squares of latitude and longitude (about 100 km, or 60 miles, across). The app sends only the square's ID and the data version. It doesn't send latitude, longitude, your current location, or any device identifier. The square ID shows only roughly which area (about 100 km across) you downloaded a map for. The app connects when you move the map, when you open the app (to check for a new version, once every 24 hours), and when you download areas from Map Data. As with any connection, information about the connection itself, such as your IP address, reaches the server.</p>
-          <p>To show seafloor type, reefs, wrecks, and other sea information on the map, the app sends the area you're viewing (0.25° squares) to a server we manage (Cloudflare Workers) when you view or move the map. On Android, it also gets nearby squares in advance. Results are saved to reuse for the same square, but the server doesn't record which user asked. If you turn off all sea information layers, nothing is sent.</p>
-          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4): U.S. map files and sea information layers</p>
+          <p>To show seafloor type, reefs, wrecks, and other sea information on the map, the app downloads data files for the 1° squares you're viewing from the same server (data.margheritaworks.com). It sends only the square's ID. If you turn off all sea information layers, nothing is sent.</p>
           <p>To get detailed Fleet Map and Recent Fleets data, the app sends the name of the area. During your free trial, it also sends the date your trial started. For Fleet Chart Plus members, to check your subscription, the app sends a device ID the app creates and your purchase record (the App Store purchase record on iPhone, or the Google Play purchase token on Android), as with AI features (see section 8). Location (latitude and longitude) isn't sent.</p>
         </section>
         <section id="pp-place" aria-labelledby="pp-place-heading">
@@ -232,8 +226,8 @@
           <p>On Android, the app also sends the device ID to the server when it starts, to keep free counts in sync. When a Fleet Chart Plus member uses AI features, the server asks Google Play about the purchase token to check the subscription. Purchases are linked to an ID the app creates (it doesn't include your name or email address).</p>
           <p>Fleet Chart Plus is purchased through Apple's App Store (or Google Play on Android). We don't receive your payment information.</p>
           <h3 id="pp-season">In season and how-to information</h3>
-          <p>To show In season and how-to information on Outlook and Catch Book species screens, the app sends species and coastal region identifiers to our server and loads the information. The request also carries a device ID the app creates. Your location (latitude and longitude), photos, and catches aren't sent. Requests aren't stored in a database.</p>
-          <p class="en-todo">To confirm: U.S. data flows (iOS stage 4)</p>
+          <p>In season information comes from data in the app, so nothing is sent to show it.</p>
+          <p class="en-todo">To confirm: Whether the U.S. version shows how-to information, and where it comes from</p>
         </section>
         <section id="pp-sst" aria-labelledby="pp-sst-heading">
           <h2 id="pp-sst-heading">9. Filling in water temp automatically</h2>
