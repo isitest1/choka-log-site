@@ -181,16 +181,15 @@
           <p>To add tide, weather, seafloor type, and other information to a catch, the app does the following.</p>
           <ul>
             <li><strong>Weather (temperature, weather, wind, and waves):</strong> The app sends the catch location (latitude and longitude) and date to Open-Meteo. The location isn't rounded and is sent to 5 decimal places (about 1 m, or 3 ft). To get the weather for a whole trip, it also sends the latitude and longitude of a point in the trip's area in the same way. For a trip with no catches, that point is one point of the track (where you first fished, or the first point). We don't store this information. What is sent for forecasts is described in section 13.</li>
-            <li><strong>Tides and seafloor data:</strong> For tide predictions (NOAA CO-OPS), seafloor type, reefs, and wrecks, the app downloads data files from a server we manage (data.margheritaworks.com) and looks up the catch location on your device. The files are divided into 1° squares of latitude and longitude (about 100 km, or 60 miles, across). The app sends only the square's ID, not the catch location. The square ID shows only roughly which area you downloaded data for.</li>
+            <li><strong>Tides, depth, and seafloor data:</strong> For tide predictions (NOAA CO-OPS), estimated depth, seafloor type, reefs, and wrecks, the app downloads data files from a server we manage (data.margheritaworks.com) and looks up the catch location on your device. The files are divided into 1° squares of latitude and longitude (about 100 km, or 60 miles, across). The app sends only the square's ID, not the catch location. The square ID shows only roughly which area you downloaded data for.</li>
           </ul>
           <p>Catches without a confirmed location aren't sent.</p>
           <p>When Fleet Chart Plus members, or people in their free trial, open Sea Now for a My Point, fleet spot, or Recent Fleets spot, the app sends the following for that spot.</p>
           <ul>
             <li>Wind, waves, and currents: the latitude and longitude rounded to 2 decimal places (about 1 km), directly from your iPhone to Open-Meteo.</li>
             <li>Water temp: the latitude and longitude rounded to 2 decimal places (about 1 km), directly from your iPhone to NOAA CoastWatch.</li>
-            <li>Tide: only the ID of the 1° square, to download the tide file as described above.</li>
+            <li>Tide and depth: only the ID of the 1° square, to download the tide and depth files as described above. Depth is worked out on your device.</li>
           </ul>
-          <p class="en-todo">To confirm: Where the depth shown in Sea Now comes from, and what is sent to get it</p>
           <p>Results for the same spot are kept on your device for 30 minutes.</p>
         </section>
         <section id="pp-analysis" aria-labelledby="pp-analysis-heading">
@@ -200,7 +199,7 @@
             <li>To download the files, the app sends only the IDs of the 1° squares (about 100 km, or 60 miles, across) around where you were fishing.</li>
             <li>The track points themselves, times, and catch information aren't sent.</li>
             <li>This happens when you finish recording a track, and also when you open or return to the app if there are trips not yet checked. It also happens when you import a track (GPX). Files already on your device aren't downloaded again unless there is a new version.</li>
-            <li>Depth is worked out from data in the app, so it isn't sent.</li>
+            <li>Depth is also worked out on your device from the same kind of files, so the location isn't sent.</li>
           </ul>
         </section>
         <section id="pp-map" aria-labelledby="pp-map-heading">
@@ -227,8 +226,7 @@
           <p>On Android, the app also sends the device ID to the server when it starts, to keep free counts in sync. When a Fleet Chart Plus member uses AI features, the server asks Google Play about the purchase token to check the subscription. Purchases are linked to an ID the app creates (it doesn't include your name or email address).</p>
           <p>Fleet Chart Plus is purchased through Apple's App Store (or Google Play on Android). We don't receive your payment information.</p>
           <h3 id="pp-season">In season and how-to information</h3>
-          <p>In season information comes from data in the app, so nothing is sent to show it.</p>
-          <p class="en-todo">To confirm: Where how-to information in the Catch Book comes from, and what is sent to get it</p>
+          <p>In season and how-to information comes from data in the app, so nothing is sent to show it.</p>
         </section>
         <section id="pp-sst" aria-labelledby="pp-sst-heading">
           <h2 id="pp-sst-heading">9. Filling in water temp automatically</h2>
@@ -243,10 +241,9 @@
             <li>On Android, the user number and key are stored only on your device. They aren't included in automatic backups to your Google Account or in transfers to a new phone. After reinstalling or switching phones, you get a new user number, and you restore My Points from a backup (JSON or zip) exported from Data in Settings. Restored My Points are saved again on the server under the new user number.</li>
             <li><strong>How we use it:</strong> On iPhone, to restore My Points when you switch phones or reinstall, and to use the same My Points on several devices on the same Apple Account. On Android, only to save My Points on the server (they can't be restored from the server to another device). On both, we don't use it for ads or tracking, and we don't give it to third parties.</li>
             <li><strong>What we can see:</strong> My Points aren't shown to other users. But because they're stored on our server, we can technically see them. We look only when necessary, for example to investigate a problem.</li>
-            <li><strong>How to delete:</strong> Use Delete All Server Data in the app's Settings to delete all My Points on the server and all data linked to your user number. This can't be undone. On Android, after reinstalling, you can no longer delete the previous user number's data from the app (it's deleted automatically as described below). To delete it before reinstalling, use Delete All Server Data first.</li>
+            <li><strong>How to delete:</strong> Use "Delete my data from the server" in the app's Settings to delete all My Points on the server and all data linked to your user number. This can't be undone. On Android, after reinstalling, you can no longer delete the previous user number's data from the app (it's deleted automatically as described below). To delete it before reinstalling, use "Delete my data from the server" first.</li>
             <li><strong>How long we keep it:</strong> Data for a user number that hasn't been used for 24 months is deleted automatically. A "deleted" marker for a deleted My Point is kept for 90 days to tell your other devices it was deleted, and then removed.</li>
           </ul>
-          <p class="en-todo">To confirm: The in-app name of Delete All Server Data; U.S. data flows (iOS stage 4): U.S. server and retention</p>
         </section>
         <section id="pp-fleet-report" aria-labelledby="pp-fleet-report-heading">
           <h2 id="pp-fleet-report-heading">11. "This isn't a fishing spot" reports</h2>
@@ -287,11 +284,10 @@
               <tr><td>Camera (iPhone and Android)</td><td>Needed to take a photo and log a catch right away. Photos you take are stored only on your device.</td></tr>
               <tr><td>Location, while using the app (iPhone and Android)</td><td>Needed to record catch locations accurately on the map, show your location on the map, and record trip tracks. The app uses location after you close the screen only while recording a trip (see "Location and tracks"). The location where you take a photo becomes the catch location and is used as described in "What we send to get sea conditions." On Android, the app asks for precise and approximate location. You can log catches without allowing location.</td></tr>
               <tr><td>Location, always (iPhone)</td><td>Used to detect departures and start recording automatically. The app asks only when you turn on automatic departure detection in Settings (off by default). The Android app doesn't ask for location access when the app isn't in use.</td></tr>
-              <tr><td>Notifications (iPhone and Android)</td><td>Used for trip alerts, Go / No-go changes for a planned trip, and on-the-water alerts (Fleet Chart Plus). On iPhone, also used to tell you when automatic departure detection starts or ends a recording. On Android, also used to show that a trip is being recorded (asked the first time you record on Android 13 or later; you can record without allowing it). Notifications are created on your device and aren't sent from our servers.</td></tr>
+              <tr><td>Notifications (iPhone and Android)</td><td>Used to tell you when you can review a trip and when a Review is ready. With Fleet Chart Plus, also used to tell you when the forecast changes for a planned trip and when the next day matches your best conditions. On iPhone, also used to tell you when automatic departure detection starts or ends a recording. On Android, also used to show that a trip is being recorded (asked the first time you record on Android 13 or later; you can record without allowing it). Notifications are created on your device and aren't sent from our servers.</td></tr>
               <tr><td>Microphone and speech recognition (iPhone and Android)</td><td>Used to enter latitude and longitude by voice. Recognition runs only on your device. Neither your voice nor the recognized text is sent to Apple, Google, or our servers. On devices that can't recognize speech on the device, the microphone button isn't shown. On Android, available on Android 12 or later, and the app asks the first time you tap the microphone button.</td></tr>
             </tbody>
           </table>
-          <p class="en-todo">To confirm: Notification types in the U.S. version</p>
         </section>
         <section id="pp-feedback" aria-labelledby="pp-feedback-heading">
           <h2 id="pp-feedback-heading">16. Sending feedback</h2>
@@ -327,7 +323,7 @@
         <section id="pp-delete" aria-labelledby="pp-delete-heading">
           <h2 id="pp-delete-heading">20. Reviewing, changing, and deleting your information</h2>
           <p>Your catches, photos, and tracks are stored on your device. You can view, edit, and delete them in the app. Deleting the app also deletes these records from your device.</p>
-          <p>You can view, edit, and delete your My Points in the app. To delete all My Points and other data linked to your user number on our server, use Delete All Server Data in the app's Settings. This cannot be undone. Deleting the app does not delete data on our server.</p>
+          <p>You can view, edit, and delete your My Points in the app. To delete all My Points and other data linked to your user number on our server, use "Delete my data from the server" in the app's Settings. This cannot be undone. Deleting the app does not delete data on our server.</p>
           <p>To delete feedback you sent, please email <a href="mailto:support@margheritaworks.com">support@margheritaworks.com</a>.</p>
           <!-- 州法の 1 文（戦略 17:15。Gemini を通す前の新しい文） -->
           <p>We will not treat you differently for asking to know or delete your information. We will respond to your request within 45 days.</p>

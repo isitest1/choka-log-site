@@ -6,7 +6,7 @@
   <!-- 言語の振り分け（4.0）：人が切り替えで選んだ言語があればそれに、無ければブラウザーの言語（ja なら日本語、それ以外は英語）に合わせて、相手のページへ移る。検索のロボットは振り分けない。日英の組のページだけに置く -->
   <script>(function(){try{var K='chokalog.lang',P=location.pathname,cur=/^\/en(\/|$)/.test(P)?'en':'ja';function alt(l){return l==='en'?'/en'+P:(P.replace(/^\/en(?=\/|$)/,'')||'/');}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;var l=a.getAttribute('data-lang');try{localStorage.setItem(K,l);}catch(_){}if(location.hash&&a.getAttribute('href').indexOf('#')<0)a.href=alt(l)+location.hash;},true);if(/bot|crawl|spider|slurp|mediapartners|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent||''))return;var w=null;try{w=localStorage.getItem(K);}catch(_){}if(w!=='ja'&&w!=='en'){var L=(navigator.languages&&navigator.languages[0])||navigator.language||'';w=/^ja\b/i.test(L)?'ja':'en';}if(w!==cur)location.replace(alt(w)+location.search+location.hash);}catch(_){}})();</script>
   <!-- 4.0 の英語のページ（米国の利用者向け）。英文は Gemini の添削済み（戦略 17:15・20:55）。灰色の点線の枠は iOS の確定で埋める所（本番の前に消す） -->
-  <title>Terms of Use (Android) | Fleet Chart</title>
+  <title>Terms of Use | Fleet Chart</title>
   <meta name="description" content="Terms of Use for Fleet Chart on Android and Fleet Chart Plus: free features, subscription, payment, cancellation, and disclaimers." />
   <link rel="canonical" href="https://chokalog.margheritaworks.com/en/terms/" />
   <link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/terms/" />
@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://chokalog.margheritaworks.com/en/terms/" />
-  <meta property="og:title" content="Terms of Use (Android) | Fleet Chart" />
+  <meta property="og:title" content="Terms of Use | Fleet Chart" />
   <meta property="og:description" content="Terms of Use for Fleet Chart on Android and Fleet Chart Plus: free features, subscription, payment, cancellation, and disclaimers." />
   <meta property="og:image" content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
   <meta property="og:locale" content="en_US" />
@@ -73,7 +73,7 @@
   <div class="container">
     <div class="privacy-page-header" style="padding-top: 48px;">
       <span class="label label--blue" style="display:block; margin-bottom:16px;">LEGAL</span>
-      <h1 style="margin:0 0 12px; font-size:var(--text-display); font-weight:700; line-height:1.28;">Terms of Use (Android)</h1>
+      <h1 style="margin:0 0 12px; font-size:var(--text-display); font-weight:700; line-height:1.28;">Terms of Use</h1>
       <p style="margin:0; font-size:var(--text-caption); font-weight:500; color:var(--color-ink-muted);">Last updated: <span class="en-todo" style="display:inline; padding:0 6px; margin:0;">[Month D, YYYY]</span></p>
     </div>
   </div>
