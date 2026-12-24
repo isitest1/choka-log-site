@@ -181,13 +181,14 @@
           <p>To add tide, weather, seafloor type, and other information to a catch, the app does the following.</p>
           <ul>
             <li><strong>Weather (temperature, weather, wind, and waves):</strong> The app sends the catch location (latitude and longitude) and date to Open-Meteo. The location isn't rounded and is sent to 5 decimal places (about 1 m, or 3 ft). To get the weather for a whole trip, it also sends the latitude and longitude of a point in the trip's area in the same way. For a trip with no catches, that point is one point of the track (where you first fished, or the first point). We don't store this information. What is sent for forecasts is described in section 13.</li>
+            <li><strong>Currents:</strong> The app sends the date and the latitude and longitude rounded to 2 decimal places (about 1 km), directly from your device to Open-Meteo. For a whole trip, it sends a point in the trip's area in the same way. We don't receive or store this information.</li>
             <li><strong>Tides, depth, and seafloor data:</strong> For tide predictions (NOAA CO-OPS), estimated depth, seafloor type, reefs, and wrecks, the app downloads data files from a server we manage (data.margheritaworks.com) and looks up the catch location on your device. The files are divided into 1° squares of latitude and longitude (about 100 km, or 60 miles, across). The app sends only the square's ID, not the catch location. The square ID shows only roughly which area you downloaded data for.</li>
           </ul>
           <p>Catches without a confirmed location aren't sent.</p>
           <p>When Fleet Chart Plus members, or people in their free trial, open Sea Now for a My Point, fleet spot, or Recent Fleets spot, the app sends the following for that spot.</p>
           <ul>
-            <li>Wind, waves, and currents: the latitude and longitude rounded to 2 decimal places (about 1 km), directly from your iPhone to Open-Meteo.</li>
-            <li>Water temp: the latitude and longitude rounded to 2 decimal places (about 1 km), directly from your iPhone to NOAA CoastWatch.</li>
+            <li>Wind, waves, and currents: the latitude and longitude rounded to 2 decimal places (about 1 km), directly from your device to Open-Meteo.</li>
+            <li>Water temp: the approximate location, in the same way as section 9.</li>
             <li>Tide, depth, and seafloor type: only the ID of the 1° square, to download the files as described above. The spot is looked up on your device, so its location isn't sent.</li>
           </ul>
           <p>Results for the same spot are kept on your device for 30 minutes.</p>
@@ -230,7 +231,13 @@
         </section>
         <section id="pp-sst" aria-labelledby="pp-sst-heading">
           <h2 id="pp-sst-heading">9. Filling in water temp automatically</h2>
-          <p>To add satellite-measured sea surface temperature to catches where you didn't enter water temp by hand, the app sends the catch location rounded to 2 decimal places (about 1 km) and the date directly from your iPhone to NOAA CoastWatch. We don't receive or store it. Nothing is sent for catches where you entered water temp by hand.</p>
+          <p>To add sea surface temperature to catches where you didn't enter water temp by hand, the app asks the sources below, in this order. If a source is slow or doesn't answer, the app also asks the next one.</p>
+          <ul>
+            <li><strong>NASA</strong> (satellite data): The app sends the date and the catch location, rounded to 1 decimal place (about 10 km, or 6 miles), to our server, and our server gets the temperature from NASA. The server keeps the temperature for each square and date for up to 30 days so it can answer again quickly. Nothing that identifies you is kept with it. Your IP address is used only to limit the number of requests.</li>
+            <li><strong>NOAA CoastWatch</strong> (satellite data): The app sends the date and the location, rounded to 2 decimal places (about 1 km), directly from your device.</li>
+            <li><strong>Open-Meteo</strong> (values from an ocean model): The app sends the date and the location, rounded to 2 decimal places (about 1 km), directly from your device.</li>
+          </ul>
+          <p>Nothing is sent for catches where you entered water temp by hand.</p>
         </section>
         <section id="pp-mypoint" aria-labelledby="pp-mypoint-heading">
           <h2 id="pp-mypoint-heading">10. Saving My Points</h2>
@@ -262,12 +269,12 @@
         <section id="pp-weather" aria-labelledby="pp-weather-heading">
           <h2 id="pp-weather-heading">13. Weather, wind, and wave forecasts</h2>
           <h3 id="pp-weather-us">Forecasts and ocean data (United States)</h3>
-          <p>To show conditions for your area, the app sends an approximate location directly from your iPhone to the services below. The location is your home port, your latest catch, or your device's location. We don't receive or store it, and it isn't linked to your name.</p>
+          <p>To show conditions for your area, the app sends an approximate location to the services below. The location is your home port, your latest catch, or your device's location. It isn't linked to your name.</p>
           <ul>
-            <li><strong>Open-Meteo</strong> (wind and waves): latitude and longitude rounded to 3 decimal places (about 100 m).</li>
-            <li><strong>NOAA CoastWatch</strong> (sea surface temperature): latitude and longitude rounded to 2 decimal places (about 1 km).</li>
+            <li><strong>Open-Meteo</strong> (wind and waves): latitude and longitude rounded to 3 decimal places (about 100 m), directly from your device. We don't receive or store it.</li>
+            <li><strong>Sea surface temperature</strong>: handled in the same way as section 9.</li>
           </ul>
-          <p>For National Weather Service forecasts and alerts and NOAA buoy readings, the app picks the nearest marine zone and buoy on your iPhone and sends only the zone or station ID to our server.</p>
+          <p>For National Weather Service forecasts and alerts and NOAA buoy readings, the app picks the nearest marine zone and buoy on your device and sends only the zone or station ID to our server.</p>
           <p>No location is given to the AI. Planned trips and trip alerts are handled only on your device.</p>
         </section>
         <section id="pp-metrics" aria-labelledby="pp-metrics-heading">
