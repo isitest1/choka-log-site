@@ -197,10 +197,10 @@
         <div class="phone-frame">
           <div class="focus-demo__screen">
             <img data-shot="outlook" class="seq-shot" src="/assets/img/en/outlook.webp" alt="The Outlook screen, with a Go / No-go card, a wind graph, and a five-day outlook." width="644" height="1400" loading="lazy" decoding="async" />
-            <span class="focus-box" style="--i:0;left:1.8%;top:28.2%;width:41.2%;height:3.5%"></span>
-            <span class="focus-box" style="--i:1;left:5.6%;top:42.3%;width:62.5%;height:7.6%"></span>
-            <span class="focus-box" style="--i:2;left:5.6%;top:50.5%;width:88.8%;height:19.2%"></span>
-            <span class="focus-box" style="--i:3;left:5.6%;top:70%;width:88.8%;height:5.9%"></span>
+            <span class="focus-box" style="--i:0;left:1.8%;top:21.5%;width:41.2%;height:3.5%"></span>
+            <span class="focus-box" style="--i:1;left:5.6%;top:35.7%;width:62.5%;height:7.6%"></span>
+            <span class="focus-box" style="--i:2;left:5.6%;top:43.9%;width:88.8%;height:19.2%"></span>
+            <span class="focus-box" style="--i:3;left:5.6%;top:63.4%;width:88.8%;height:5.9%"></span>
           </div>
         </div>
         <ol class="focus-list" aria-label="What Outlook shows">
@@ -226,6 +226,9 @@
           <li>State and federal boundaries.</li>
           <li>Enter a latitude and longitude to jump to that point. You can say it, too.</li>
         </ul>
+        <div class="small-shots map-shots">
+          <img data-shot="coord-input" src="/assets/img/en/coord-input.webp" alt="The screen for entering coordinates, with a number pad and microphone buttons." width="644" height="1400" loading="lazy" decoding="async" />
+        </div>
         <p class="price-fine">Not for navigation.</p>
       </div>
       <figure class="phone-one">
@@ -241,19 +244,27 @@
         <h2 id="howto-heading" class="section-heading"><span class="tt-orange"><span class="nw">No time</span></span> <span class="nw">to type</span> <span class="nw">on a boat.</span></h2>
         <p class="section-lead">Just take one photo. Species, depth and tide are logged automatically.</p>
       </div>
-      <!-- 演出：釣果の画面の項目に順に枠を当て、最後に同じ釣行の地図へ替えて、釣れた場所に枠を当てる（/assets/js/focus-demo.js）。縦長の釣果の画面が届いたら、日本語と同じ「下へ送る」形に替える -->
-      <figure class="focus-demo js-focus-demo">
+      <!-- 演出：釣果の縦長の画面（catch-long）の項目に順に枠を当て、潮の後に画面を下へ送って残りの項目と釣れた場所の地図へ（日本語のトップと同じ形。/assets/js/focus-demo.js）。時刻の帯と下のタブは動かさない -->
+      <figure class="focus-demo js-focus-demo" style="--scroll-at:4">
         <div class="phone-frame">
-          <div class="focus-demo__screen focus-demo__screen--clip">
-            <img data-shot="catch" class="seq-shot" style="--i:0" src="/assets/img/en/catch.webp" alt="A Mahi-Mahi catch with its length, weight, depth, water temp, tide chart, wind, waves, and seafloor type." width="644" height="1400" loading="lazy" decoding="async" />
-            <span class="focus-box" style="--i:0;left:2.6%;top:22.8%;width:45.4%;height:4.3%"></span>
-            <span class="focus-box" style="--i:1;left:3.3%;top:38.7%;width:46.2%;height:10.6%"></span>
-            <span class="focus-box" style="--i:2;left:3.3%;top:54.1%;width:93.4%;height:25.2%"></span>
-            <span class="focus-box" style="--i:3;left:50.6%;top:38%;width:46%;height:12%"></span>
-            <span class="focus-box" style="--i:4;left:73.1%;top:79.4%;width:23.6%;height:7.1%"></span>
-            <span class="focus-box" style="--i:5;left:3.3%;top:79.4%;width:69.6%;height:7.1%"></span>
-            <img data-shot="trip-track" class="seq-shot seq-shot--abs seq-shot--fade" style="--i:6" src="/assets/img/en/trip-track.webp" alt="A trip on the map, with the track, drifts, and the species caught along the way." width="644" height="1400" loading="lazy" decoding="async" />
-            <span class="focus-box" style="--i:6;left:84.6%;top:69.4%;width:14.6%;height:3.4%"></span>
+          <div class="focus-demo__screen focus-demo__screen--scroll">
+            <div class="focus-demo__track" style="--scroll:40.85%">
+            <img data-shot="catch-long" src="/assets/img/en/catch-long.webp" alt="A Mahi-Mahi catch with its length, weight, depth, water temp, tide chart, weather, wind, waves, seafloor type, current, reefs, and a map of where it was caught." width="750" height="2757" loading="lazy" decoding="async" />
+            <span class="focus-box" style="--i:0;left:4.0%;top:25.31%;width:43.1%;height:2.53%"></span>
+            <span class="focus-box" style="--i:1;left:3.6%;top:34.74%;width:45.4%;height:6.00%"></span>
+            <span class="focus-box" style="--i:2;left:6.0%;top:44.26%;width:63.0%;height:2.08%"></span>
+            <span class="focus-box" style="--i:3;left:50.9%;top:34.33%;width:45.4%;height:6.81%"></span>
+            <span class="focus-box focus-box--after-scroll" style="--i:4;left:4.0%;top:47.06%;width:92.0%;height:11.28%"></span>
+            <span class="focus-box focus-box--after-scroll" style="--i:5;left:73.5%;top:58.79%;width:22.4%;height:3.97%"></span>
+            <span class="focus-box focus-box--after-scroll" style="--i:6;left:27.4%;top:63.16%;width:45.6%;height:4.78%"></span>
+            <span class="focus-box focus-box--after-scroll" style="--i:7;left:27.2%;top:58.79%;width:22.6%;height:3.97%"></span>
+            <span class="focus-box focus-box--after-scroll" style="--i:8;left:4.3%;top:58.79%;width:22.4%;height:3.97%"></span>
+            <span class="focus-box focus-box--after-scroll" style="--i:9;left:50.4%;top:58.79%;width:22.4%;height:3.97%"></span>
+            <span class="focus-box focus-box--after-scroll" style="--i:10;left:4.3%;top:63.16%;width:22.4%;height:4.78%"></span>
+            <span class="focus-box focus-box--after-scroll" style="--i:11;left:3.6%;top:68.62%;width:92.7%;height:25.17%"></span>
+            </div>
+            <img class="focus-demo__fixed focus-demo__fixed--top" src="/assets/img/en/catch-status.webp" alt="" width="750" height="116" loading="lazy" decoding="async" />
+            <img class="focus-demo__fixed focus-demo__fixed--bottom" src="/assets/img/en/catch-tabbar.webp" alt="" width="750" height="154" loading="lazy" decoding="async" />
           </div>
         </div>
         <ol class="focus-list" aria-label="What gets filled in">
@@ -261,9 +272,14 @@
           <li style="--i:1">Depth</li>
           <li style="--i:2">Tide</li>
           <li style="--i:3">Water temp</li>
-          <li style="--i:4">Seafloor type</li>
-          <li style="--i:5">Wind, weather, waves</li>
-          <li style="--i:6">Where you caught it</li>
+          <li class="focus-list__after-scroll" style="--i:4">Tide chart</li>
+          <li class="focus-list__after-scroll" style="--i:5">Seafloor type</li>
+          <li class="focus-list__after-scroll" style="--i:6">Reefs, wrecks</li>
+          <li class="focus-list__after-scroll" style="--i:7">Wind</li>
+          <li class="focus-list__after-scroll" style="--i:8">Weather</li>
+          <li class="focus-list__after-scroll" style="--i:9">Waves</li>
+          <li class="focus-list__after-scroll" style="--i:10">Current</li>
+          <li class="focus-list__after-scroll" style="--i:11">Where you caught it</li>
         </ol>
       </figure>
     </div>
@@ -348,7 +364,7 @@
       <div class="mini-grid mini-grid--many">
         <figure class="mini-card"><img data-shot="trip-track" src="/assets/img/en/trip-track.webp" alt="A trip on the map, with the track, drifts, and the species caught along the way." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Trip tracks</figcaption></figure>
         <figure class="mini-card"><img data-shot="catch" src="/assets/img/en/catch.webp" alt="A Mahi-Mahi catch with its length, weight, depth, water temp, tide chart, wind, waves, and seafloor type." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Catch details</figcaption></figure>
-        <figure class="mini-card"><img data-shot="trip-timeline" src="/assets/img/en/trip-timeline.webp" alt="A trip with its track on the map and a timeline of the day." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Trip timeline</figcaption></figure>
+        <figure class="mini-card"><img data-shot="trip-timeline-b" src="/assets/img/en/trip-timeline-b.webp" alt="A trip timeline with the tide, current, wind and weather, and a list of the day&#x27;s catches." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Trip timeline</figcaption></figure>
         <figure class="mini-card"><img data-shot="stats-top" src="/assets/img/en/stats-top.webp" alt="The top of Statistics, with total catches, trips, catches per trip, the Productive Conditions card, and trends." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Statistics</figcaption></figure>
         <figure class="mini-card"><img data-shot="stats-depth-moon" src="/assets/img/en/stats-depth-moon.webp" alt="The depth by moon phase table, switched to per hour, with more productive combinations in darker colors." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Depth × moon phase</figcaption></figure>
         <figure class="mini-card"><img data-shot="log-gallery" src="/assets/img/en/log-gallery.webp" alt="The log in Gallery view, with catch photos in a grid." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Gallery</figcaption></figure>

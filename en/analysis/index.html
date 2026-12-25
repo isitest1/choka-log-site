@@ -71,6 +71,9 @@
       box-shadow: 0 10px 34px rgba(11, 26, 33, .16);
       display: block;
     }
+    .shot__pair { display: flex; justify-content: center; gap: 16px; width: 100%; }
+    .shot__pair img { flex: 1 1 0; min-width: 0; height: auto; }
+    @media (max-width: 767px) { .shot__pair { gap: 10px; } .shot__pair img { border-radius: 21px; } }
     .shot--wide img {
       max-width: 460px;
       border-radius: var(--radius-img);
@@ -269,7 +272,7 @@
           <div class="insight-quote"><strong>Rising tide made up 35% of the time, but you had no catches</strong></div>
           <p>This matters too. If you know which conditions you fish often without catching, you can use that time for another spot or another target. In the trend list, unproductive conditions get a gray "−".</p>
           <figure class="shot">
-            <img data-shot="stats-trends" src="/assets/img/en/stats-trends.webp" alt="The trend list, with an unproductive condition marked with a gray minus sign and a trend marked △." loading="lazy" width="300" />
+            <img data-shot="stats-trends" src="/assets/img/en/stats-trends.webp" alt="The trend list, with a trend marked ○ and an unproductive condition marked with a gray minus sign." loading="lazy" width="300" />
             <figcaption>The trend list. Positive trends (○) and unproductive conditions (gray "−") appear together.</figcaption>
           </figure>
           <p>Water temp is filled in automatically from satellite sea surface temperature, and you can also view it in Distribution by condition, in steps of about 4°F.</p>
@@ -343,7 +346,10 @@
           <p><strong>Name areas the way you call them.</strong> Areas are created automatically, but you can rename them in Settings under Manage Areas. A name you recognize, like "my usual reef," makes the lines in Statistics easier to read.</p>
           <p><strong>Confirm the species from the suggestions.</strong> Catches without a species can't be used for species trends. You can name unconfirmed catches all at once by tapping Review at the top of the Catch Book.</p>
           <figure class="shot">
-            <img data-shot="trip-timeline" src="/assets/img/en/trip-timeline.webp" alt="A trip with its track on the map and a timeline of the day." loading="lazy" width="300" />
+            <div class="shot__pair">
+              <img data-shot="trip-timeline" src="/assets/img/en/trip-timeline.webp" alt="The top of a trip screen, with distance, fishing time, drift speed, and the track on the map." loading="lazy" width="300" />
+              <img data-shot="trip-timeline-b" src="/assets/img/en/trip-timeline-b.webp" alt="A trip timeline with the tide, current, wind and weather, and a list of the day&#x27;s catches." loading="lazy" width="300" />
+            </div>
             <figcaption>The trip screen: distance, fishing time, drift speed, a map with your track, and a timeline from leaving port to returning.</figcaption>
           </figure>
         </section>
