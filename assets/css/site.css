@@ -2736,3 +2736,12 @@ html[lang="en"] {
 .lang-foot a { color: inherit; }
 /* 英語の 3 つの手順：PC で、1 行の箱も 2 行の箱と同じ高さにする */
 @media (min-width: 768px) { html[lang="en"] .flow--open .flow__item > summary { box-sizing: border-box; min-height: calc(2.8em + 24px); } }
+
+/* 4.0：トップの背景に、桟橋とボートの写真をうっすら敷く（見本 A） */
+.hero { max-width: none; position: relative; isolation: isolate; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(252,252,250,.86), rgba(252,252,250,.60) 38%, rgba(252,252,250,.22) 60%), url('/assets/img/4.0/hero-pier-1600.webp') 72% 100% / cover no-repeat; }
+.hero .hero__fine, .hero .hero__sub--lead { color: #12242c; font-weight: 600; }
+@media (max-width: 767px) {
+  .hero { padding-bottom: 14px; }
+  .hero::before { background: linear-gradient(rgba(252,252,250,.84), rgba(252,252,250,.55) 45%, rgba(252,252,250,.18) 70%, rgba(252,252,250,.86) 96%), url('/assets/img/4.0/hero-pier-sp.webp') 54% 100% / cover no-repeat; }
+}
