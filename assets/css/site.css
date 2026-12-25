@@ -2761,3 +2761,8 @@ html[lang="en"] {
 @media (max-width: 359px) { html[lang="en"] .price-boxes { grid-template-columns: 1fr; } }
 /* 端末の画像が出るまでの間、中に背景の写真が透けないようにする */
 .hero .phone-mockup__screen { background: #e6ecef; }
+
+/* 端末の枠に入れた動画（英語の Outlook）：画面の形のまま、ほかの端末の写真と同じ大きさで見せる */
+.loop-video .phone-frame { width: 300px; max-width: 100%; }
+.loop-video .phone-frame video { width: 100%; height: auto; max-height: none; aspect-ratio: 588 / 1280; border-radius: var(--pf-r); box-shadow: 0 0 0 var(--pf-p) var(--pf-bezel), 0 12px 32px rgba(11, 26, 33, .28); }
+@media (max-width: 767px) { .loop-video .phone-frame { width: 260px; } }

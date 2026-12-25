@@ -156,7 +156,7 @@
         </div>
         <p class="section-link"><a href="#plus">See pricing and what's included →</a></p>
       </div>
-      <!-- 演出：船団の形（Jupiter）→ 月ごとの船の多さ（下から出る）→ ここへ行く → 直近船団（Long Branch の南。日付を囲む）（/assets/js/focus-demo.js）。Sea Now は写真が届いたら足す -->
+      <!-- 演出：船団の形（Jupiter）→ 月ごとの船の多さ（下から出る）→ ここへ行く → 直近船団（Long Branch の南。日付を囲む）（/assets/js/focus-demo.js）→ Sea Now（下から出る） -->
       <figure class="focus-demo focus-demo--big js-focus-demo" style="--step:1.4s; flex-wrap:wrap;">
         <div class="phone-frame">
           <div class="focus-demo__screen focus-demo__screen--clip">
@@ -165,6 +165,8 @@
             <img data-shot="map-fleet-go" class="seq-shot seq-shot--abs" style="--i:2" src="/assets/img/en/map-fleet-go.webp" alt="Go Here on the map off Jupiter, Florida, with a straight line from the boat to a fleet spot, and the distance and bearing." width="644" height="1400" loading="lazy" decoding="async" />
             <img data-shot="recent-fleets" class="seq-shot seq-shot--abs" style="--i:3" src="/assets/img/en/recent-fleets.webp" alt="Recent Fleets on the map south of Long Branch, New Jersey, with the date of each satellite image." width="644" height="1400" loading="lazy" decoding="async" />
             <span class="focus-box" style="--i:3.4;left:49%;top:21.6%;width:41.5%;height:6.8%"></span>
+            <img data-shot="sea-now" class="seq-shot seq-shot--abs seq-shot--rise" style="--i:4.6" src="/assets/img/en/sea-now.webp" alt="Sea Now for a saved spot, with wind, waves, tide, depth, water temp, and seafloor type." width="644" height="1400" loading="lazy" decoding="async" />
+            <span class="focus-box" style="--i:5.2;left:2.3%;top:23.7%;width:95.3%;height:39.3%"></span>
           </div>
         </div>
         <ol class="focus-list" aria-label="What you'll see">
@@ -172,6 +174,7 @@
           <li style="--i:1">Monthly boat activity</li>
           <li style="--i:2">Go Here</li>
           <li style="--i:3">Recent Fleets</li>
+          <li style="--i:4.6">Sea Now</li>
         </ol>
       </figure>
     </div>
@@ -192,23 +195,16 @@
         </ul>
         <p class="price-fine">The decision to go out is always yours.</p>
       </div>
-      <!-- 演出：写真 1 枚に順に枠を当てる（/assets/js/focus-demo.js）。録画が届いたら、日本語と同じ動画（js-section-video）に替える -->
-      <figure class="focus-demo js-focus-demo" style="--step:1.2s; flex-wrap:wrap;">
-        <div class="phone-frame">
-          <div class="focus-demo__screen">
-            <img data-shot="outlook" class="seq-shot" src="/assets/img/en/outlook.webp" alt="The Outlook screen, with a Go / No-go card, a wind graph, and a five-day outlook." width="644" height="1400" loading="lazy" decoding="async" />
-            <span class="focus-box" style="--i:0;left:1.8%;top:21.5%;width:41.2%;height:3.5%"></span>
-            <span class="focus-box" style="--i:1;left:5.6%;top:35.7%;width:62.5%;height:7.6%"></span>
-            <span class="focus-box" style="--i:2;left:5.6%;top:43.9%;width:88.8%;height:19.2%"></span>
-            <span class="focus-box" style="--i:3;left:5.6%;top:63.4%;width:88.8%;height:5.9%"></span>
-          </div>
+      <!-- 録画（12/26 iPhone。サンディエゴ。Now を下へ送り、In season の魚を押して Plan へ）。日本語の「いまの海」と同じく、画面に入ったら流す -->
+      <figure class="loop-video">
+        <div class="loop-video__frame phone-frame">
+          <video class="js-section-video" muted loop playsinline preload="none" width="588" height="1280"
+            poster="/assets/img/en/outlook-poster.webp"
+            aria-label="Outlook, scrolling from Go / No-go and the wind graph to Your next trip, Recent Fleets, the NWS marine forecast, the nearest buoy, water temp, tides, and fish in season. Tapping a fish opens its Game Plan.">
+            <source src="/assets/img/en/outlook.mp4" type="video/mp4" />
+          </video>
+          <button type="button" class="loop-video__play" aria-label="Play the video">▶ Play</button>
         </div>
-        <ol class="focus-list" aria-label="What Outlook shows">
-          <li style="--i:0">Your own limits</li>
-          <li style="--i:1">Wind, seas and gusts</li>
-          <li style="--i:2">Wind graph</li>
-          <li style="--i:3">Go or No-go, day by day</li>
-        </ol>
       </figure>
     </div>
   </section>
@@ -306,31 +302,33 @@
       <div class="split__text">
         <span class="tag">Free</span>
         <h2 id="plan-heading" class="section-heading"><span class="tt-orange"><span class="nw">Plan</span></span> <span class="nw">your next trip.</span></h2>
-        <p class="section-lead">Pick a date and a target species to get a Game Plan.</p>
+        <p class="section-lead">Tap Plan in Outlook for a suggested day and fish, already filled in. Tap another, and the whole plan changes.</p>
         <ul class="lead-list">
-          <li>Every day in the forecast, marked <strong>Go</strong> or <strong style="white-space:nowrap;">No-go</strong>.</li>
-          <li><strong>Prime window</strong>, <strong>depth range</strong> and <strong>rig</strong>.</li>
-          <li>The day's tides and wind, plus <strong>bait</strong> and the <strong>season</strong> for that fish.</li>
+          <li>The <strong>prime window</strong> for that day and fish, plus the <strong>depth range</strong>, <strong>rig</strong> and <strong>bait</strong> where available.</li>
+          <li>The day's <strong>tides</strong>, and how to fish for that species.</li>
+          <li>With <strong>Plus</strong>, a map of that depth range, with any matching <strong>Recent Fleets</strong> numbered, and <strong>your own records</strong>.</li>
           <li>Save it as an <strong>upcoming trip</strong> and open it offline.</li>
         </ul>
         <p class="price-fine">AI can also write up the plan using your own log. You get 3 free AI uses in total, shared with Trip Reviews.</p>
       </div>
-      <!-- 演出：日 → 魚 → 作戦 → 根拠 の順に枠を当てる（/assets/js/focus-demo.js）。日と魚を選ぶ画面の写真が届いたら、日本語と同じ「画面を順に替える」形に替える -->
-      <figure class="focus-demo js-focus-demo" style="--step:1.2s; flex-wrap:wrap;">
+      <!-- 演出：日と魚が入った画面 → 別の魚を押す（画面が替わる）→ 時間と水深 → 地図（/assets/js/focus-demo.js）。仕掛けと餌は、資料の無い魚では欄ごと出ない -->
+      <figure class="focus-demo js-focus-demo" style="--step:1.6s; flex-wrap:wrap;">
         <div class="phone-frame">
-          <div class="focus-demo__screen">
-            <img data-shot="game-plan" class="seq-shot" style="--i:0" src="/assets/img/en/game-plan.webp" alt="A Game Plan for a chosen date and species, with a prime window and depth range." width="644" height="1400" loading="lazy" decoding="async" />
-            <span class="focus-box" style="--i:0;left:39%;top:13.8%;width:22%;height:9%"></span>
-            <span class="focus-box" style="--i:1;left:2.5%;top:27.9%;width:27.7%;height:5.3%"></span>
-            <span class="focus-box" style="--i:2;left:5.8%;top:45.6%;width:62.5%;height:6.6%"></span>
-            <span class="focus-box" style="--i:3;left:5.8%;top:72.4%;width:79%;height:5.1%"></span>
+          <div class="focus-demo__screen focus-demo__screen--clip">
+            <img data-shot="plan-1" class="seq-shot" style="--i:0" src="/assets/img/en/plan-1.webp" alt="A Game Plan for Mahi-Mahi on a chosen day, with a prime window, depth, rig, bait, and a map of that depth range." width="644" height="1400" loading="lazy" decoding="async" />
+            <span class="focus-box" style="--i:0;left:82.3%;top:17.2%;width:14.0%;height:7.4%"></span>
+            <span class="focus-box" style="--i:0;left:5.7%;top:33.4%;width:26.5%;height:8.3%"></span>
+            <img data-shot="plan-2" class="seq-shot seq-shot--abs" style="--i:1" src="/assets/img/en/plan-2.webp" alt="The same day with Yellowtail Snapper chosen. The prime window, depth, and map have changed." width="644" height="1400" loading="lazy" decoding="async" />
+            <span class="focus-box" style="--i:1;left:30.0%;top:33.4%;width:40.0%;height:8.3%"></span>
+            <span class="focus-box" style="--i:2;left:4.7%;top:46.5%;width:91.3%;height:11.2%"></span>
+            <span class="focus-box" style="--i:3;left:6.0%;top:58.3%;width:88.0%;height:18.1%"></span>
           </div>
         </div>
         <ol class="focus-list" aria-label="How it works">
-          <li style="--i:0">Pick a date</li>
-          <li style="--i:1">Pick a species</li>
-          <li style="--i:2">Prime window and depth range</li>
-          <li style="--i:3">What it's based on</li>
+          <li style="--i:0">A day and fish, filled in</li>
+          <li style="--i:1">Tap another fish</li>
+          <li style="--i:2">Time and depth change</li>
+          <li style="--i:3">With Plus, the map, too</li>
         </ol>
       </figure>
     </div>
@@ -405,7 +403,7 @@
           <h4 class="pc__title">The sea right now, at that spot.</h4>
           <p>Tap a My Point, fleet spot or Recent Fleets dot to see wind, waves, tide, depth, water temp and seafloor type for that spot.</p>
         </div>
-        <div class="pc__shot pc__shot--sm phone-frame"><img data-shot="sea-now" src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
+        <div class="pc__shot pc__shot--sm phone-frame"><img data-shot="sea-now" src="/assets/img/en/sea-now.webp" alt="Sea Now for a saved spot, with wind, waves, tide, depth, water temp, and seafloor type." width="644" height="1400" loading="lazy" decoding="async" /></div>
       </div>
       <div class="trial-band">
         <p>Try the detailed Fleet Map, Recent Fleets, Go Here, and Sea Now free for 7 days. You won't be charged when it ends.</p>
