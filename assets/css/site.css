@@ -2713,3 +2713,14 @@ html[lang="en"] {
 .en-todo { margin: 16px 0; padding: 20px; border: 2px dashed #b9c0c6; border-radius: var(--radius-sm); background: #eef0f2; color: #5c656d; font-size: 14px; line-height: 1.6; }
 /* 4.0（12/21）：プライバシーポリシーの節の中の小見出し（米国の法で要ると言われる項目を、節の番号を変えずに足すため） */
 .privacy-body h3 { font-size: var(--text-body); font-weight: 700; line-height: 1.5; margin: 32px 0 12px; }
+
+/* 1 枚の画面を暗くして、行を順に囲む（4.0 英語の Review。日本語の r4-review の動画と同じ見せ方）。--at に出て --dur だけ残り、最後の 1 つは残す。
+   JS が動かないときと「動きを減らす」のときは、囲みを出さずに画面だけを見せる */
+.spot { position: absolute; border: 3px solid #4fa9dc; border-radius: var(--radius-sm); box-shadow: 0 0 0 2000px rgba(0, 0, 0, .58); opacity: 0; }
+.js-focus-demo.is-run .spot { animation: spot-pass var(--dur) linear var(--at) forwards; }
+.js-focus-demo.is-run .spot--last { animation: focus-on .25s ease var(--at) forwards, spot-stay var(--dur) linear var(--at); }
+@keyframes spot-pass { 0% { opacity: 0; } 8% { opacity: 1; } 93% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes spot-stay { from { visibility: visible; } to { visibility: visible; } }
+/* 英語のページの言語の切り替えは、フッターの一番下に小さく置く（石川様 12/25） */
+.lang-foot { margin: 10px 0 0; font-size: 12px; }
+.lang-foot a { color: inherit; }

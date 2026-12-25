@@ -17,12 +17,12 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
 
-  <!-- OGP（og:image は英語の画像が届くまで日本語のものを仮に使う） -->
+  <!-- OGP -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://chokalog.margheritaworks.com/en/" />
   <meta property="og:title"       content="Fleet Chart — One photo when it bites. See where boats gathered." />
   <meta property="og:description" content="A fishing log for boat anglers. Take one photo when it bites, and species, depth, tide and water temp are logged automatically. Fleet Map shows where boats gathered in satellite images. Outlook brings NWS alerts, buoys, tides and your Go/No-go together." />
-  <meta property="og:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
+  <meta property="og:image"       content="https://chokalog.margheritaworks.com/assets/img/en/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale"      content="en_US" />
@@ -31,7 +31,7 @@
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="Fleet Chart — One photo when it bites. See where boats gathered." />
   <meta name="twitter:description" content="A fishing log for boat anglers. Take one photo when it bites, and species, depth, tide and water temp are logged automatically. Fleet Map shows where boats gathered in satellite images. Outlook brings NWS alerts, buoys, tides and your Go/No-go together." />
-  <meta name="twitter:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
+  <meta name="twitter:image"       content="https://chokalog.margheritaworks.com/assets/img/en/og.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,7 +60,6 @@
       <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
       <span class="brand__name">Fleet Chart</span>
     </a>
-    <a href="/" class="lang-switch lang-switch--bar" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
     <nav class="site-header__nav" aria-label="Main navigation">
       <a href="/en/#fleet" class="nav-link">Fleet Map</a>
       <a href="/en/#outlook" class="nav-link">Outlook</a>
@@ -70,7 +69,6 @@
       <a href="/en/#share" class="nav-link">Share</a>
       <a href="/en/faq/" class="nav-link">FAQ</a>
       <a href="/en/#contact" class="nav-link">Contact</a>
-      <a href="/" class="lang-switch" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
       <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
       <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
     </nav>
@@ -129,31 +127,31 @@
     <div class="split">
       <div class="split__text">
         <h2 id="fleet-heading" class="section-heading"><span class="tt-orange"><span class="nw">Fleet Map:</span></span> <span class="nw">what the</span> <span class="nw">satellites saw</span></h2>
-        <p class="section-lead">Fleet Map shows where boats gathered, as seen in satellite images. No one shared these spots. The satellites just saw them.</p>
+        <p class="section-lead">Fleet Map shows where boats gathered. No one shared these spots. The satellites just saw them.</p>
         <div class="fleet-feats">
           <div class="fleet-feat">
             <h3 class="fleet-feat__head">Satellite images</h3>
-            <p>Shows the places and areas where boats were seen again and again.</p>
+            <p>Places and areas where boats were seen again and again.</p>
           </div>
           <div class="fleet-feat">
             <h3 class="fleet-feat__head">Monthly boat activity</h3>
-            <p>Tap a fleet spot to see its busiest months on a 12-month bar chart.</p>
+            <p>Tap a fleet spot to see its busiest months.</p>
           </div>
           <div class="fleet-feat">
             <h3 class="fleet-feat__head">Recent Fleets</h3>
-            <p>Shows boats seen in satellite images from recent clear days, by image date. How far back it looks depends on the waters, 14 to 30 days. The newer the image, the larger the dot.</p>
+            <p>Boats seen on recent clear days, by image date.</p>
           </div>
           <div class="fleet-feat">
             <h3 class="fleet-feat__head">My Points</h3>
-            <p>Save a place with a long press on the map, or from fleet spots and Recent Fleets. Choose an icon and save up to 1,000 points.</p>
+            <p>Save your own spots on the map, up to 1,000.</p>
           </div>
           <div class="fleet-feat">
             <h3 class="fleet-feat__head">Go Here</h3>
-            <p>Shows a straight line to the point you choose, with its bearing and distance.</p>
+            <p>A straight line, bearing and distance to your point.</p>
           </div>
           <div class="fleet-feat">
             <h3 class="fleet-feat__head">Sea Now</h3>
-            <p>Tap a My Point, fleet spot or Recent Fleets dot to see wind, waves, tide, depth, water temp and seafloor type for that spot.</p>
+            <p>Wind, waves, tide, depth and more at one spot.</p>
           </div>
         </div>
         <p class="section-link"><a href="#plus">See pricing and what's included →</a></p>
@@ -168,20 +166,20 @@
             <img data-shot="map-fleet" class="seq-shot seq-shot--abs" style="--i:3" src="/assets/img/en/map-fleet.webp" alt="The map off southeast Florida, with fleet spots shown in their exact positions and shapes." width="644" height="1400" loading="lazy" decoding="async" />
           </div>
         </div>
-        <ol class="focus-list focus-list--cards" aria-label="What you'll see">
-          <li style="--i:0"><span class="focus-list__name">Fleet spots</span><span class="focus-list__text">Places where boats were seen again and again.</span></li>
-          <li style="--i:1"><span class="focus-list__name">Recent Fleets</span><span class="focus-list__text">Boats seen on recent clear days, by image date.</span></li>
-          <li style="--i:2"><span class="focus-list__name">Monthly boat activity</span><span class="focus-list__text">The busiest months, on a 12-month bar chart.</span></li>
-          <li style="--i:3"><span class="focus-list__name">Go Here</span><span class="focus-list__text">Bearing and distance to the point you choose.</span></li>
+        <ol class="focus-list" aria-label="What you'll see">
+          <li style="--i:0">Fleet spots</li>
+          <li style="--i:1">Recent Fleets</li>
+          <li style="--i:2">Monthly boat activity</li>
+          <li style="--i:3">Go Here</li>
         </ol>
       </figure>
     </div>
   </section>
 
   <section id="outlook" class="section section--sand" aria-labelledby="outlook-heading">
-    <div class="split split--flip">
+    <div class="split">
       <div class="split__text">
-        <!-- 札（無料・プラスの範囲）は iOS の米国の表を待つ -->
+        <span class="tag">Free</span>
         <h2 id="outlook-heading" class="section-heading"><span class="tt-orange"><span class="nw">Outlook:</span></span> <span class="nw">can you go,</span> <span class="nw">and where?</span></h2>
         <p class="section-lead">The day's call and where to head, on one screen.</p>
         <ul class="lead-list">
@@ -189,16 +187,27 @@
           <li><strong>Go / No-go</strong> for your home port, based on your own limits for wind and seas.</li>
           <li>The <strong>nearest buoy</strong>'s latest readings, and the <strong>NWS marine forecast</strong> in its original wording.</li>
           <li><strong>Tides</strong>, sunrise and sunset, and the moon.</li>
-          <li><strong>Sea surface temperature</strong> and temperature breaks on a map.</li>
-          <li><strong>Recent Fleets</strong> near your home port.</li>
-          <li><strong>In season</strong>: what's typical for the month. Not a catch report.</li>
-          <li>How the forecast has changed for <strong>your next trip</strong>.</li>
-          <li>Links to official <strong>state and federal rules</strong>.</li>
+          <li><strong>Sea surface temperature</strong> on a map, and <strong>Recent Fleets</strong> near your home port.</li>
         </ul>
+        <p class="price-fine">The decision to go out is always yours.</p>
       </div>
-      <figure class="phone-one">
-        <div class="phone-frame"><img data-shot="outlook" src="/assets/img/en/outlook.webp" alt="The Outlook screen, with a Go / No-go card, a wind graph, and a five-day outlook." width="644" height="1400" loading="lazy" decoding="async" /></div>
-        <figcaption>The decision to go out is always yours.</figcaption>
+      <!-- 演出：写真 1 枚に順に枠を当てる（/assets/js/focus-demo.js）。録画が届いたら、日本語と同じ動画（js-section-video）に替える -->
+      <figure class="focus-demo js-focus-demo" style="--step:1.2s; flex-wrap:wrap;">
+        <div class="phone-frame">
+          <div class="focus-demo__screen">
+            <img data-shot="outlook" class="seq-shot" src="/assets/img/en/outlook.webp" alt="The Outlook screen, with a Go / No-go card, a wind graph, and a five-day outlook." width="644" height="1400" loading="lazy" decoding="async" />
+            <span class="focus-box" style="--i:0;left:3%;top:28.4%;width:39%;height:3.4%"></span>
+            <span class="focus-box" style="--i:1;left:7%;top:43%;width:60%;height:6.6%"></span>
+            <span class="focus-box" style="--i:2;left:7%;top:51%;width:87%;height:18.3%"></span>
+            <span class="focus-box" style="--i:3;left:7%;top:70.3%;width:86.5%;height:5.2%"></span>
+          </div>
+        </div>
+        <ol class="focus-list" aria-label="What Outlook shows">
+          <li style="--i:0">Your own limits</li>
+          <li style="--i:1">Wind, seas and gusts</li>
+          <li style="--i:2">Wind graph</li>
+          <li style="--i:3">Go or No-go, day by day</li>
+        </ol>
       </figure>
     </div>
   </section>
@@ -206,7 +215,7 @@
   <section id="map" class="section" aria-labelledby="map-heading">
     <div class="split">
       <div class="split__text">
-        <!-- 札（無料の範囲）は iOS の米国の表を待つ -->
+        <span class="tag">Free</span>
         <h2 id="map-heading" class="section-heading"><span class="tt-orange"><span class="nw">A map</span></span> <span class="nw">made for</span> <span class="nw">the water.</span></h2>
         <p class="section-lead">Contours get finer as you zoom in.</p>
         <ul class="lead-list">
@@ -229,7 +238,7 @@
       <div class="split__text">
         <span class="tag">Free</span>
         <h2 id="howto-heading" class="section-heading"><span class="tt-orange"><span class="nw">No time</span></span> <span class="nw">to type</span> <span class="nw">on a boat.</span></h2>
-        <p class="section-lead">Just take one photo when you catch. Species, depth and tide are logged automatically.</p>
+        <p class="section-lead">Just take one photo. Species, depth and tide are logged automatically.</p>
       </div>
       <!-- 演出：釣果の画面の項目に順に枠を当て、最後に同じ釣行の地図へ替えて、釣れた場所に枠を当てる（/assets/js/focus-demo.js）。縦長の釣果の画面が届いたら、日本語と同じ「下へ送る」形に替える -->
       <figure class="focus-demo js-focus-demo">
@@ -238,15 +247,12 @@
             <img data-shot="catch" class="seq-shot" style="--i:0" src="/assets/img/en/catch.webp" alt="A Mahi-Mahi catch with its length, weight, depth, water temp, tide chart, wind, waves, and seafloor type." width="644" height="1400" loading="lazy" decoding="async" />
             <span class="focus-box" style="--i:0;left:4%;top:23.2%;width:43.5%;height:3.9%"></span>
             <span class="focus-box" style="--i:1;left:3.6%;top:38.8%;width:45.6%;height:10.3%"></span>
-            <span class="focus-box" style="--i:2;left:6%;top:55.2%;width:63%;height:3.5%"></span>
+            <span class="focus-box" style="--i:2;left:3.8%;top:55%;width:92.6%;height:24%"></span>
             <span class="focus-box" style="--i:3;left:50.8%;top:38.1%;width:45.6%;height:11.7%"></span>
-            <span class="focus-box" style="--i:4;left:3.8%;top:60%;width:92.6%;height:19%"></span>
-            <span class="focus-box" style="--i:5;left:73.6%;top:79.8%;width:22.8%;height:6.2%"></span>
-            <span class="focus-box" style="--i:6;left:27.3%;top:79.8%;width:22.4%;height:6.2%"></span>
-            <span class="focus-box" style="--i:7;left:4.2%;top:79.8%;width:22.4%;height:6.2%"></span>
-            <span class="focus-box" style="--i:8;left:50.4%;top:79.8%;width:22.4%;height:6.2%"></span>
-            <img data-shot="trip-track" class="seq-shot seq-shot--abs seq-shot--fade" style="--i:9" src="/assets/img/en/trip-track.webp" alt="A trip on the map, with the track, drifts, and the species caught along the way." width="644" height="1400" loading="lazy" decoding="async" />
-            <span class="focus-box" style="--i:9;left:84.6%;top:69.4%;width:14.6%;height:3.4%"></span>
+            <span class="focus-box" style="--i:4;left:73.6%;top:79.8%;width:22.8%;height:6.2%"></span>
+            <span class="focus-box" style="--i:5;left:4.2%;top:79.8%;width:68.8%;height:6.2%"></span>
+            <img data-shot="trip-track" class="seq-shot seq-shot--abs seq-shot--fade" style="--i:6" src="/assets/img/en/trip-track.webp" alt="A trip on the map, with the track, drifts, and the species caught along the way." width="644" height="1400" loading="lazy" decoding="async" />
+            <span class="focus-box" style="--i:6;left:84.6%;top:69.4%;width:14.6%;height:3.4%"></span>
           </div>
         </div>
         <ol class="focus-list" aria-label="What gets filled in">
@@ -254,12 +260,9 @@
           <li style="--i:1">Depth</li>
           <li style="--i:2">Tide</li>
           <li style="--i:3">Water temp</li>
-          <li style="--i:4">Tide chart</li>
-          <li style="--i:5">Seafloor type</li>
-          <li style="--i:6">Wind</li>
-          <li style="--i:7">Weather</li>
-          <li style="--i:8">Waves</li>
-          <li style="--i:9">Where you caught it</li>
+          <li style="--i:4">Seafloor type</li>
+          <li style="--i:5">Wind, weather, waves</li>
+          <li style="--i:6">Where you caught it</li>
         </ol>
       </figure>
     </div>
@@ -267,15 +270,15 @@
       <ol class="flow flow--open">
         <li><details name="howto-flow" class="flow__item">
           <summary><span class="flow__n" aria-hidden="true">1</span><span>Start a trip when you head out</span></summary>
-          <p class="flow__body">Tap Start Trip at the top left of the map to start recording your track. Tap End when you're back. If you forget, you can still log catches as usual.</p>
+          <p class="flow__body">Tap Start Trip on the map to record your track. If you forget, you can still log catches.</p>
         </details></li>
         <li><details name="howto-flow" class="flow__item">
           <summary><span class="flow__n" aria-hidden="true">2</span><span>Take one photo when you catch</span></summary>
-          <p class="flow__body">Just shoot with the camera button at the bottom center. Species, depth, tide and water temp are filled in automatically. Fix only what's wrong.</p>
+          <p class="flow__body">Tap the camera button at the bottom. Fix only what's wrong.</p>
         </details></li>
         <li><details name="howto-flow" class="flow__item">
           <summary><span class="flow__n" aria-hidden="true">3</span><span>Review when you're back</span></summary>
-          <p class="flow__body">Tap the button on the trip screen to create a Review of the day.</p>
+          <p class="flow__body">Tap the button on the trip screen to create a Review.</p>
         </details></li>
       </ol>
     </div>
@@ -284,16 +287,16 @@
   <section id="plan" class="section section--sand" aria-labelledby="plan-heading">
     <div class="split">
       <div class="split__text">
+        <span class="tag">Free</span>
         <h2 id="plan-heading" class="section-heading"><span class="tt-orange"><span class="nw">Plan</span></span> <span class="nw">your next trip.</span></h2>
         <p class="section-lead">Pick a date and a target species to get a Game Plan.</p>
         <ul class="lead-list">
           <li>Every day in the forecast, marked <strong>Go</strong> or <strong style="white-space:nowrap;">No-go</strong>.</li>
-          <li>Choose from the suggested fish, or search for another.</li>
-          <li><strong>Prime window</strong>, <strong>depth range</strong> and <strong>rig</strong>, with a line that says what they're based on.</li>
-          <li>The day's tide chart and wind, plus <strong>rig and bait</strong> and the <strong>season</strong> for that fish.</li>
+          <li><strong>Prime window</strong>, <strong>depth range</strong> and <strong>rig</strong>.</li>
+          <li>The day's tides and wind, plus <strong>bait</strong> and the <strong>season</strong> for that fish.</li>
           <li>Save it as an <strong>upcoming trip</strong> and open it offline.</li>
         </ul>
-        <p class="price-fine">All of this is free. AI can also write up the plan using your own log. You get 3 free AI uses in total, shared with Trip Reviews. If we don't have data for something, that line is left out.</p>
+        <p class="price-fine">AI can also write up the plan using your own log. You get 3 free AI uses in total, shared with Trip Reviews.</p>
       </div>
       <!-- 演出：日 → 魚 → 作戦 → 根拠 の順に枠を当てる（/assets/js/focus-demo.js）。日と魚を選ぶ画面の写真が届いたら、日本語と同じ「画面を順に替える」形に替える -->
       <figure class="focus-demo js-focus-demo" style="--step:1.2s; flex-wrap:wrap;">
@@ -319,11 +322,20 @@
   <section id="review" class="section" aria-labelledby="review-heading">
     <div class="split split--flip">
       <div class="split__text">
+        <span class="tag">3 free AI uses, shared with Game Plans</span>
         <h2 id="review-heading" class="section-heading"><span class="tt-orange"><span class="nw">An AI Review</span></span> <span class="nw">after every trip.</span></h2>
         <p class="section-lead">Your Review compares the day with your past trips, the day's conditions and the fleets, and sums up what went well and what to try next.</p>
       </div>
-      <figure class="phone-one">
-        <div class="phone-frame"><img data-shot="review" src="/assets/img/en/review.webp" alt="A Trip Review comparing the day with past trips and the day&#x27;s conditions." width="644" height="1400" loading="lazy" decoding="async" /></div>
+      <!-- 演出：日本語の振り返りの動画（r4-review。8.8 秒）と同じ見せ方。画面を暗くして、その日の海 → あなた → 見出し の順に囲む（/assets/js/focus-demo.js と site.css の .spot） -->
+      <figure class="phone-one js-focus-demo">
+        <div class="phone-frame">
+          <div class="focus-demo__screen focus-demo__screen--clip">
+            <img data-shot="review" class="seq-shot" src="/assets/img/en/review.webp" alt="A Trip Review comparing the day with past trips and the day&#x27;s conditions." width="644" height="1400" loading="lazy" decoding="async" />
+            <span class="spot" style="--at:0.9s;--dur:3s;left:8.6%;top:61.6%;width:83.4%;height:12.6%"></span>
+            <span class="spot" style="--at:3.9s;--dur:2.4s;left:6.4%;top:53%;width:87.4%;height:7.2%"></span>
+            <span class="spot spot--last" style="--at:6.3s;--dur:2.5s;left:6.4%;top:42.4%;width:87.4%;height:9.4%"></span>
+          </div>
+        </div>
       </figure>
     </div>
   </section>
@@ -360,7 +372,7 @@
         <div class="pc pc--big">
           <p class="pc__name">Fleet Map</p>
           <h4 class="pc__title">Where fleets form, in exact position and shape.</h4>
-          <p>Fleet spots found in satellite images, on the map. See monthly boat activity, too.</p>
+          <p>Fleet spots found in satellite images, on the map. Tap one to see its busiest months on a 12-month bar chart.</p>
           <div class="pc__shot phone-frame"><img data-shot="map-fleet" src="/assets/img/en/map-fleet.webp" alt="The map off southeast Florida, with fleet spots shown in their exact positions and shapes." width="644" height="1400" loading="lazy" decoding="async" /></div>
         </div>
         <div class="pc pc--big">
@@ -379,7 +391,7 @@
         <div class="pc__shot pc__shot--sm phone-frame"><img data-shot="sea-now" src="/assets/img/en/placeholder.webp" alt="Screenshot coming soon" width="644" height="1400" loading="lazy" decoding="async" /></div>
       </div>
       <div class="trial-band">
-        <p>Your 7-day free trial of the detailed Fleet Map, Recent Fleets, Go Here, and Sea Now starts when you tap View Fleet Map the first time you open the app. You won't be charged when it ends.</p>
+        <p>Try the detailed Fleet Map, Recent Fleets, Go Here, and Sea Now free for 7 days. You won't be charged when it ends.</p>
       </div>
       <div class="pc-grid pc-grid--3">
         <div class="pc pc--shot pc--span2">
@@ -568,13 +580,13 @@
         <a href="/en/data-sources/">DATA SOURCES</a>
         <a href="/en/#contact">CONTACT</a>
         <a href="https://margheritaworks.com/">MARGHERITA WORKS</a>
-        <a href="/" class="lang-switch" data-lang="ja" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>
     <p class="site-footer__copy" style="margin:0 0 6px;">Google Play and the Google Play logo are trademarks of Google LLC.</p>
     <!-- 下書き（Gemini の添削前）：Apple の商標の一文（戦略 14:35 の答え 14） -->
     <p class="site-footer__copy" style="margin:0 0 6px;">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
-    <div class="site-footer__copy">© 2026 Margherita Works ／ <a href="mailto:support@margheritaworks.com" style="color:inherit;">support@margheritaworks.com</a></div>
+    <div class="site-footer__copy">© 2026 Margherita Works · <a href="mailto:support@margheritaworks.com" style="color:inherit;">support@margheritaworks.com</a></div>
+    <p class="site-footer__copy lang-foot"><a href="/" data-lang="ja" hreflang="ja">Japanese</a></p>
   </div>
 </footer>
 <script>
