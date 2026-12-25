@@ -2710,6 +2710,16 @@ html[lang="en"] {
 .site-footer .site-footer__links .lang-switch { color: var(--color-paper); border-color: rgba(255,255,255,.5); letter-spacing: 0; }
 .site-header__inner .lang-switch--bar { margin-left: auto; margin-right: 8px; }
 @media (min-width: 1200px) { .site-header__inner .lang-switch--bar { display: none; } }
+/* 4.0（12/25）：日本語のトップは「English」の分だけ上のメニューが長い。1200px から、代わりの字（ヒラギノ）でも 1 行に収まるように間を詰める */
+@media (min-width: 1200px) and (max-width: 1499px) {
+  .site-header__inner:has(.site-header__nav--top) { gap: 14px; }
+  .site-header__nav--top { gap: 14px; }
+  .site-header__nav--top .btn-primary { padding: 12px 14px; }
+}
+@media (min-width: 1200px) and (max-width: 1339px) {
+  .site-header__nav--top { gap: 10px; }
+  .site-header__nav--top .btn-primary { padding: 12px; }
+}
 .en-todo { margin: 16px 0; padding: 20px; border: 2px dashed #b9c0c6; border-radius: var(--radius-sm); background: #eef0f2; color: #5c656d; font-size: 14px; line-height: 1.6; }
 /* 4.0（12/21）：プライバシーポリシーの節の中の小見出し（米国の法で要ると言われる項目を、節の番号を変えずに足すため） */
 .privacy-body h3 { font-size: var(--text-body); font-weight: 700; line-height: 1.5; margin: 32px 0 12px; }
