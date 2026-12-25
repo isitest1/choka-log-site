@@ -2724,3 +2724,5 @@ html[lang="en"] {
 /* 英語のページの言語の切り替えは、フッターの一番下に小さく置く（石川様 12/25） */
 .lang-foot { margin: 10px 0 0; font-size: 12px; }
 .lang-foot a { color: inherit; }
+/* 英語の 3 つの手順：PC で、1 行の箱も 2 行の箱と同じ高さにする */
+@media (min-width: 768px) { html[lang="en"] .flow--open .flow__item > summary { box-sizing: border-box; min-height: calc(2.8em + 24px); } }
