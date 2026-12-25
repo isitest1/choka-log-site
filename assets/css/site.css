@@ -2745,3 +2745,17 @@ html[lang="en"] {
   .hero { padding-bottom: 14px; }
   .hero::before { background: linear-gradient(rgba(252,252,250,.84), rgba(252,252,250,.55) 45%, rgba(252,252,250,.18) 70%, rgba(252,252,250,.86) 96%), url('/assets/img/4.0/hero-pier-sp.webp') 54% 100% / cover no-repeat; }
 }
+
+/* 4.0 英語の Fleet Map：船の集まった所の形が見えるように、地図の画面を大きく見せる。携帯では札を画面の下に並べる（戦略 12/25） */
+/* 上のメニューの下に端末の全体が入る幅にする（300〜380px） */
+.focus-demo--big .phone-frame { width: clamp(300px, calc((100vh - 110px) * .469), 380px); }
+@media (min-width: 900px) and (max-width: 1099px) { .focus-demo--big .phone-frame { width: 300px; } }
+@media (max-width: 767px) {
+  .focus-demo--big { flex-direction: column; align-items: center; }
+  .focus-demo--big .phone-frame { width: 312px; max-width: 100%; }
+  .focus-demo--big .focus-list { flex: none; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+}
+/* 幅 345px 以下で、列が中身の幅まで広がって右にはみ出すのを止める */
+@media (max-width: 899px) { html[lang="en"] .split { grid-template-columns: minmax(0, 1fr); } }
+/* 同じく、料金の 2 つの箱は 359px 以下で縦に並べる（「$59.99 / year」が 1 行のため） */
+@media (max-width: 359px) { html[lang="en"] .price-boxes { grid-template-columns: 1fr; } }
