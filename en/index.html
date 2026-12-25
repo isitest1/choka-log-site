@@ -156,21 +156,22 @@
         </div>
         <p class="section-link"><a href="#plus">See pricing and what's included →</a></p>
       </div>
-      <!-- 演出：広い地図（黄色い丸へ寄る）→ 直近船団 → 月ごとの船の多さ（下から出る）→ ここへ行く（/assets/js/focus-demo.js）。Sea Now は写真が届いたら足す -->
+      <!-- 演出：船団の形（Jupiter）→ 月ごとの船の多さ（下から出る）→ ここへ行く → 直近船団（Long Branch の南。日付を囲む）（/assets/js/focus-demo.js）。Sea Now は写真が届いたら足す -->
       <figure class="focus-demo focus-demo--big js-focus-demo" style="--step:1.4s; flex-wrap:wrap;">
         <div class="phone-frame">
           <div class="focus-demo__screen focus-demo__screen--clip">
-            <img data-shot="recent-fleets" class="seq-shot seq-shot--zoom" style="--i:0; transform-origin:48% 50.5%" src="/assets/img/en/recent-fleets.webp" alt="Recent Fleets on the map, with the date of the satellite image." width="644" height="1400" loading="lazy" decoding="async" />
-            <span class="focus-box" style="--i:1;left:41.8%;top:47%;width:35.4%;height:7%"></span>
-            <img data-shot="fleet-months" class="seq-shot seq-shot--abs seq-shot--rise" style="--i:2" src="/assets/img/en/fleet-months.webp" alt="A fleet spot on the map with a 12-month bar chart of boat activity." width="644" height="1400" loading="lazy" decoding="async" />
-            <img data-shot="map-fleet" class="seq-shot seq-shot--abs" style="--i:3" src="/assets/img/en/map-fleet.webp" alt="The map off southeast Florida, with fleet spots shown in their exact positions and shapes." width="644" height="1400" loading="lazy" decoding="async" />
+            <img data-shot="map-fleet" class="seq-shot" style="--i:0" src="/assets/img/en/map-fleet.webp" alt="The map off Jupiter, Florida, with fleet spots shown in their exact positions and shapes." width="644" height="1400" loading="lazy" decoding="async" />
+            <img data-shot="fleet-months" class="seq-shot seq-shot--abs seq-shot--rise" style="--i:1" src="/assets/img/en/fleet-months.webp" alt="A fleet spot off Jupiter, Florida, with a 12-month bar chart of boat activity." width="644" height="1400" loading="lazy" decoding="async" />
+            <img data-shot="map-fleet-go" class="seq-shot seq-shot--abs" style="--i:2" src="/assets/img/en/map-fleet-go.webp" alt="Go Here on the map off Jupiter, Florida, with a straight line from the boat to a fleet spot, and the distance and bearing." width="644" height="1400" loading="lazy" decoding="async" />
+            <img data-shot="recent-fleets" class="seq-shot seq-shot--abs" style="--i:3" src="/assets/img/en/recent-fleets.webp" alt="Recent Fleets on the map south of Long Branch, New Jersey, with the date of each satellite image." width="644" height="1400" loading="lazy" decoding="async" />
+            <span class="focus-box" style="--i:3.4;left:49%;top:21.6%;width:41.5%;height:6.8%"></span>
           </div>
         </div>
         <ol class="focus-list" aria-label="What you'll see">
           <li style="--i:0">Fleet spots</li>
-          <li style="--i:1">Recent Fleets</li>
-          <li style="--i:2">Monthly boat activity</li>
-          <li style="--i:3">Go Here</li>
+          <li style="--i:1">Monthly boat activity</li>
+          <li style="--i:2">Go Here</li>
+          <li style="--i:3">Recent Fleets</li>
         </ol>
       </figure>
     </div>
@@ -373,13 +374,13 @@
           <p class="pc__name">Fleet Map</p>
           <h4 class="pc__title">Where fleets form, in exact position and shape.</h4>
           <p>Fleet spots found in satellite images, on the map. Tap one to see its busiest months on a 12-month bar chart.</p>
-          <div class="pc__shot phone-frame"><img data-shot="map-fleet" src="/assets/img/en/map-fleet.webp" alt="The map off southeast Florida, with fleet spots shown in their exact positions and shapes." width="644" height="1400" loading="lazy" decoding="async" /></div>
+          <div class="pc__shot phone-frame"><img data-shot="map-fleet" src="/assets/img/en/map-fleet.webp" alt="The map off Jupiter, Florida, with fleet spots shown in their exact positions and shapes." width="644" height="1400" loading="lazy" decoding="async" /></div>
         </div>
         <div class="pc pc--big">
           <p class="pc__name">Recent Fleets</p>
           <h4 class="pc__title">Where boats were on recent clear days.</h4>
           <p>Shows boats seen in satellite images from recent clear days, by image date. How far back it looks depends on the waters, 14 to 30 days. The newer the image, the larger the dot.</p>
-          <div class="pc__shot phone-frame"><img data-shot="recent-fleets" src="/assets/img/en/recent-fleets.webp" alt="Recent Fleets on the map, with the date of the satellite image." width="644" height="1400" loading="lazy" decoding="async" /></div>
+          <div class="pc__shot phone-frame"><img data-shot="recent-fleets" src="/assets/img/en/recent-fleets.webp" alt="Recent Fleets on the map south of Long Branch, New Jersey, with the date of each satellite image." width="644" height="1400" loading="lazy" decoding="async" /></div>
         </div>
       </div>
       <div class="pc pc--big pc--wide pc--shot pc--now">

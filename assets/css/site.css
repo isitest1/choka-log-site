@@ -2759,3 +2759,5 @@ html[lang="en"] {
 @media (max-width: 899px) { html[lang="en"] .split { grid-template-columns: minmax(0, 1fr); } }
 /* 同じく、料金の 2 つの箱は 359px 以下で縦に並べる（「$59.99 / year」が 1 行のため） */
 @media (max-width: 359px) { html[lang="en"] .price-boxes { grid-template-columns: 1fr; } }
+/* 端末の画像が出るまでの間、中に背景の写真が透けないようにする */
+.hero .phone-mockup__screen { background: #e6ecef; }
