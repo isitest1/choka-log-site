@@ -2600,6 +2600,8 @@ details.more[open] > summary { margin-bottom: 8px; }
 .mk { font-size: 18px; font-weight: 700; color: var(--color-ink); }
 .mk--x { color: #c4c0bb; font-weight: 400; }
 .mk--plus { color: var(--color-fish-orange); }
+.plus-group-head + .plus-table { margin-top: 12px; }   /* 英語の表：間にあった「△ = …」の行の分 */
+.mk--word { display: block; font-size: 14px; line-height: 1.4; }   /* 英語の表：△ の代わりの短い言葉 */
 
 .plus-price__tax { margin: 6px 0 0; font-size: 13px; color: var(--color-ink-muted); }
 
@@ -2619,6 +2621,7 @@ details.more[open] > summary { margin-bottom: 8px; }
   .plus-table tbody th { font-size: 14px; padding-left: 10px; }
   .plus-table__sub { font-size: 11px; }
   .mk { font-size: 16px; }
+  .mk--word { font-size: 12px; }
 }
 .pc--big:not(.pc--wide) { display: flex; flex-direction: column; }
 .pc--big:not(.pc--wide) .pc__shot { margin-top: auto; padding-top: 0; }

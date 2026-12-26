@@ -94,7 +94,7 @@
 
   <section class="hero" aria-labelledby="hero-headline">
     <h1 class="hero__headline" id="hero-headline"><span class="tt-orange"><span class="nw">One photo</span></span> <span class="nw">when it bites.</span></h1>
-    <p class="hero__sub hero__sub--lead">A fishing log for boat anglers.</p>
+    <p class="hero__sub hero__sub--lead"><span class="nw">See where boats gather, by satellite.</span> <span class="nw">Log each catch with one photo.</span></p>
     <!-- 写真：米国・英語の画面の写真（iOS が撮る）が届くまで灰色の仮の枠 -->
     <div class="hero__shot" aria-hidden="true">
       <div class="phone-mockup hero__shot-side hero__shot-left"><img data-shot="map-fleet" src="/assets/img/en/map-fleet.webp" alt="" class="phone-mockup__screen" width="644" height="1400" decoding="sync" /></div>
@@ -188,7 +188,7 @@
         <p class="section-lead">The day's call and where to head, on one screen.</p>
         <ul class="lead-list">
           <li><strong>NWS marine alerts</strong>, pinned to the top when one is in effect.</li>
-          <li><strong>Go / No-go</strong> for your home port, based on your own limits for wind and seas.</li>
+          <li><strong>Go / No-go</strong> for each day, based on your own limits for wind and seas.</li>
           <li>The <strong>nearest buoy</strong>'s latest readings, and the <strong>NWS marine forecast</strong> in its original wording.</li>
           <li><strong>Tides</strong>, sunrise and sunset, and the moon.</li>
           <li><strong>Sea surface temperature</strong> and its 7-day change, and <strong>Recent Fleets</strong> near your home port.</li>
@@ -393,7 +393,7 @@
         <div class="pc pc--big">
           <p class="pc__name">Recent Fleets</p>
           <h4 class="pc__title">Where boats were on recent clear days.</h4>
-          <p>Shows boats seen in satellite images from recent clear days, by image date. How far back it looks depends on the waters, 14 to 30 days. Newer images show as larger dots.</p>
+          <p>Shows boats seen in satellite images from recent clear days, by image date. How far back it looks depends on the waters. Newer images show as larger dots.</p>
           <div class="pc__shot phone-frame"><img data-shot="recent-fleets" src="/assets/img/en/recent-fleets.webp" alt="Recent Fleets on the map south of Long Branch, New Jersey, with the date of each satellite image." width="644" height="1400" loading="lazy" decoding="async" /></div>
         </div>
       </div>
@@ -429,7 +429,7 @@
         <div class="pc">
           <p class="pc__name">Game Plan</p>
           <h4 class="pc__title">Your plan, checked against your log.</h4>
-          <p>The prime window, depth range and rig are free for every date and fish. With Plus, AI writes up the plan, and you see how it compares with your past catches and which Recent Fleets match its depth.</p>
+          <p>The prime window is free for every day and fish, with depth range, rig and bait where available. With Plus, AI writes up the plan, and you see how it compares with your past catches and which Recent Fleets match its depth.</p>
         </div>
         <div class="pc">
           <p class="pc__name">Best-day alerts</p>
@@ -454,24 +454,23 @@
 
       <div class="plus-table-wrap" id="plus-table">
         <h3 class="plus-group-head">Free vs Plus</h3>
-        <p class="plus-table__legend">△ = partly included</p>
         <table class="plus-table">
           <colgroup><col class="plus-table__c1"><col class="plus-table__c2"><col class="plus-table__c3"></colgroup>
           <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Plus</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Log, map, tracks, Outlook, Statistics, Catch Book</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">Included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
-            <tr><th scope="row">Share images and trip files</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">Included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
-            <tr><th scope="row">Game Plan (prime window, depth range, rig)</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">Included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
-            <tr><th scope="row">Fleet Map (approximate positions)</th><td><span class="mk mk--o" aria-hidden="true">○</span><span class="sr-only">Included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
-            <tr><th scope="row">Fleet Map (exact positions and shapes, monthly boat activity)<span class="plus-table__sub">Free: 7-day free trial</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">Partly included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
-            <tr><th scope="row">Recent Fleets<span class="plus-table__sub">Free: 7-day free trial</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">Partly included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
-            <tr><th scope="row">Go Here<span class="plus-table__sub">Free: 7-day free trial</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">Partly included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
-            <tr><th scope="row">Sea Now<span class="plus-table__sub">Free: 7-day free trial</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">Partly included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
-            <tr><th scope="row">My Points<span class="plus-table__sub">Free: View and delete only</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">Partly included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
-            <tr><th scope="row">Game Plan written by AI<span class="plus-table__sub">Free: 3 free AI uses in total, for Trip Reviews and Game Plans</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">Partly included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
-            <tr><th scope="row">AI Trip Review<span class="plus-table__sub">Free: 3 free AI uses in total, for Trip Reviews and Game Plans</span></th><td><span class="mk mk--t" aria-hidden="true">△</span><span class="sr-only">Partly included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
-            <tr><th scope="row">Best-day alerts and trip forecast alerts</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">Not included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
-            <tr><th scope="row">Monthly Report</th><td><span class="mk mk--x" aria-hidden="true">×</span><span class="sr-only">Not included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">○</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">Log, map, tracks, Outlook, Statistics, Catch Book</th><td><span class="mk mk--o" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">Share images and trip files</th><td><span class="mk mk--o" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">Game Plan (prime window, depth range, rig)</th><td><span class="mk mk--o" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">Fleet Map (approximate positions)</th><td><span class="mk mk--o" aria-hidden="true">✓</span><span class="sr-only">Included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">Fleet Map (exact positions and shapes, monthly boat activity)</th><td><span class="mk mk--word"><span class="nw">7-day</span> trial</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">Recent Fleets</th><td><span class="mk mk--word"><span class="nw">7-day</span> trial</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">Go Here</th><td><span class="mk mk--word"><span class="nw">7-day</span> trial</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">Sea Now</th><td><span class="mk mk--word"><span class="nw">7-day</span> trial</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">My Points</th><td><span class="mk mk--word">View only</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">Game Plan written by AI<span class="plus-table__sub">Free: 3 free AI uses in total, for Trip Reviews and Game Plans</span></th><td><span class="mk mk--word">3 uses</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">AI Trip Review<span class="plus-table__sub">Free: 3 free AI uses in total, for Trip Reviews and Game Plans</span></th><td><span class="mk mk--word">3 uses</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">Best-day alerts and trip forecast alerts</th><td><span class="mk mk--x" aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
+            <tr><th scope="row">Monthly Report</th><td><span class="mk mk--x" aria-hidden="true">—</span><span class="sr-only">Not included</span></td><td><span class="mk mk--o mk--plus" aria-hidden="true">✓</span><span class="sr-only">Included</span></td></tr>
           </tbody>
         </table>
       </div>
