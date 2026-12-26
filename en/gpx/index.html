@@ -7,7 +7,7 @@
   <script>(function(){try{var K='chokalog.lang',P=location.pathname,cur=/^\/en(\/|$)/.test(P)?'en':'ja';function alt(l){return l==='en'?'/en'+P:(P.replace(/^\/en(?=\/|$)/,'')||'/');}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;var l=a.getAttribute('data-lang');try{localStorage.setItem(K,l);}catch(_){}if(location.hash&&a.getAttribute('href').indexOf('#')<0)a.href=alt(l)+location.hash;},true);if(/bot|crawl|spider|slurp|mediapartners|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent||''))return;var w=null;try{w=localStorage.getItem(K);}catch(_){}if(w!=='ja'&&w!=='en'){var L=(navigator.languages&&navigator.languages[0])||navigator.language||'';w=/^ja\b/i.test(L)?'ja':'en';}if(w!==cur)location.replace(alt(w)+location.search+location.hash);}catch(_){}})();</script>
   <!-- 12/26 GPX の取り込みの手順（4.0）。画面の写真は iPhone の 207（架空のデータ）。言葉は画面の名前と合わせてある。アプリの画面を変えたら、ここも直す -->
   <title>How to Import a GPX File | Fleet Chart</title>
-  <meta name="description" content="Export waypoints and time-stamped tracks from Garmin and other units as a GPX file, then import them into Fleet Chart on iPhone or Android." />
+  <meta name="description" content="Export waypoints and time-stamped tracks from Garmin, other units, and other apps as a GPX file, then import them into Fleet Chart on iPhone or Android." />
   <link rel="canonical" href="https://chokalog.margheritaworks.com/en/gpx/" />
   <link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/gpx/" />
   <link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/gpx/" />
@@ -19,7 +19,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://chokalog.margheritaworks.com/en/gpx/" />
   <meta property="og:title" content="How to Import a GPX File | Fleet Chart" />
-  <meta property="og:description" content="Export waypoints and time-stamped tracks from Garmin and other units as a GPX file, then import them into Fleet Chart on iPhone or Android." />
+  <meta property="og:description" content="Export waypoints and time-stamped tracks from Garmin, other units, and other apps as a GPX file, then import them into Fleet Chart on iPhone or Android." />
   <meta property="og:image" content="https://chokalog.margheritaworks.com/assets/img/en/og.jpg" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ja_JP" />
@@ -178,8 +178,8 @@
 
         <section id="intro" aria-labelledby="intro-h">
           <h2 id="intro-h">Before you start</h2>
-          <p class="guide-lead">Import waypoints and time-stamped tracks from Garmin and other units (GPX). Waypoints become My Points, and tracks become trips.</p>
-          <p>Export a GPX file from your unit, move it to your phone, and import it into Fleet Chart. Importing is free.</p>
+          <p class="guide-lead">Import waypoints and time-stamped tracks from Garmin, other units, and other apps (GPX). Waypoints become My Points, and tracks become trips.</p>
+          <p>Export a GPX file from your unit or another app, move it to your phone, and import it into Fleet Chart. Importing is free.</p>
         </section>
 
         <section id="export" aria-labelledby="export-h">

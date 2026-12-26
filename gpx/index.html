@@ -6,7 +6,7 @@
   <!-- 言語の振り分け（4.0）：人が切り替えで選んだ言語があればそれに、無ければブラウザーの言語（ja なら日本語、それ以外は英語）に合わせて、相手のページへ移る。検索のロボットは振り分けない。日英の組のページだけに置く -->
   <script>(function(){try{var K='chokalog.lang',P=location.pathname,cur=/^\/en(\/|$)/.test(P)?'en':'ja';function alt(l){return l==='en'?'/en'+P:(P.replace(/^\/en(?=\/|$)/,'')||'/');}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;var l=a.getAttribute('data-lang');try{localStorage.setItem(K,l);}catch(_){}if(location.hash&&a.getAttribute('href').indexOf('#')<0)a.href=alt(l)+location.hash;},true);if(/bot|crawl|spider|slurp|mediapartners|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent||''))return;var w=null;try{w=localStorage.getItem(K);}catch(_){}if(w!=='ja'&&w!=='en'){var L=(navigator.languages&&navigator.languages[0])||navigator.language||'';w=/^ja\b/i.test(L)?'ja':'en';}if(w!==cur)location.replace(alt(w)+location.search+location.hash);}catch(_){}})();</script>
   <title>魚探やほかのアプリの GPX を、釣果ログに取り込む方法｜釣果ログ</title>
-  <meta name="description" content="ガーミンなどの魚探から GPX のファイルを書き出す所から、釣果ログにポイントと、時刻の入った航跡を取り込む所まで。iPhone 版と Android 版の手順。" />
+  <meta name="description" content="ガーミンなどの魚探や、ほかのアプリから GPX のファイルを書き出す所から、釣果ログにポイントと、時刻の入った航跡を取り込む所まで。iPhone 版と Android 版の手順。" />
   <link rel="canonical" href="https://chokalog.margheritaworks.com/gpx/" />
   <link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/gpx/" />
   <link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/gpx/" />
@@ -16,7 +16,7 @@
   <meta property="og:type"        content="article" />
   <meta property="og:url"         content="https://chokalog.margheritaworks.com/gpx/" />
   <meta property="og:title"       content="魚探やほかのアプリの GPX を、釣果ログに取り込む方法｜釣果ログ" />
-  <meta property="og:description" content="ガーミンなどの魚探から GPX のファイルを書き出す所から、釣果ログにポイントと、時刻の入った航跡を取り込む所まで。iPhone 版と Android 版の手順。" />
+  <meta property="og:description" content="ガーミンなどの魚探や、ほかのアプリから GPX のファイルを書き出す所から、釣果ログにポイントと、時刻の入った航跡を取り込む所まで。iPhone 版と Android 版の手順。" />
   <meta property="og:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -186,8 +186,8 @@
 
         <section id="intro" aria-labelledby="intro-h">
           <h2 id="intro-h"><span class="nw">はじめに</span></h2>
-          <p class="guide-lead">ガーミンなどの魚探から書き出したGPXのファイルを取り込めます。ポイントはマイポイントに、時刻の入った航跡は釣行になります。</p>
-          <p>魚探で GPX を書き出し、スマートフォンに移して、釣果ログで取り込みます。取り込みは無料です。</p>
+          <p class="guide-lead">ガーミンなどの魚探や、ほかのアプリから書き出したGPXのファイルを取り込めます。ポイントはマイポイントに、時刻の入った航跡は釣行になります。</p>
+          <p>魚探やほかのアプリで GPX を書き出し、スマートフォンに移して、釣果ログで取り込みます。取り込みは無料です。</p>
         </section>
 
         <section id="export" aria-labelledby="export-h">
