@@ -42,7 +42,10 @@
     .kc-device:first-of-type { margin-top: 8px; }
     .kc-path { margin: 0 0 16px; padding: 16px 20px; background: var(--color-sand); border-radius: var(--radius); line-height: 1.9; }
     .privacy-body .import-steps { margin-top: 20px; }
+    .privacy-body section > .import-steps:last-child { margin-bottom: 56px; }
     .kc-store .cta-buttons { justify-content: flex-start; margin: 8px 0 24px; }
+    .import-steps figure { margin: 0; }
+    .import-steps figcaption { margin-top: 8px; font-size: var(--text-caption); line-height: 1.5; color: var(--color-ink-muted); }
   </style>
   <script type="application/ld+json">
 {
@@ -180,7 +183,7 @@
           <h3 class="kc-device">ローランス・ハミンバードなどの場合</h3>
           <p>GPX で書き出せる機種なら同じです。書き出し方は、お使いの機種の説明書をご覧ください。</p>
 
-          <p class="note-line">取り込めるのは GPX のファイルです。.adm・.usr・.hwr のファイルは取り込めません。</p>
+          <p class="note-line">取り込めるのは GPX のファイル（64MB まで）です。.adm・.usr・.hwr のファイルは取り込めません。</p>
         </section>
 
         <section id="move" aria-labelledby="move-h">
@@ -196,27 +199,27 @@
         <section id="open" aria-labelledby="open-h">
           <h2 id="open-h"><span class="nw">3. 釣果ログで</span><span class="nw">開く</span></h2>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>設定の「釣行の記録」から、GPX のファイルを選ぶ</h4><p>釣果ログの設定を開き、「釣行の記録」の欄にある GPX の取り込みをタップして、ファイルを選びます。</p><p>ファイルや共有の画面から、GPX のファイルを釣果ログで開くこともできます。</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：ja-open --><div class="ph" data-gpx-shot="ja-open">写真<br>（機能ができたら入れる）</div></div></li>
+        <li><div><h4>設定の「GPX から釣行・ポイントを取り込む」から、ファイルを選ぶ</h4><p>釣果ログの設定を開き、「釣行の記録」の欄にある「GPX から釣行・ポイントを取り込む」をタップして、ファイルを選びます。</p><p>読み込みが終わると、中に入っている航跡の日数と、ポイントの数が表示されます。「航跡を選ぶ」をタップして進みます。航跡が無いファイルでは「点の取り込み方を選ぶ」をタップします。</p><p>1 日分の航跡だけが入ったファイルは、選ぶ画面を出さずに、すぐ釣行になります。</p><p>ファイルのアプリから、GPX のファイルを釣果ログで開くこともできます。釣果ログを選べないときは、設定から取り込んでください。</p></div><div class="import-steps__shots"><figure><!-- 写真を入れる場所：ja-open（644×1400） --><div class="ph" data-gpx-shot="ja-open" data-alt="「GPX から取り込む」の最初の画面。航跡の日数とポイントの数、「航跡を選ぶ」のボタン。">写真<br>（アプリの画面を入れる）</div><figcaption>航跡とポイントの数</figcaption></figure></div></li>
           </ol>
         </section>
 
         <section id="choose" aria-labelledby="choose-h">
           <h2 id="choose-h"><span class="nw">4. 航跡と</span><span class="nw">ポイントを</span><span class="nw">選ぶ</span></h2>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>取り込む航跡を選ぶ</h4><p>1 つのファイルに何日分もの航跡があるときは、日ごとに 1 つの釣行になります。期間で絞ることもできます。</p><p>時刻が入っていない航跡は取り込めません。その場合も、ポイントは取り込めます。ルートは取り込みません。</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：ja-tracks --><div class="ph" data-gpx-shot="ja-tracks">写真<br>（機能ができたら入れる）</div></div></li>
+        <li><div><h4>取り込む航跡を選ぶ</h4><p>1 つのファイルに何日分もの航跡があるときは、日ごとに 1 つの釣行になります。「期間で絞る」をオンにすると、その期間の航跡だけを取り込みます。</p><p>アプリにある航跡と時間が重なる回は「取り込み済み」と表示され、最初は外れています。</p><p>時刻が入っていない航跡は、釣行にできません。その場合も、ポイントは取り込めます。ルートは取り込みません。</p><p>選び終わったら「次へ：点の取り込み方を選ぶ」をタップします。ポイントが無いファイルでは「確かめる」をタップします。</p></div><div class="import-steps__shots"><figure><!-- 写真を入れる場所：ja-tracks（644×1400） --><div class="ph" data-gpx-shot="ja-tracks" data-alt="「取り込む航跡を選ぶ」の画面。航跡が日ごとに並び、日時・時間・距離が表示されています。">写真<br>（アプリの画面を入れる）</div><figcaption>取り込む航跡を選ぶ</figcaption></figure></div></li>
           </ol>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>ポイントの取り込み方を選ぶ</h4><p>ポイントごとに「マイポイントにする」「釣果にする」「取り込まない」から選びます。アイコンと色の種類ごとに、まとめて選ぶこともできます。最初は「マイポイントにする」になっています。</p><p>アイコン・色・期間で絞れます。日付の入っていないポイントは、期間で絞るときに含めるかどうかを選べます。「釣果にする」を選べるのは、日時の入っているポイントだけです。</p><p>今あるマイポイントから 10m 以内のポイントは「登録済み」と表示され、最初は「取り込まない」になっています。</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：ja-points --><div class="ph" data-gpx-shot="ja-points">写真<br>（機能ができたら入れる）</div></div></li>
+        <li><div><h4>ポイントの取り込み方を選ぶ</h4><p>「点の取り込み方を選ぶ」の画面で、ポイントごとに「釣果にする」「マイポイントにする」「取り込まない」から選びます。最初は「マイポイントにする」になっています。「マークの種類ごとにまとめて選択」では、色とアイコンの種類ごとに、まとめて選べます。</p><p>「絞り込み」では、一覧に出すポイントを、アイコン・色・付けた日で絞れます。日付の入っていないポイントを含めるかどうかも選べます。絞り込みで変わるのは一覧だけで、取り込むポイントは変わりません。</p><p>「釣果にする」を選べるのは、日時の入っているポイントだけです。選んだときは、次の「魚の名前を決める」の画面で魚種を確かめます。</p><p>今あるマイポイントから 10m 以内のポイントは「登録済み」と表示され、最初は「取り込まない」になっています。</p></div><div class="import-steps__shots"><figure><!-- 写真を入れる場所：ja-points（644×1400） --><div class="ph" data-gpx-shot="ja-points" data-alt="「点の取り込み方を選ぶ」の画面。マークの種類ごとに、色の付いたアイコンと数、取り込み方が並んでいます。">写真<br>（アプリの画面を入れる）</div><figcaption>ポイントの取り込み方を選ぶ</figcaption></figure></div></li>
           </ol>
         </section>
 
         <section id="finish" aria-labelledby="finish-h">
           <h2 id="finish-h"><span class="nw">5. 確かめて</span><span class="nw">取り込む</span></h2>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>件数を確かめて取り込む</h4><p>件数を確かめて「取り込む」をタップします。マイポイントは1,000か所まで保存できます。超えるときは、ポイントを絞って選び直します。</p><p>取り込んだマイポイントは地図に表示でき、編集と「ここへ行く」は釣果ログ プラスで使用できます。</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：ja-confirm --><div class="ph" data-gpx-shot="ja-confirm">写真<br>（機能ができたら入れる）</div></div></li>
+        <li><div><h4>件数を確かめて取り込む</h4><p>「確かめて取り込む」の画面で件数を確かめ、「取り込む」をタップします。取り込みの途中で「やめる」をタップすると、その回の分は何も残りません。</p><p>マイポイントは1,000か所まで保存できます。超えるときは、「点の取り込み方を選ぶ」の画面に、あと何か所入るかが表示されます。「すべて外す」をタップし、絞り込みを使って選び直してください。</p><p>取り込んだマイポイントは地図に表示でき、編集と「ここへ行く」は釣果ログ プラスで使用できます。</p></div><div class="import-steps__shots"><figure><!-- 写真を入れる場所：ja-confirm（644×1400） --><div class="ph" data-gpx-shot="ja-confirm" data-alt="「確かめて取り込む」の画面。取り込む航跡とマイポイントの数、「取り込む」のボタン。">写真<br>（アプリの画面を入れる）</div><figcaption>件数を確かめる</figcaption></figure></div></li>
           </ol>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>取り込みを取り消す</h4><p>取り込みの終わりの画面の「この取り込みを取り消す」か、設定の「取り込んだ分」から、回ごとに取り消せます。</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：ja-undo --><div class="ph" data-gpx-shot="ja-undo">写真<br>（機能ができたら入れる）</div></div></li>
+        <li><div><h4>取り込みを取り消す</h4><p>取り込みの終わりの画面で「この取り込みを取り消す」をタップすると、その回の分を取り消せます。</p><p>あとから取り消すときは、設定の「釣行の記録」＞「取り込んだ分」を開き、その回の「取り消す」をタップします。その回に取り込んだ航跡・釣果・マイポイントを削除します。</p><p>1 日分の航跡だけのファイルからできた釣行は、「取り込んだ分」には表示されません。取り消すときは、その釣行を削除してください。</p></div><div class="import-steps__shots"><figure><!-- 写真を入れる場所：ja-undo（644×1400） --><div class="ph" data-gpx-shot="ja-undo" data-alt="取り込みの終わりの画面。取り込んだ数と、「この取り込みを取り消す」「閉じる」のボタン。">写真<br>（アプリの画面を入れる）</div><figcaption>終わりの画面</figcaption></figure></div></li>
           </ol>
         </section>
 
@@ -241,7 +244,7 @@
               <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
               <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
             </summary>
-            <div class="faq-answer">同じポイントは二重に入りません。</div>
+            <div class="faq-answer">同じポイントは二重に入りません。前に取り込んだ航跡は「取り込み済み」と表示され、最初は外れています。1 日分の航跡だけが入ったファイルは、もう一度取り込むと、同じ釣行がもう 1 つできます。</div>
           </details>
         </div>
           </div>
