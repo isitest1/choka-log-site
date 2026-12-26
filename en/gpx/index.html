@@ -37,6 +37,23 @@
     .privacy-body .import-steps { margin-top: 20px; }
     .privacy-body section > .import-steps:last-child { margin-bottom: 56px; }
     .kc-store .cta-buttons { justify-content: flex-start; margin: 8px 0 24px; }
+    /* 押す所の番号付きの文（gx-do）→ 写真 → くわしく（gx-more）。スマホでは写真を文の下に大きく置く */
+    .privacy-body ol.gx-do { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: gx; }
+    .privacy-body ol.gx-do > li { counter-increment: gx; position: relative; margin: 0 0 12px; padding: 2px 0 0 40px; font-size: var(--text-body); line-height: 1.7; color: var(--color-ink); }
+    .privacy-body ol.gx-do > li::before { content: counter(gx); position: absolute; left: 0; top: 2px; width: 28px; height: 28px; border-radius: 50%; background: var(--color-fish-orange); color: #fff; font: 700 14px/28px var(--font-num); text-align: center; }
+    .privacy-body ol.gx-do + p { margin-top: 16px; }
+    .privacy-body .import-steps p.gx-later { margin: 16px 0 0; font-weight: 700; color: var(--color-ink); }
+    .gx-more { margin: 8px 0 16px; border: 1px solid rgba(11, 26, 33, .16); border-radius: var(--radius); padding: 0 16px; }
+    .gx-more > summary { cursor: pointer; padding: 12px 0; font-size: var(--text-body-sm); font-weight: 700; color: var(--color-depth-blue-ink); }
+    .privacy-body .gx-more p { margin: 0 0 12px; font-size: var(--text-body-sm); }
+    .privacy-body .import-steps > li { grid-template-columns: minmax(0, 1fr) 240px; }
+    .privacy-body .import-steps p { margin-left: 0; }
+    @media (max-width: 767px) {
+      .privacy-body .import-steps > li { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+      .privacy-body .import-steps > li > div:first-child { display: contents; }
+      .privacy-body .import-steps__shots { order: 1; width: 100%; max-width: 320px; margin: 12px auto 20px; }
+      .privacy-body .import-steps .gx-more { order: 2; }
+    }
     .import-steps figure { margin: 0; }
     .import-steps figcaption { margin-top: 8px; font-size: var(--text-caption); line-height: 1.5; color: var(--color-ink-muted); }
   </style>
@@ -166,11 +183,9 @@
         <section id="export" aria-labelledby="export-h">
           <h2 id="export-h">1. Export GPX from your unit</h2>
           <h3 class="kc-device">Garmin</h3>
-          <p class="kc-path">Insert an SD card → Nav Info → User Data → Data Transfer → File Type → GPX → Save to Card</p>
-          <p>Menu names vary by model. On some units, start from Where To, open the menu, and look for Manage User Data.</p>
+          <ol class="gx-do"><li>Insert an SD card in your unit</li><li>Open <strong>Nav Info</strong> → <strong>User Data</strong> → <strong>Data Transfer</strong></li><li>Set <strong>File Type</strong> to <strong>GPX</strong></li><li>Choose <strong>Save to Card</strong></li></ol>
           <p>To export tracks too, save the active track on your unit first. On some models, tracks or their times may not be included in the GPX file.</p>
-          <p>To move data between Garmin units again later, set File Type back to ADM.</p>
-          <p>See the owner's manual for your model. Examples from Garmin: <a href="https://www8.garmin.com/manuals/webhelp/echomapuhd/EN-US/GUID-217163D9-1476-4D77-989D-380EA660C06A.html" target="_blank" rel="noopener">ECHOMAP UHD</a> and <a href="https://www8.garmin.com/manuals/webhelp/GUID-3E67C80C-0812-4EEC-BC60-699751B9CF6F/EN-US/GUID-217163D9-1476-4D77-989D-380EA660C06A.html" target="_blank" rel="noopener">GPSMAP</a>.</p>
+          <details class="gx-more"><summary>Details</summary><p>Menu names vary by model. On some units, start from Where To, open the menu, and look for Manage User Data.</p><p>To move data between Garmin units again later, set File Type back to ADM.</p><p>See the owner's manual for your model. Examples from Garmin: <a href="https://www8.garmin.com/manuals/webhelp/echomapuhd/EN-US/GUID-217163D9-1476-4D77-989D-380EA660C06A.html" target="_blank" rel="noopener">ECHOMAP UHD</a> and <a href="https://www8.garmin.com/manuals/webhelp/GUID-3E67C80C-0812-4EEC-BC60-699751B9CF6F/EN-US/GUID-217163D9-1476-4D77-989D-380EA660C06A.html" target="_blank" rel="noopener">GPSMAP</a>.</p></details>
 
           <h3 class="kc-device">Lowrance, Humminbird, and others</h3>
           <p>It works the same way if your unit can export GPX. See your owner's manual for the steps.</p>
@@ -182,36 +197,36 @@
           <h2 id="move-h">2. Move the file to your phone</h2>
           <p>Use either of these ways.</p>
           <h3 class="kc-device">With a card reader</h3>
-          <p>Put the SD card in a card reader that connects to your phone, and open the GPX file.</p>
+          <ol class="gx-do"><li>Put the SD card in a card reader that connects to your phone</li><li>Open the GPX file</li></ol>
           <h3 class="kc-device">From a computer</h3>
-          <p>Put the SD card in your computer, then send the GPX file to your phone by email or cloud storage and save it.</p>
+          <ol class="gx-do"><li>Put the SD card in your computer</li><li>Send the GPX file to your phone by email or cloud storage</li><li>Save it on your phone</li></ol>
           <p>On Garmin units, look in the UserData folder inside the Garmin folder on the card.</p>
         </section>
 
         <section id="open" aria-labelledby="open-h">
           <h2 id="open-h">3. Open it in Fleet Chart</h2>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>Choose your file in Settings</h4><p>Open Settings in Fleet Chart. Under <strong>Trip Recording</strong>, tap <strong>Import trips and waypoints from GPX</strong>, then choose your file.</p><p>Fleet Chart shows how many days of tracks and how many waypoints are in the file. Tap <strong>Choose tracks</strong> to go on. If the file has no tracks, tap <strong>Choose waypoints</strong>.</p><p>If the file has only one day of tracks and no waypoints, it becomes a trip right away.</p><p>You can also open a GPX file in Fleet Chart from your phone's file app. If Fleet Chart isn't listed there, import the file from Settings.</p></div><div class="import-steps__shots"><figure><img src="/assets/img/en/gpx/open.webp" alt="First screen of Import from GPX, with the days of tracks and number of waypoints in the file, and notes on what won't be imported." width="644" height="714" loading="lazy" decoding="async" /><figcaption>What the file contains</figcaption></figure></div></li>
+        <li><div><h4>Choose your file in Settings</h4><ol class="gx-do"><li>Open Settings in Fleet Chart</li><li>Under <strong>Trip Recording</strong>, tap <strong>Import trips and waypoints from GPX</strong></li><li>Choose your file</li><li>Tap <strong>Choose tracks</strong></li></ol><details class="gx-more"><summary>Details</summary><p>Fleet Chart shows how many days of tracks and how many waypoints are in the file. If the file has no tracks, tap <strong>Choose waypoints</strong>.</p><p>If the file has only one day of tracks and no waypoints, it becomes a trip right away. If you already imported that track, Fleet Chart tells you and leaves it out at first.</p><p>You can also open a GPX file in Fleet Chart from your phone's file app. If Fleet Chart isn't listed there, import the file from Settings.</p></details></div><div class="import-steps__shots"><figure><img src="/assets/img/en/gpx/open.webp" alt="First screen of Import from GPX, with the days of tracks and number of waypoints in the file, and notes on what won't be imported." width="644" height="714" loading="lazy" decoding="async" /><figcaption>What the file contains</figcaption></figure></div></li>
           </ol>
         </section>
 
         <section id="choose" aria-labelledby="choose-h">
           <h2 id="choose-h">4. Choose tracks and waypoints</h2>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>Choose tracks</h4><p>If a file has tracks from several days, each day becomes its own trip. Turn on <strong>Filter by date</strong> to import only the tracks in those dates.</p><p>Tracks that overlap a trip already in the app are marked <strong>Imported</strong> and left out at first.</p><p>Tracks with no times can't become trips, but you can still import the waypoints in the same file. Routes aren't imported.</p><p>When you are done, tap <strong>Next: Waypoints</strong>. If the file has no waypoints, tap <strong>Review</strong>.</p></div><div class="import-steps__shots"><figure><img src="/assets/img/en/gpx/tracks.webp" alt="Choose tracks screen, listing each track with its date, length of time, and distance." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Choose tracks</figcaption></figure></div></li>
+        <li><div><h4>Choose tracks</h4><ol class="gx-do"><li>Uncheck any tracks you don't want</li><li>Tap <strong>Next: Waypoints</strong></li></ol><details class="gx-more"><summary>Details</summary><p>If a file has tracks from several days, each day becomes its own trip. Turn on <strong>Filter by date</strong> to import only the tracks in those dates.</p><p>Tracks that overlap a trip already in the app are marked <strong>Imported</strong> and left out at first.</p><p>Tracks with no times can't become trips, but you can still import the waypoints in the same file. Routes aren't imported.</p><p>If the file has no waypoints, tap <strong>Review</strong> instead of <strong>Next: Waypoints</strong>.</p></details></div><div class="import-steps__shots"><figure><img src="/assets/img/en/gpx/tracks.webp" alt="Choose tracks screen, listing each track with its date, length of time, and distance." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Choose tracks</figcaption></figure></div></li>
           </ol>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>Choose waypoints</h4><p>For each waypoint, choose <strong>Save as catch</strong>, <strong>Save as My Point</strong>, or <strong>Don't import</strong>. To start, they are set to <strong>Save as My Point</strong>. Under <strong>Choose by symbol</strong>, you can choose for all waypoints with the same color and icon at once.</p><p>Under <strong>Filters</strong>, narrow down the list by icon, color, or date marked. You can choose whether to include waypoints with no date. Filters only change the list, not what gets imported.</p><p>Only waypoints with a date and time can be saved as catches. If you choose any, you check the species on the next screen, <strong>Choose species</strong>.</p><p>Waypoints within 30 ft of one of your My Points are marked <strong>Saved</strong> and set to <strong>Don't import</strong> at first.</p><p>When you are done, tap the button at the bottom to go on.</p></div><div class="import-steps__shots"><figure><img src="/assets/img/en/gpx/points.webp" alt="Choose waypoints screen, with a row for each symbol showing its icon, color, count, and how it will be saved." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Choose waypoints</figcaption></figure></div></li>
+        <li><div><h4>Choose waypoints</h4><ol class="gx-do"><li>Choose <strong>Save as My Point</strong>, <strong>Save as catch</strong>, or <strong>Don't import</strong></li><li>Tap the button at the bottom</li></ol><details class="gx-more"><summary>Details</summary><p>You can choose for each waypoint. To start, they are set to <strong>Save as My Point</strong>. Under <strong>Choose by symbol</strong>, you can choose for all waypoints with the same color and icon at once.</p><p>Under <strong>Filters</strong>, narrow down the list by icon, color, or date marked. You can choose whether to include waypoints with no date. Filters only change the list, not what gets imported.</p><p>Only waypoints with a date and time can be saved as catches. If you choose any, you check the species on the next screen, <strong>Choose species</strong>.</p><p>Waypoints within 30 ft of one of your My Points are marked <strong>Saved</strong> and set to <strong>Don't import</strong> at first.</p></details></div><div class="import-steps__shots"><figure><img src="/assets/img/en/gpx/points.webp" alt="Choose waypoints screen, with a row for each symbol showing its icon, color, count, and how it will be saved." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Choose waypoints</figcaption></figure></div></li>
           </ol>
         </section>
 
         <section id="finish" aria-labelledby="finish-h">
           <h2 id="finish-h">5. Review and import</h2>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>Review and import</h4><p>Check the numbers on the <strong>Review and import</strong> screen, then tap <strong>Import</strong>. If you tap <strong>Cancel</strong> while it is importing, nothing is kept.</p><p>You can keep up to 1,000 My Points. If you go over, the <strong>Choose waypoints</strong> screen shows how many more you have room for. Tap <strong>Clear all</strong>, then use the filters to choose again.</p><p>Imported My Points show on your chart. Editing and Go Here require Fleet Chart Plus.</p></div><div class="import-steps__shots"><figure><img src="/assets/img/en/gpx/confirm.webp" alt="Review and import screen, with the number of tracks, catches, and My Points and the Import button." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>Check the numbers</figcaption></figure></div></li>
+        <li><div><h4>Review and import</h4><ol class="gx-do"><li>Check the numbers</li><li>Tap <strong>Import</strong></li></ol><details class="gx-more"><summary>Details</summary><p>If you tap <strong>Cancel</strong> while it is importing, nothing is kept.</p><p>You can keep up to 1,000 My Points. If you go over, the <strong>Choose waypoints</strong> screen shows how many more you have room for. Tap <strong>Clear all</strong>, then use the filters to choose again.</p><p>Imported My Points show on your chart. Editing and Go Here require Fleet Chart Plus.</p></details></div><div class="import-steps__shots"><figure><img src="/assets/img/en/gpx/confirm.webp" alt="Review and import screen, with the number of tracks, catches, and My Points." width="644" height="730" loading="lazy" decoding="async" /><figcaption>Check the numbers</figcaption></figure></div></li>
           </ol>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>Undo an import</h4><p>On the last screen, tap <strong>Undo import</strong> to undo what you just imported.</p><p>To undo it later, open <strong>Past Imports</strong> under <strong>Trip Recording</strong> in Settings and tap <strong>Undo</strong> next to that import. This deletes the tracks, catches, and My Points it added.</p><p>A trip made from a file with only one day of tracks isn't listed in <strong>Past Imports</strong>. To undo it, delete the trip.</p></div><div class="import-steps__shots"><figure><img src="/assets/img/en/gpx/undo.webp" alt="Last screen of the import, with what was imported, a summary of your log, and the Undo import and Close buttons." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>The last screen</figcaption></figure></div></li>
+        <li><div><h4>Undo an import</h4><ol class="gx-do"><li>On the last screen, tap <strong>Undo import</strong></li></ol><p class="gx-later">To undo it later</p><ol class="gx-do"><li>In Settings, open <strong>Past Imports</strong> under <strong>Trip Recording</strong></li><li>Tap <strong>Undo</strong> next to that import</li></ol><details class="gx-more"><summary>Details</summary><p>Undoing an import deletes the tracks, catches, and My Points it added.</p><p>You can undo a trip made from a file with only one day of tracks the same way, from <strong>Past Imports</strong>.</p></details></div><div class="import-steps__shots"><figure><img src="/assets/img/en/gpx/undo.webp" alt="Last screen of the import, with what was imported, a summary of your log, and the Undo import and Close buttons." width="644" height="1400" loading="lazy" decoding="async" /><figcaption>The last screen</figcaption></figure></div></li>
           </ol>
         </section>
 
@@ -235,7 +250,7 @@
               <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
               <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
             </summary>
-            <div class="faq-answer">The same waypoint isn't added twice. Tracks you already imported are marked Imported and left out at first. If the file has only one day of tracks and no waypoints, importing it again makes a second copy of the trip.</div>
+            <div class="faq-answer">The same waypoint isn't added twice. Tracks you already imported are marked Imported and left out at first. If the file has only one day of tracks and no waypoints, Fleet Chart tells you the track is already imported. In both cases, you can still choose to import the track again.</div>
           </details>
         </div>
           </div>

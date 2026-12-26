@@ -44,6 +44,23 @@
     .privacy-body section > .import-steps:last-child { margin-bottom: 56px; }
     #faq .faq-list { margin-bottom: 56px; }
     .kc-store .cta-buttons { justify-content: flex-start; margin: 8px 0 24px; }
+    /* 押す所の番号付きの文（gx-do）→ 写真 → くわしく（gx-more）。スマホでは写真を文の下に大きく置く */
+    .privacy-body ol.gx-do { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: gx; }
+    .privacy-body ol.gx-do > li { counter-increment: gx; position: relative; margin: 0 0 12px; padding: 2px 0 0 40px; font-size: var(--text-body); line-height: 1.7; color: var(--color-ink); }
+    .privacy-body ol.gx-do > li::before { content: counter(gx); position: absolute; left: 0; top: 2px; width: 28px; height: 28px; border-radius: 50%; background: var(--color-fish-orange); color: #fff; font: 700 14px/28px var(--font-num); text-align: center; }
+    .privacy-body ol.gx-do + p { margin-top: 16px; }
+    .privacy-body .import-steps p.gx-later { margin: 16px 0 0; font-weight: 700; color: var(--color-ink); }
+    .gx-more { margin: 8px 0 16px; border: 1px solid rgba(11, 26, 33, .16); border-radius: var(--radius); padding: 0 16px; }
+    .gx-more > summary { cursor: pointer; padding: 12px 0; font-size: var(--text-body-sm); font-weight: 700; color: var(--color-depth-blue-ink); }
+    .privacy-body .gx-more p { margin: 0 0 12px; font-size: var(--text-body-sm); }
+    .privacy-body .import-steps > li { grid-template-columns: minmax(0, 1fr) 240px; }
+    .privacy-body .import-steps p { margin-left: 0; }
+    @media (max-width: 767px) {
+      .privacy-body .import-steps > li { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+      .privacy-body .import-steps > li > div:first-child { display: contents; }
+      .privacy-body .import-steps__shots { order: 1; width: 100%; max-width: 320px; margin: 12px auto 20px; }
+      .privacy-body .import-steps .gx-more { order: 2; }
+    }
     .import-steps figure { margin: 0; }
     .import-steps figcaption { margin-top: 8px; font-size: var(--text-caption); line-height: 1.5; color: var(--color-ink-muted); }
   </style>
@@ -174,11 +191,9 @@
         <section id="export" aria-labelledby="export-h">
           <h2 id="export-h"><span class="nw">1. 魚探で</span> <span class="nw">GPX を</span><span class="nw">書き出す</span></h2>
           <h3 class="kc-device">ガーミンの場合</h3>
-          <p class="kc-path">SD カードを魚探に入れる → Nav Info → User Data → Data Transfer → File Type で GPX を選ぶ → Save to Card</p>
-          <p>日本語の画面では、「ユーザーデータを管理する」→「データ転送」→「ファイル種類」で GPX を選び、「データ転送」の「カードにすべて保存」を選ぶ機種があります。メニューの名前は、機種によって違います。</p>
+          <ol class="gx-do"><li>SD カードを魚探に入れる</li><li>「Nav Info」→「User Data」→「Data Transfer」を開く</li><li>「File Type」で「GPX」を選ぶ</li><li>「Save to Card」を選ぶ</li></ol>
           <p>航跡も書き出すときは、先に魚探で航跡を保存してください。機種によっては、航跡や時刻が GPX に入らないことがあります。</p>
-          <p>ガーミンの機器どうしでデータを移すときは、「ファイル種類」を ADM に戻してください。</p>
-          <p>くわしくは、お使いの機種の説明書をご覧ください。例：<a href="https://www8.garmin.com/manuals/webhelp/GUID-CDD85099-F5B6-41B4-84D1-524AE6475690/JA-JP/ECHOMAP_UHD2_5x_7x_(Keyed)_OM_JA-JP.pdf" target="_blank" rel="noopener">ガーミン ECHOMAP UHD2 5x/7x の説明書（61 ページ）</a>（PDF）</p>
+          <details class="gx-more"><summary>くわしく</summary><p>メニューの名前は、機種によって違います。日本語の画面では、「ユーザーデータを管理する」→「データ転送」→「ファイル種類」で GPX を選び、「データ転送」の「カードにすべて保存」を選ぶ機種があります。</p><p>ガーミンの機器どうしでデータを移すときは、「ファイル種類」を ADM に戻してください。</p><p>くわしくは、お使いの機種の説明書をご覧ください。例：<a href="https://www8.garmin.com/manuals/webhelp/GUID-CDD85099-F5B6-41B4-84D1-524AE6475690/JA-JP/ECHOMAP_UHD2_5x_7x_(Keyed)_OM_JA-JP.pdf" target="_blank" rel="noopener">ガーミン ECHOMAP UHD2 5x/7x の説明書（61 ページ）</a>（PDF）</p></details>
 
           <h3 class="kc-device">ローランス・ハミンバードなどの場合</h3>
           <p>GPX で書き出せる機種なら同じです。書き出し方は、お使いの機種の説明書をご覧ください。</p>
@@ -190,36 +205,36 @@
           <h2 id="move-h"><span class="nw">2. スマートフォンに</span><span class="nw">移す</span></h2>
           <p>書き出したファイルを、次のどちらかの方法でスマートフォンに移します。</p>
           <h3 class="kc-device">カードリーダーを使う</h3>
-          <p>スマートフォンにつなげるカードリーダーに SD カードを入れ、GPX のファイルを開きます。</p>
+          <ol class="gx-do"><li>スマートフォンにつなげるカードリーダーに、SD カードを入れる</li><li>GPX のファイルを開く</li></ol>
           <h3 class="kc-device">パソコンから送る</h3>
-          <p>パソコンに SD カードを入れ、GPX のファイルをメールやクラウドでスマートフォンに送って保存します。</p>
+          <ol class="gx-do"><li>パソコンに SD カードを入れる</li><li>GPX のファイルを、メールやクラウドでスマートフォンに送る</li><li>スマートフォンに保存する</li></ol>
           <p>ガーミンの機種では、SD カードの「Garmin」の中の「UserData」のフォルダに入ります。</p>
         </section>
 
         <section id="open" aria-labelledby="open-h">
           <h2 id="open-h"><span class="nw">3. 釣果ログで</span><span class="nw">開く</span></h2>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>設定の「GPX から釣行・ポイントを取り込む」から、ファイルを選ぶ</h4><p>釣果ログの設定を開き、「釣行の記録」の欄にある「GPX から釣行・ポイントを取り込む」をタップして、ファイルを選びます。</p><p>読み込みが終わると、中に入っている航跡の日数と、ポイントの数が表示されます。「航跡を選ぶ」をタップして進みます。航跡が無いファイルでは「点の取り込み方を選ぶ」をタップします。</p><p>1 日分の航跡だけが入ったファイルは、選ぶ画面を出さずに、すぐ釣行になります。</p><p>ファイルのアプリから、GPX のファイルを釣果ログで開くこともできます。釣果ログを選べないときは、設定から取り込んでください。</p></div><div class="import-steps__shots"><figure><img src="/assets/img/gpx/open.webp" alt="「GPX から取り込む」の最初の画面。ファイルに入っている航跡の日数とポイントの数、取り込まない物の説明が表示されています。" width="644" height="714" loading="lazy" decoding="async" /><figcaption>航跡とポイントの数</figcaption></figure></div></li>
+        <li><div><h4>設定からファイルを選ぶ</h4><ol class="gx-do"><li>釣果ログの設定を開く</li><li>「釣行の記録」の「GPX から釣行・ポイントを取り込む」をタップする</li><li>ファイルを選ぶ</li><li>「航跡を選ぶ」をタップする</li></ol><details class="gx-more"><summary>くわしく</summary><p>読み込みが終わると、中に入っている航跡の日数と、ポイントの数が表示されます。航跡が無いファイルでは「点の取り込み方を選ぶ」をタップします。</p><p>1 日分の航跡だけが入ったファイルは、選ぶ画面を出さずに、すぐ釣行になります。前に取り込んだ航跡のときは「この航跡は取り込み済みです」と表示され、最初は取り込まないようになっています。</p><p>ファイルのアプリから、GPX のファイルを釣果ログで開くこともできます。釣果ログを選べないときは、設定から取り込んでください。</p></details></div><div class="import-steps__shots"><figure><img src="/assets/img/gpx/open.webp" alt="「GPX から取り込む」の最初の画面。ファイルに入っている航跡の日数とポイントの数、取り込まない物の説明が表示されています。" width="644" height="714" loading="lazy" decoding="async" /><figcaption>航跡とポイントの数</figcaption></figure></div></li>
           </ol>
         </section>
 
         <section id="choose" aria-labelledby="choose-h">
           <h2 id="choose-h"><span class="nw">4. 航跡と</span><span class="nw">ポイントを</span><span class="nw">選ぶ</span></h2>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>取り込む航跡を選ぶ</h4><p>1 つのファイルに何日分もの航跡があるときは、日ごとに 1 つの釣行になります。「期間で絞る」をオンにすると、その期間の航跡だけを取り込みます。</p><p>アプリにある航跡と時間が重なる回は「取り込み済み」と表示され、最初は外れています。</p><p>時刻が入っていない航跡は、釣行にできません。その場合も、ポイントは取り込めます。ルートは取り込みません。</p><p>選び終わったら「次へ：点の取り込み方を選ぶ」をタップします。ポイントが無いファイルでは「確かめる」をタップします。</p></div><div class="import-steps__shots"><figure><img src="/assets/img/gpx/tracks.webp" alt="「取り込む航跡を選ぶ」の画面。航跡が日ごとに並び、日時・時間・距離が表示されています。" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>取り込む航跡を選ぶ</figcaption></figure></div></li>
+        <li><div><h4>取り込む航跡を選ぶ</h4><ol class="gx-do"><li>取り込まない航跡のチェックを外す</li><li>「次へ：点の取り込み方を選ぶ」をタップする</li></ol><details class="gx-more"><summary>くわしく</summary><p>1 つのファイルに何日分もの航跡があるときは、日ごとに 1 つの釣行になります。「期間で絞る」をオンにすると、その期間の航跡だけを取り込みます。</p><p>アプリにある航跡と時間が重なる回は「取り込み済み」と表示され、最初は外れています。</p><p>時刻が入っていない航跡は、釣行にできません。その場合も、ポイントは取り込めます。ルートは取り込みません。</p><p>ポイントが無いファイルでは、「次へ：点の取り込み方を選ぶ」の代わりに「確かめる」をタップします。</p></details></div><div class="import-steps__shots"><figure><img src="/assets/img/gpx/tracks.webp" alt="「取り込む航跡を選ぶ」の画面。航跡が日ごとに並び、日時・時間・距離が表示されています。" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>取り込む航跡を選ぶ</figcaption></figure></div></li>
           </ol>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>ポイントの取り込み方を選ぶ</h4><p>「点の取り込み方を選ぶ」の画面で、ポイントごとに「釣果にする」「マイポイントにする」「取り込まない」から選びます。最初は「マイポイントにする」になっています。「マークの種類ごとにまとめて選択」では、色とアイコンの種類ごとに、まとめて選べます。</p><p>「絞り込み」では、一覧に出すポイントを、アイコン・色・付けた日で絞れます。日付の入っていないポイントを含めるかどうかも選べます。絞り込みで変わるのは一覧だけで、取り込むポイントは変わりません。</p><p>「釣果にする」を選べるのは、日時の入っているポイントだけです。選んだときは、次の「魚の名前を決める」の画面で魚種を確かめます。</p><p>今あるマイポイントから 10m 以内のポイントは「登録済み」と表示され、最初は「取り込まない」になっています。</p><p>選び終わったら、下のボタンで次へ進みます。</p></div><div class="import-steps__shots"><figure><img src="/assets/img/gpx/points.webp" alt="「点の取り込み方を選ぶ」の画面。マークの種類ごとに、色の付いたアイコンと数、取り込み方が並んでいます。" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>ポイントの取り込み方を選ぶ</figcaption></figure></div></li>
+        <li><div><h4>ポイントの取り込み方を選ぶ</h4><ol class="gx-do"><li>「マイポイントにする」「釣果にする」「取り込まない」から選ぶ</li><li>下のボタンで次へ進む</li></ol><details class="gx-more"><summary>くわしく</summary><p>ポイントごとに選べます。最初は「マイポイントにする」になっています。「マークの種類ごとにまとめて選択」では、色とアイコンの種類ごとに、まとめて選べます。</p><p>「絞り込み」では、一覧に出すポイントを、アイコン・色・付けた日で絞れます。日付の入っていないポイントを含めるかどうかも選べます。絞り込みで変わるのは一覧だけで、取り込むポイントは変わりません。</p><p>「釣果にする」を選べるのは、日時の入っているポイントだけです。選んだときは、次の「魚の名前を決める」の画面で魚種を確かめます。</p><p>今あるマイポイントから 10m 以内のポイントは「登録済み」と表示され、最初は「取り込まない」になっています。</p></details></div><div class="import-steps__shots"><figure><img src="/assets/img/gpx/points.webp" alt="「点の取り込み方を選ぶ」の画面。マークの種類ごとに、色の付いたアイコンと数、取り込み方が並んでいます。" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>ポイントの取り込み方を選ぶ</figcaption></figure></div></li>
           </ol>
         </section>
 
         <section id="finish" aria-labelledby="finish-h">
           <h2 id="finish-h"><span class="nw">5. 確かめて</span><span class="nw">取り込む</span></h2>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>件数を確かめて取り込む</h4><p>「確かめて取り込む」の画面で件数を確かめ、「取り込む」をタップします。取り込みの途中で「やめる」をタップすると、その回の分は何も残りません。</p><p>マイポイントは1,000か所まで保存できます。超えるときは、「点の取り込み方を選ぶ」の画面に、あと何か所入るかが表示されます。「すべて外す」をタップし、絞り込みを使って選び直してください。</p><p>取り込んだマイポイントは地図に表示でき、編集と「ここへ行く」は釣果ログ プラスで使用できます。</p></div><div class="import-steps__shots"><figure><img src="/assets/img/gpx/confirm.webp" alt="「確かめて取り込む」の画面。取り込む航跡・釣果・マイポイントの数と、「取り込む」のボタン。" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>件数を確かめる</figcaption></figure></div></li>
+        <li><div><h4>件数を確かめて取り込む</h4><ol class="gx-do"><li>件数を確かめる</li><li>「取り込む」をタップする</li></ol><details class="gx-more"><summary>くわしく</summary><p>取り込みの途中で「やめる」をタップすると、その回の分は何も残りません。</p><p>マイポイントは1,000か所まで保存できます。超えるときは、「点の取り込み方を選ぶ」の画面に、あと何か所入るかが表示されます。「すべて外す」をタップし、絞り込みを使って選び直してください。</p><p>取り込んだマイポイントは地図に表示でき、編集と「ここへ行く」は釣果ログ プラスで使用できます。</p></details></div><div class="import-steps__shots"><figure><img src="/assets/img/gpx/confirm.webp" alt="「確かめて取り込む」の画面。取り込む航跡・釣果・マイポイントの数が表示されています。" width="644" height="730" loading="lazy" decoding="async" /><figcaption>件数を確かめる</figcaption></figure></div></li>
           </ol>
           <ol class="import-steps import-steps--plain">
-        <li><div><h4>取り込みを取り消す</h4><p>取り込みの終わりの画面で「この取り込みを取り消す」をタップすると、その回の分を取り消せます。</p><p>あとから取り消すときは、設定の「釣行の記録」＞「取り込んだ分」を開き、その回の「取り消す」をタップします。その回に取り込んだ航跡・釣果・マイポイントを削除します。</p><p>1 日分の航跡だけのファイルからできた釣行は、「取り込んだ分」には表示されません。取り消すときは、その釣行を削除してください。</p></div><div class="import-steps__shots"><figure><img src="/assets/img/gpx/undo.webp" alt="取り込みの終わりの画面。取り込んだ航跡・釣果・マイポイントの数、これまでの記録のまとめ、「この取り込みを取り消す」のボタン。" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>終わりの画面</figcaption></figure></div></li>
+        <li><div><h4>取り込みを取り消す</h4><ol class="gx-do"><li>取り込みの終わりの画面で「この取り込みを取り消す」をタップする</li></ol><p class="gx-later">あとから取り消すとき</p><ol class="gx-do"><li>設定の「釣行の記録」の「取り込んだ分」を開く</li><li>その回の「取り消す」をタップする</li></ol><details class="gx-more"><summary>くわしく</summary><p>取り消すと、その回に取り込んだ航跡・釣果・マイポイントを削除します。</p><p>1 日分の航跡だけのファイルからできた釣行も、「取り込んだ分」から同じように取り消せます。</p></details></div><div class="import-steps__shots"><figure><img src="/assets/img/gpx/undo.webp" alt="取り込みの終わりの画面。取り込んだ航跡・釣果・マイポイントの数、これまでの記録のまとめ、「この取り込みを取り消す」のボタン。" width="644" height="1400" loading="lazy" decoding="async" /><figcaption>終わりの画面</figcaption></figure></div></li>
           </ol>
         </section>
 
@@ -244,7 +259,7 @@
               <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
               <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
             </summary>
-            <div class="faq-answer">同じポイントは二重に入りません。前に取り込んだ航跡は「取り込み済み」と表示され、最初は外れています。1 日分の航跡だけが入ったファイルは、もう一度取り込むと、同じ釣行がもう 1 つできます。</div>
+            <div class="faq-answer">同じポイントは二重に入りません。前に取り込んだ航跡は「取り込み済み」と表示され、最初は外れています。1 日分の航跡だけが入ったファイルでも、取り込み済みと知らせます。どちらの航跡も、選べばもう一度取り込めます。</div>
           </details>
         </div>
           </div>
