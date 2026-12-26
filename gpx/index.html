@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 言語の振り分け（4.0）：人が切り替えで選んだ言語があればそれに、無ければブラウザーの言語（ja なら日本語、それ以外は英語）に合わせて、相手のページへ移る。検索のロボットは振り分けない。日英の組のページだけに置く -->
+  <script>(function(){try{var K='chokalog.lang',P=location.pathname,cur=/^\/en(\/|$)/.test(P)?'en':'ja';function alt(l){return l==='en'?'/en'+P:(P.replace(/^\/en(?=\/|$)/,'')||'/');}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;var l=a.getAttribute('data-lang');try{localStorage.setItem(K,l);}catch(_){}if(location.hash&&a.getAttribute('href').indexOf('#')<0)a.href=alt(l)+location.hash;},true);if(/bot|crawl|spider|slurp|mediapartners|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent||''))return;var w=null;try{w=localStorage.getItem(K);}catch(_){}if(w!=='ja'&&w!=='en'){var L=(navigator.languages&&navigator.languages[0])||navigator.language||'';w=/^ja\b/i.test(L)?'ja':'en';}if(w!==cur)location.replace(alt(w)+location.search+location.hash);}catch(_){}})();</script>
+  <title>魚探の GPX を、釣果ログに取り込む方法｜釣果ログ</title>
+  <meta name="description" content="ガーミンなどの魚探から GPX のファイルを書き出す所から、釣果ログにポイントと航跡を取り込む所まで。iPhone 版と Android 版の手順。" />
+  <link rel="canonical" href="https://chokalog.margheritaworks.com/gpx/" />
+  <link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/gpx/" />
+  <link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/gpx/" />
+  <link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/gpx/" />
+
+  <!-- OGP -->
+  <meta property="og:type"        content="article" />
+  <meta property="og:url"         content="https://chokalog.margheritaworks.com/gpx/" />
+  <meta property="og:title"       content="魚探の GPX を、釣果ログに取り込む方法｜釣果ログ" />
+  <meta property="og:description" content="ガーミンなどの魚探から GPX のファイルを書き出す所から、釣果ログにポイントと航跡を取り込む所まで。iPhone 版と Android 版の手順。" />
+  <meta property="og:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale"      content="ja_JP" />
+  <meta property="og:site_name"   content="釣果ログ" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:image"       content="https://chokalog.margheritaworks.com/assets/img/og.png?v=20261208" />
+
+  <!-- フォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/assets/css/site.css?v=4.0a" />
+
+  <!-- 12/26 GPX の取り込みの手順（4.0）。画面の写真は、機能ができてから iPhone の担当が dev-reports/4.0/gpx-points/site-shots/ に置く。
+       それまでは灰色のしま模様の枠（data-gpx-shot）を置いている。本番に出す前に全部写真に替え、文が実際の画面と合うかを 1 行ずつ確かめる -->
+  <!-- GPX の手順のページ専用の小さな追加スタイル（/kaichozu/ と同じ） -->
+  <style>
+    .guide-lead { font-size: var(--text-subheading); line-height: 1.85; color: var(--color-ink-muted); margin: 0 0 24px; }
+    .kc-device { font-size: var(--text-subheading); font-weight: 700; margin: 32px 0 12px; }
+    .kc-device:first-of-type { margin-top: 8px; }
+    .kc-path { margin: 0 0 16px; padding: 16px 20px; background: var(--color-sand); border-radius: var(--radius); line-height: 1.9; }
+    .privacy-body .import-steps { margin-top: 20px; }
+    .kc-store .cta-buttons { justify-content: flex-start; margin: 8px 0 24px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://margheritaworks.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "釣果ログ サポート",
+          "item": "https://chokalog.margheritaworks.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "魚探の GPX を、釣果ログに取り込む方法",
+          "item": "https://chokalog.margheritaworks.com/gpx/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "魚探の GPX を、釣果ログに取り込む方法",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Organization",
+        "name": "Margherita Works"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Margherita Works",
+        "url": "https://margheritaworks.com/"
+      },
+      "mainEntityOfPage": "https://chokalog.margheritaworks.com/gpx/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<!-- ============ ヘッダー ============ -->
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+    <a href="/" class="brand" aria-label="釣果ログ サポートトップへ">
+      <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+      <span class="brand__name">釣果ログ</span>
+    </a>
+    <a href="/en/gpx/" class="lang-switch lang-switch--bar" data-lang="en" hreflang="en" lang="en">English</a>
+
+    <nav class="site-header__nav" aria-label="メインナビゲーション">
+      <a href="/#map"      class="nav-link">地図</a>
+      <a href="/#howto"    class="nav-link">使い方</a>
+      <a href="/#features" class="nav-link">機能</a>
+      <a href="/faq/"      class="nav-link">よくある質問</a>
+      <a href="/#contact"  class="nav-link">お問い合わせ</a>
+      <a href="/en/gpx/" class="lang-switch" data-lang="en" hreflang="en" lang="en">English</a>
+      <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary" aria-label="App Store でダウンロード">App Store で見る →</a>
+      <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary" aria-label="Google Play でダウンロード">Google Play で見る →</a>
+    </nav>
+
+    <details class="nav-toggle" aria-label="ナビゲーションを開く">
+      <summary>☰ メニュー</summary>
+      <nav class="nav-toggle__menu" aria-label="モバイルナビゲーション">
+        <a href="/#map"      class="nav-link">地図</a>
+        <a href="/#howto"    class="nav-link">使い方</a>
+        <a href="/#features" class="nav-link">機能</a>
+        <a href="/faq/"      class="nav-link">よくある質問</a>
+        <a href="/#contact"  class="nav-link">お問い合わせ</a>
+        <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store で見る →</a>
+        <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play で見る →</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="privacy-page-header" style="padding-top: 48px;">
+      <p style="margin:0 0 16px; font-size:var(--text-body-sm);"><a href="/">← 釣果ログ サポートトップ</a></p>
+      <span class="label label--blue" style="display:block; margin-bottom:16px;">GUIDE</span>
+      <h1 style="margin:0 0 12px; font-size:var(--text-display); font-weight:700; line-height:1.28;"><span class="nw">魚探の</span> <span class="nw">GPX を、</span><span class="nw">釣果ログに</span><span class="nw">取り込む方法</span></h1>
+      <p style="margin:0; font-size:var(--text-subheading); font-weight:500; color:var(--color-ink-muted); line-height:1.6;"><span class="nw">魚探で書き出す所から、</span><span class="nw">取り込む所まで</span></p>
+    </div>
+    <div class="privacy-layout">
+      <aside class="privacy-toc" aria-label="目次">
+        <div class="privacy-toc__header">CONTENTS</div>
+        <a href="#intro" class="active">はじめに</a>
+        <a href="#export">1. 魚探で GPX を書き出す</a>
+        <a href="#move">2. スマートフォンに移す</a>
+        <a href="#open">3. 釣果ログで開く</a>
+        <a href="#choose">4. 航跡とポイントを選ぶ</a>
+        <a href="#finish">5. 確かめて取り込む</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#download">釣果ログを入れる</a>
+      </aside>
+      <details class="privacy-toc-mobile" aria-label="目次">
+        <summary>目次を表示</summary>
+        <nav class="privacy-toc-mobile__links" aria-label="GPX を取り込む方法 目次">
+          <a href="#intro">はじめに</a>
+          <a href="#export">1. 魚探で GPX を書き出す</a>
+          <a href="#move">2. スマートフォンに移す</a>
+          <a href="#open">3. 釣果ログで開く</a>
+          <a href="#choose">4. 航跡とポイントを選ぶ</a>
+          <a href="#finish">5. 確かめて取り込む</a>
+          <a href="#faq">よくある質問</a>
+          <a href="#download">釣果ログを入れる</a>
+        </nav>
+      </details>
+      <article class="privacy-body">
+
+        <section id="intro" aria-labelledby="intro-h">
+          <h2 id="intro-h"><span class="nw">はじめに</span></h2>
+          <p class="guide-lead">ガーミンなどの魚探から書き出したGPXのファイルを取り込めます。航跡は釣行に、ポイントはマイポイントになります。</p>
+          <p>魚探で GPX を書き出し、スマートフォンに移して、釣果ログで取り込みます。取り込みは無料です。</p>
+        </section>
+
+        <section id="export" aria-labelledby="export-h">
+          <h2 id="export-h"><span class="nw">1. 魚探で</span> <span class="nw">GPX を</span><span class="nw">書き出す</span></h2>
+          <h3 class="kc-device">ガーミンの場合</h3>
+          <p class="kc-path">SD カードを魚探に入れる → Nav Info → User Data → Data Transfer → File Type で GPX を選ぶ → Save to Card</p>
+          <p>日本語の画面では、「ユーザーデータを管理する」→「データ転送」→「ファイル種類」で GPX を選び、「データ転送」の「カードにすべて保存」を選ぶ機種があります。メニューの名前は、機種によって違います。</p>
+          <p>ガーミンの機器どうしでデータを移すときは、「ファイル種類」を ADM に戻してください。</p>
+          <p>くわしくは、お使いの機種の説明書をご覧ください。例：<a href="https://www8.garmin.com/manuals/webhelp/GUID-CDD85099-F5B6-41B4-84D1-524AE6475690/JA-JP/ECHOMAP_UHD2_5x_7x_(Keyed)_OM_JA-JP.pdf" target="_blank" rel="noopener">ガーミン ECHOMAP UHD2 5x/7x の説明書（61 ページ）</a>（PDF）</p>
+
+          <h3 class="kc-device">ローランス・ハミンバードなどの場合</h3>
+          <p>GPX で書き出せる機種なら同じです。書き出し方は、お使いの機種の説明書をご覧ください。</p>
+
+          <p class="note-line">取り込めるのは GPX のファイルです。.adm・.usr・.hwr のファイルは取り込めません。</p>
+        </section>
+
+        <section id="move" aria-labelledby="move-h">
+          <h2 id="move-h"><span class="nw">2. スマートフォンに</span><span class="nw">移す</span></h2>
+          <p>書き出したファイルを、次のどちらかの方法でスマートフォンに移します。</p>
+          <h3 class="kc-device">カードリーダーを使う</h3>
+          <p>スマートフォンにつなげるカードリーダーに SD カードを入れ、GPX のファイルを開きます。</p>
+          <h3 class="kc-device">パソコンから送る</h3>
+          <p>パソコンに SD カードを入れ、GPX のファイルをメールやクラウドでスマートフォンに送って保存します。</p>
+          <p>ガーミンの機種では、SD カードの「Garmin」の中の「UserData」のフォルダに入ります。</p>
+        </section>
+
+        <section id="open" aria-labelledby="open-h">
+          <h2 id="open-h"><span class="nw">3. 釣果ログで</span><span class="nw">開く</span></h2>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>設定の「釣行の記録」から、GPX のファイルを選ぶ</h4><p>釣果ログの設定を開き、「釣行の記録」の欄にある GPX の取り込みをタップして、ファイルを選びます。</p><p>ファイルや共有の画面から、GPX のファイルを釣果ログで開くこともできます。</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：ja-open --><div class="ph" data-gpx-shot="ja-open">写真<br>（機能ができたら入れる）</div></div></li>
+          </ol>
+        </section>
+
+        <section id="choose" aria-labelledby="choose-h">
+          <h2 id="choose-h"><span class="nw">4. 航跡と</span><span class="nw">ポイントを</span><span class="nw">選ぶ</span></h2>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>取り込む航跡を選ぶ</h4><p>1 つのファイルに何日分もの航跡があるときは、日ごとに 1 つの釣行になります。期間で絞ることもできます。</p><p>時刻が入っていない航跡は取り込めません。その場合も、ポイントは取り込めます。ルートは取り込みません。</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：ja-tracks --><div class="ph" data-gpx-shot="ja-tracks">写真<br>（機能ができたら入れる）</div></div></li>
+          </ol>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>ポイントの取り込み方を選ぶ</h4><p>ポイントごとに「マイポイントにする」「釣果にする」「取り込まない」から選びます。アイコンと色の種類ごとに、まとめて選ぶこともできます。最初は「マイポイントにする」になっています。</p><p>アイコン・色・期間で絞れます。日付の入っていないポイントは、期間で絞るときに含めるかどうかを選べます。「釣果にする」を選べるのは、日時の入っているポイントだけです。</p><p>今あるマイポイントから 10m 以内のポイントは「登録済み」と表示され、最初は「取り込まない」になっています。</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：ja-points --><div class="ph" data-gpx-shot="ja-points">写真<br>（機能ができたら入れる）</div></div></li>
+          </ol>
+        </section>
+
+        <section id="finish" aria-labelledby="finish-h">
+          <h2 id="finish-h"><span class="nw">5. 確かめて</span><span class="nw">取り込む</span></h2>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>件数を確かめて取り込む</h4><p>件数を確かめて「取り込む」をタップします。マイポイントは1,000か所まで保存できます。超えるときは、ポイントを絞って選び直します。</p><p>取り込んだマイポイントは地図に表示でき、編集と「ここへ行く」は釣果ログ プラスで使用できます。</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：ja-confirm --><div class="ph" data-gpx-shot="ja-confirm">写真<br>（機能ができたら入れる）</div></div></li>
+          </ol>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>取り込みを取り消す</h4><p>取り込みの終わりの画面の「この取り込みを取り消す」か、設定の「取り込んだ分」から、回ごとに取り消せます。</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：ja-undo --><div class="ph" data-gpx-shot="ja-undo">写真<br>（機能ができたら入れる）</div></div></li>
+          </ol>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-h">
+          <h2 id="faq-h"><span class="nw">よくある質問</span></h2>
+          <div class="faq-list">
+        <div class="faq-item">
+          <details>
+            <summary>
+              <h3 style="margin:0; font-size:inherit; font-weight:inherit;"><span class="nw">取り込んだポイントの場所は、</span><span class="nw">どこかに出ますか？</span></h3>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">出ません。取り込みはスマートフォンの中で行います。取り込んだマイポイントは、釣果ログ プラスの方の分だけ、ほかのマイポイントと同じく運営者のサーバーに保存しますが、ほかの方には公開されません。無料の方の分は、スマートフォンの中だけに置きます。取り込んだポイントの緯度経度を AI に送ることもありません。くわしくは<a href="/privacy/#pp-import">プライバシーポリシー</a>をご覧ください。</div>
+          </details>
+        </div>
+
+        <div class="faq-item">
+          <details>
+            <summary>
+              <h3 style="margin:0; font-size:inherit; font-weight:inherit;"><span class="nw">同じファイルをもう一度</span><span class="nw">取り込むと</span><span class="nw">どうなりますか？</span></h3>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">同じポイントは二重に入りません。</div>
+          </details>
+        </div>
+          </div>
+        </section>
+
+        <section id="download" class="kc-store" aria-labelledby="download-h">
+          <h2 id="download-h"><span class="nw">釣果ログを</span><span class="nw">入れる</span></h2>
+          <p>釣果ログは、iPhone は App Store、Android は Google Play からどうぞ。</p>
+          <div class="cta-buttons">
+      <a href="https://apps.apple.com/jp/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" aria-label="App Store でダウンロード">
+        <img
+          src="/assets/img/appstore-badge-ja.svg"
+          alt="App Store でダウンロード"
+          class="appstore-badge"
+          width="141" height="52"
+          loading="lazy"
+          decoding="async"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+        />
+        <span class="btn-primary" style="display:none;" aria-hidden="true">
+          ▶ App Store でダウンロード
+        </span>
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="gp-badge" aria-label="Google Play で手に入れよう">
+        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" alt="Google Play で手に入れよう" width="180" height="70" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex'" />
+        <span class="btn-primary btn-android gp-badge__fallback" style="display:none">Google Play で手に入れよう</span>
+      </a>
+      </div>
+          <p class="note-line">ガーミン、ローランス、ハミンバードは、それぞれの会社の商標です。釣果ログは、これらの会社と提携していません。</p>
+          <p style="margin:32px 0 0;"><a href="/">← 釣果ログ サポートトップへ戻る</a></p>
+        </section>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<!-- フッター -->
+<footer class="site-footer" style="margin-top: var(--section-gap);" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__row">
+      <a href="/" class="brand brand--footer" aria-label="釣果ログ サポートトップへ">
+        <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+        <span class="brand__name">釣果ログ</span>
+      </a>
+      <nav class="site-footer__links" aria-label="フッターナビゲーション">
+        <a href="/">SUPPORT</a>
+        <a href="/privacy/">PRIVACY</a>
+        <a href="/terms/">利用規約</a>
+        <a href="/tokushoho/">特定商取引法に基づく表示</a>
+        <a href="/data-sources/">DATA SOURCE</a>
+        <a href="/#contact">CONTACT</a>
+        <a href="https://map.margheritaworks.com/" target="_blank" rel="noopener">全国の海底の地図</a>
+        <a href="/en/gpx/" class="lang-switch" data-lang="en" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+    <div class="site-footer__copy">
+      © 2026 Margherita Works by Kohei Ishikawa ／ 出典：海洋状況表示システム（<a href="https://www.msil.go.jp/" style="color:inherit;">https://www.msil.go.jp/</a>）
+    </div>
+  </div>
+</footer>
+
+<script defer src="/assets/js/store-src.js?v=2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ede13281e7b5473dad0fcfdd10a4c235"}'></script>
+</body>
+</html>

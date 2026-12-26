@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 言語の振り分け（4.0）：人が切り替えで選んだ言語があればそれに、無ければブラウザーの言語（ja なら日本語、それ以外は英語）に合わせて、相手のページへ移る。検索のロボットは振り分けない。日英の組のページだけに置く -->
+  <script>(function(){try{var K='chokalog.lang',P=location.pathname,cur=/^\/en(\/|$)/.test(P)?'en':'ja';function alt(l){return l==='en'?'/en'+P:(P.replace(/^\/en(?=\/|$)/,'')||'/');}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;var l=a.getAttribute('data-lang');try{localStorage.setItem(K,l);}catch(_){}if(location.hash&&a.getAttribute('href').indexOf('#')<0)a.href=alt(l)+location.hash;},true);if(/bot|crawl|spider|slurp|mediapartners|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent||''))return;var w=null;try{w=localStorage.getItem(K);}catch(_){}if(w!=='ja'&&w!=='en'){var L=(navigator.languages&&navigator.languages[0])||navigator.language||'';w=/^ja\b/i.test(L)?'ja':'en';}if(w!==cur)location.replace(alt(w)+location.search+location.hash);}catch(_){}})();</script>
+  <!-- 12/26 GPX の取り込みの手順（4.0）。画面の写真は、機能ができてから iPhone の担当が dev-reports/4.0/gpx-points/site-shots/ に置く。
+       それまでは灰色のしま模様の枠（data-gpx-shot）を置いている。本番に出す前に全部写真に替え、文が実際の画面と合うかを 1 行ずつ確かめる -->
+  <title>How to Import a GPX File | Fleet Chart</title>
+  <meta name="description" content="Export waypoints and tracks from Garmin and other units as a GPX file, then import them into Fleet Chart on iPhone or Android." />
+  <link rel="canonical" href="https://chokalog.margheritaworks.com/en/gpx/" />
+  <link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/gpx/" />
+  <link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/gpx/" />
+  <link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/gpx/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://chokalog.margheritaworks.com/en/gpx/" />
+  <meta property="og:title" content="How to Import a GPX File | Fleet Chart" />
+  <meta property="og:description" content="Export waypoints and tracks from Garmin and other units as a GPX file, then import them into Fleet Chart on iPhone or Android." />
+  <meta property="og:image" content="https://chokalog.margheritaworks.com/assets/img/en/og.jpg" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:site_name" content="Fleet Chart" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=4.0a" />
+  <!-- GPX の手順のページ専用の小さな追加スタイル（/kaichozu/ と同じ） -->
+  <style>
+    .guide-lead { font-size: var(--text-subheading); line-height: 1.85; color: var(--color-ink-muted); margin: 0 0 24px; }
+    .kc-device { font-size: var(--text-subheading); font-weight: 700; margin: 32px 0 12px; }
+    .kc-device:first-of-type { margin-top: 8px; }
+    .kc-path { margin: 0 0 16px; padding: 16px 20px; background: var(--color-sand); border-radius: var(--radius); line-height: 1.9; }
+    .privacy-body .import-steps { margin-top: 20px; }
+    .kc-store .cta-buttons { justify-content: flex-start; margin: 8px 0 24px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Margherita Works",
+          "item": "https://margheritaworks.com/en"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Fleet Chart",
+          "item": "https://chokalog.margheritaworks.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Import a GPX File",
+          "item": "https://chokalog.margheritaworks.com/en/gpx/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "How to Import a GPX File",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Margherita Works"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Margherita Works",
+        "url": "https://margheritaworks.com/"
+      },
+      "mainEntityOfPage": "https://chokalog.margheritaworks.com/en/gpx/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+    <a href="/en/" class="brand" aria-label="Fleet Chart home">
+      <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+      <span class="brand__name">Fleet Chart</span>
+    </a>
+    <nav class="site-header__nav" aria-label="Main navigation">
+      <a href="/en/#fleet" class="nav-link">Fleet Map</a>
+      <a href="/en/#outlook" class="nav-link">Outlook</a>
+      <a href="/en/#map" class="nav-link">Map</a>
+      <a href="/en/#review" class="nav-link">Review</a>
+      <a href="/en/#plus" class="nav-link">Plus</a>
+      <a href="/en/#share" class="nav-link">Share</a>
+      <a href="/en/faq/" class="nav-link">FAQ</a>
+      <a href="/en/#contact" class="nav-link">Contact</a>
+      <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
+      <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;hl=en&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
+    </nav>
+    <details class="nav-toggle" aria-label="Open navigation">
+      <summary>☰ Menu</summary>
+      <nav class="nav-toggle__menu" aria-label="Mobile navigation">
+        <a href="/en/#fleet" class="nav-link">Fleet Map</a>
+        <a href="/en/#outlook" class="nav-link">Outlook</a>
+        <a href="/en/#map" class="nav-link">Map</a>
+        <a href="/en/#review" class="nav-link">Review</a>
+        <a href="/en/#plus" class="nav-link">Plus</a>
+        <a href="/en/#share" class="nav-link">Share</a>
+        <a href="/en/faq/" class="nav-link">FAQ</a>
+        <a href="/en/#contact" class="nav-link">Contact</a>
+        <a href="https://apps.apple.com/us/app/apple-store/id6808027589?pt=129156354&amp;ct=site&amp;mt=8" class="btn-primary">App Store →</a>
+        <a href="https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&amp;hl=en&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb" class="btn-primary">Google Play →</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="privacy-page-header" style="padding-top: 48px;">
+      <p style="margin:0 0 16px; font-size:var(--text-body-sm);"><a href="/en/">← Fleet Chart</a></p>
+      <span class="label label--blue" style="display:block; margin-bottom:16px;">GUIDE</span>
+      <h1 style="margin:0 0 12px; font-size:var(--text-display); font-weight:700; line-height:1.28;">How to import a GPX file</h1>
+      <p style="margin:0; font-size:var(--text-subheading); font-weight:500; color:var(--color-ink-muted); line-height:1.6;">From your unit to your phone</p>
+    </div>
+    <div class="privacy-layout">
+      <aside class="privacy-toc" aria-label="Contents">
+        <div class="privacy-toc__header">CONTENTS</div>
+        <a href="#intro" class="active">Before you start</a>
+        <a href="#export">1. Export GPX from your unit</a>
+        <a href="#move">2. Move the file to your phone</a>
+        <a href="#open">3. Open it in Fleet Chart</a>
+        <a href="#choose">4. Choose tracks and points</a>
+        <a href="#finish">5. Check and import</a>
+        <a href="#faq">FAQ</a>
+      </aside>
+      <details class="privacy-toc-mobile" aria-label="Contents">
+        <summary>Show contents</summary>
+        <nav class="privacy-toc-mobile__links" aria-label="GPX import contents">
+          <a href="#intro">Before you start</a>
+          <a href="#export">1. Export GPX from your unit</a>
+          <a href="#move">2. Move the file to your phone</a>
+          <a href="#open">3. Open it in Fleet Chart</a>
+          <a href="#choose">4. Choose tracks and points</a>
+          <a href="#finish">5. Check and import</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </details>
+      <article class="privacy-body">
+
+        <section id="intro" aria-labelledby="intro-h">
+          <h2 id="intro-h">Before you start</h2>
+          <p class="guide-lead">Import waypoints and tracks from Garmin and other units as a GPX file. Waypoints become My Points, and tracks become trips.</p>
+          <p>Export a GPX file from your unit, move it to your phone, and import it into Fleet Chart. Importing is free.</p>
+        </section>
+
+        <section id="export" aria-labelledby="export-h">
+          <h2 id="export-h">1. Export GPX from your unit</h2>
+          <h3 class="kc-device">Garmin</h3>
+          <p class="kc-path">Insert an SD card → Nav Info → User Data → Data Transfer → File Type → GPX → Save to Card</p>
+          <p>Menu names vary by model. On some units, start from Where To, open the menu, and look for Manage User Data.</p>
+          <p>To move data between Garmin units again later, set File Type back to ADM.</p>
+          <p>See the owner's manual for your model. Examples from Garmin: <a href="https://www8.garmin.com/manuals/webhelp/echomapuhd/EN-US/GUID-217163D9-1476-4D77-989D-380EA660C06A.html" target="_blank" rel="noopener">ECHOMAP UHD</a> and <a href="https://www8.garmin.com/manuals/webhelp/GUID-3E67C80C-0812-4EEC-BC60-699751B9CF6F/EN-US/GUID-217163D9-1476-4D77-989D-380EA660C06A.html" target="_blank" rel="noopener">GPSMAP</a>.</p>
+
+          <h3 class="kc-device">Lowrance, Humminbird, and others</h3>
+          <p>It works the same way if your unit can export GPX. See your owner's manual for the steps.</p>
+
+          <p class="note-line">Only GPX files can be imported. Files ending in .adm, .usr, or .hwr can't.</p>
+        </section>
+
+        <section id="move" aria-labelledby="move-h">
+          <h2 id="move-h">2. Move the file to your phone</h2>
+          <p>Use either of these ways.</p>
+          <h3 class="kc-device">With a card reader</h3>
+          <p>Put the SD card in a card reader that connects to your phone, and open the GPX file.</p>
+          <h3 class="kc-device">From a computer</h3>
+          <p>Put the SD card in your computer, then send the GPX file to your phone by email or cloud storage and save it.</p>
+          <p>On Garmin units, look in the UserData folder inside the Garmin folder on the card.</p>
+        </section>
+
+        <section id="open" aria-labelledby="open-h">
+          <h2 id="open-h">3. Open it in Fleet Chart</h2>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>Choose the GPX file from Trip Recording in Settings</h4><p>Open Settings in Fleet Chart, find the GPX import under Trip Recording, and choose your file.</p><p>You can also open a GPX file in Fleet Chart from your files or the share menu.</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：en-open --><div class="ph" data-gpx-shot="en-open">Photo<br>(coming when the feature is ready)</div></div></li>
+          </ol>
+        </section>
+
+        <section id="choose" aria-labelledby="choose-h">
+          <h2 id="choose-h">4. Choose tracks and points</h2>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>Choose the tracks to import</h4><p>If a file has tracks from several days, each day becomes its own trip. You can narrow them down by date.</p><p>Tracks without times can't be imported, but you can still import the points in the same file. Routes aren't imported.</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：en-tracks --><div class="ph" data-gpx-shot="en-tracks">Photo<br>(coming when the feature is ready)</div></div></li>
+          </ol>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>Choose what to do with each point</h4><p>Each point can become a My Point or a catch, or you can leave it out. You can also choose for all points with the same icon and color at once. To start, every point is set to become a My Point.</p><p>Filter by icon, color, or date. When you filter by date, you can choose whether to include points with no date. Only points with a date and time can become catches.</p><p>Points within about 30 ft of one of your My Points are marked as already saved and are left out unless you choose them.</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：en-points --><div class="ph" data-gpx-shot="en-points">Photo<br>(coming when the feature is ready)</div></div></li>
+          </ol>
+        </section>
+
+        <section id="finish" aria-labelledby="finish-h">
+          <h2 id="finish-h">5. Check and import</h2>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>Check the numbers, then import</h4><p>You can keep up to 1,000 My Points. If you go over, narrow down the points and choose again.</p><p>Imported My Points show on your map. Editing them and Go Here need Fleet Chart Plus.</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：en-confirm --><div class="ph" data-gpx-shot="en-confirm">Photo<br>(coming when the feature is ready)</div></div></li>
+          </ol>
+          <ol class="import-steps import-steps--plain">
+        <li><div><h4>Undo an import</h4><p>You can undo an import from the last screen, or later from Trip Recording in Settings. Each import is undone on its own.</p></div><div class="import-steps__shots"><!-- 写真を入れる場所：en-undo --><div class="ph" data-gpx-shot="en-undo">Photo<br>(coming when the feature is ready)</div></div></li>
+          </ol>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-h">
+          <h2 id="faq-h">FAQ</h2>
+          <div class="faq-list">
+        <div class="faq-item">
+          <details>
+            <summary>
+              <h3 style="margin:0; font-size:inherit; font-weight:inherit;">Can other people see the points I import?</h3>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">No. The file is read on your phone. With Fleet Chart Plus, imported My Points are saved on our server, the same as your other My Points, but they aren't shown to other users. Without Plus, they stay on your phone. The coordinates are never sent to AI. See the <a href="/en/privacy/#pp-gpx">Privacy Policy</a>.</div>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>
+              <h3 style="margin:0; font-size:inherit; font-weight:inherit;">What if I import the same file twice?</h3>
+              <span class="faq-icon faq-icon-plus" aria-hidden="true">＋</span>
+              <span class="faq-icon faq-icon-minus" aria-hidden="true">−</span>
+            </summary>
+            <div class="faq-answer">The same point isn't added twice.</div>
+          </details>
+        </div>
+          </div>
+          <p class="note-line" style="margin-top:32px;">Garmin, Lowrance, and Humminbird are trademarks of their respective owners. Fleet Chart isn't affiliated with these companies.</p>
+          <p style="margin:32px 0 0;"><a href="/en/">← Back to Fleet Chart</a></p>
+        </section>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" style="margin-top: var(--section-gap);" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__row">
+      <a href="/en/" class="brand brand--footer" aria-label="Fleet Chart home">
+        <img src="/assets/img/app-icon.png" alt="" width="32" height="32" class="brand__icon-img" aria-hidden="true" />
+        <span class="brand__name">Fleet Chart</span>
+      </a>
+      <nav class="site-footer__links" aria-label="Footer navigation">
+        <a href="/en/">SUPPORT</a>
+        <a href="/en/privacy/">PRIVACY</a>
+        <a href="/en/terms/">TERMS</a>
+        <a href="/en/data-sources/">DATA SOURCES</a>
+        <a href="/en/#contact">CONTACT</a>
+        <a href="https://margheritaworks.com/en">MARGHERITA WORKS</a>
+      </nav>
+    </div>
+    <p class="site-footer__copy" style="margin:0 0 6px;">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <!-- 下書き（Gemini の添削前）：Apple の商標の一文（戦略 14:35 の答え 14） -->
+    <p class="site-footer__copy" style="margin:0 0 6px;">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+    <div class="site-footer__copy">© 2026 Margherita Works · <a href="mailto:support@margheritaworks.com" style="color:inherit;">support@margheritaworks.com</a></div>
+    <p class="site-footer__copy lang-foot"><a href="/gpx/" data-lang="ja" hreflang="ja">Japanese</a></p>
+  </div>
+</footer>
+
+<script defer src="/assets/js/store-src.js?v=2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ede13281e7b5473dad0fcfdd10a4c235"}'></script>
+</body>
+</html>

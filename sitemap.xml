@@ -74,4 +74,16 @@
   </url>
   <url><loc>https://chokalog.margheritaworks.com/kaichozu/</loc></url>
   <url><loc>https://chokalog.margheritaworks.com/tokushoho/</loc></url>
+  <url>
+    <loc>https://chokalog.margheritaworks.com/gpx/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/gpx/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/gpx/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/gpx/" />
+  </url>
+  <url>
+    <loc>https://chokalog.margheritaworks.com/en/gpx/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chokalog.margheritaworks.com/gpx/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://chokalog.margheritaworks.com/en/gpx/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chokalog.margheritaworks.com/en/gpx/" />
+  </url>
 </urlset>
